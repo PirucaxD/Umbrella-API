@@ -10,5 +10,5 @@ XHelpers.schema_validator = {}
 ---@param tableData any
 ---@param tableSchema any
 ---@return boolean
----@return any
+---@return table
 function XHelpers.schema_validator.validate(tableData, tableSchema) end

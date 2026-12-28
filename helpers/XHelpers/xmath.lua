@@ -40,7 +40,7 @@ function XHelpers.xmath.clamp_direction(direction, min_length, max_length) end
 ---@param base_speed number
 ---@param acceleration any
 ---@param max_speed number
----@return any
+---@return number
 function XHelpers.xmath.distance_with_acceleration(time, base_speed, acceleration, max_speed) end
 
 ---Advances a decelerating transition by one frame, snapping to the target within tolerance.
@@ -50,7 +50,7 @@ function XHelpers.xmath.distance_with_acceleration(time, base_speed, acceleratio
 ---@param target any
 ---@param speed number
 ---@param error any
----@return any
+---@return number
 function XHelpers.xmath.ease_out_progress(value, target, speed, error) end
 
 ---Applies one exponential smoothing step using frame duration and the target tolerance.
@@ -60,7 +60,7 @@ function XHelpers.xmath.ease_out_progress(value, target, speed, error) end
 ---@param target any
 ---@param speed number
 ---@param error any
----@return any
+---@return number
 function XHelpers.xmath.exponential_progress(value, target, speed, error) end
 
 ---Computes a 32-bit integer hash with shifts, XOR and multiplication.

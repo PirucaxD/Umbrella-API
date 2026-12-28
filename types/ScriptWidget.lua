@@ -9,7 +9,7 @@ local ScriptWidget = {}
 ---Example `widget(value)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].<metatable>.__call`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
----@param value any
+---@param value? any
 ---@return any
 function ScriptWidget.__call(self, value) end
 
@@ -35,8 +35,8 @@ function ScriptWidget._vis_condition() end
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param name string
 ---@param def_value any
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.bind(self, name, def_value, icon, tooltip) end
 
@@ -47,10 +47,10 @@ function ScriptWidget.bind(self, name, def_value, icon, tooltip) end
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param name string
 ---@param func function Function to invoke.
----@param icon any
----@param tooltip string
----@param alt_style any
----@param size any
+---@param icon? any
+---@param tooltip? string
+---@param alt_style? any
+---@param size? any
 ---@return table
 function ScriptWidget.button(self, name, func, icon, tooltip, alt_style, size) end
 
@@ -61,8 +61,8 @@ function ScriptWidget.button(self, name, func, icon, tooltip, alt_style, size) e
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param name string
 ---@param color Color Drawing color.
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.colorpicker(self, name, color, icon, tooltip) end
 
@@ -74,8 +74,8 @@ function ScriptWidget.colorpicker(self, name, color, icon, tooltip) end
 ---@param name string
 ---@param array table
 ---@param def_value any
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.combo(self, name, array, def_value, icon, tooltip) end
 
@@ -129,7 +129,7 @@ function ScriptWidget.drag_restrict(self, state) end
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.icon`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param icon any
----@param offset any
+---@param offset? any
 ---@return any
 function ScriptWidget.icon(self, icon, offset) end
 
@@ -139,7 +139,7 @@ function ScriptWidget.icon(self, icon, offset) end
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.image`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param image any
----@param offset any
+---@param offset? any
 ---@return any
 function ScriptWidget.image(self, image, offset) end
 
@@ -150,8 +150,8 @@ function ScriptWidget.image(self, image, offset) end
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param name string
 ---@param def_value any
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.input(self, name, def_value, icon, tooltip) end
 
@@ -161,8 +161,8 @@ function ScriptWidget.input(self, name, def_value, icon, tooltip) end
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.label`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param name string
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.label(self, name, icon, tooltip) end
 
@@ -190,7 +190,7 @@ function ScriptWidget.link_to_ui_visible_condition(self, ui_table) end
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].list`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param only_enabled boolean
----@return any
+---@return table
 function ScriptWidget.list(self, only_enabled) end
 
 ---Adds a drop-down with multiple selectable options.
@@ -201,8 +201,8 @@ function ScriptWidget.list(self, only_enabled) end
 ---@param name string
 ---@param array table
 ---@param def_value any
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.multicombo(self, name, array, def_value, icon, tooltip) end
 
@@ -214,10 +214,10 @@ function ScriptWidget.multicombo(self, name, array, def_value, icon, tooltip) en
 ---@param name string
 ---@param array table
 ---@param expand any
----@param icon any
----@param tooltip string
----@param drag_restrict any
----@param single_restrict any
+---@param icon? any
+---@param tooltip? string
+---@param drag_restrict? any
+---@param single_restrict? any
 ---@return table
 function ScriptWidget.multiselectable(self, name, array, expand, icon, tooltip, drag_restrict, single_restrict) end
 
@@ -254,7 +254,7 @@ function ScriptWidget.override_gear_size(self, is_small) end
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].set`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param ... any
----@return any
+---@return table
 function ScriptWidget.set(self, ...) end
 
 ---Registers a value-change handler.
@@ -295,8 +295,8 @@ function ScriptWidget.single_restrict(self, state) end
 ---@param max number
 ---@param def_value any
 ---@param format string
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.slider(self, name, min, max, def_value, format, icon, tooltip) end
 
@@ -307,8 +307,8 @@ function ScriptWidget.slider(self, name, min, max, def_value, format, icon, tool
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param name string
 ---@param def_value any
----@param icon any
----@param tooltip string
+---@param icon? any
+---@param tooltip? string
 ---@return table
 function ScriptWidget.switch(self, name, def_value, icon, tooltip) end
 

@@ -104,3 +104,28 @@ function LinearProjectilesManager.fake_on_particle.phoenix_fire_spirit_launch(pa
 ---@param data table Input data for this handler.
 ---@return any
 function LinearProjectilesManager.fake_on_particle.techies_blast_off_trail(data) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LinearProjectilesManager.get_by_particle(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LinearProjectilesManager.get_leap(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LinearProjectilesManager.get_terrorize(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LinearProjectilesManager.index_projectile(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LinearProjectilesManager.unindex_projectile(...) end

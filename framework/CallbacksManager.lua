@@ -44,7 +44,7 @@ function CallbacksManager.__dispatch_update(self, callback_id, data) end
 ---@param self CallbacksManager Receiver supplied automatically by the colon call syntax.
 ---@param callback_name string Event name or callback ID.
 ---@param identifier string Identifier for this operation.
----@return any
+---@return number
 function CallbacksManager.get_callback_priority_by_identifier(self, callback_name, identifier) end
 
 ---Returns the listener count for an event. Logs unknown names and returns 0.
@@ -377,3 +377,23 @@ function CallbacksManager.set_update_callback(self, callback_name, index, contro
 ---@param self CallbacksManager Receiver supplied automatically by the colon call syntax.
 ---@param callback function Callback function.
 function CallbacksManager.unset(self, callback) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function CallbacksManager.__dispatch_by_name(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function CallbacksManager.__dispatch_with_name(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function CallbacksManager.set_by_name(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function CallbacksManager.unset_by_name(...) end

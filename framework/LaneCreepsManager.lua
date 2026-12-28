@@ -76,3 +76,18 @@ function LaneCreepsManager.remove_creep(self, entity) end
 ---@param entity userdata Entity handle.
 ---@return any
 function LaneCreepsManager.respawn_creep(self, entity) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LaneCreepsManager.get_lane_paths(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LaneCreepsManager.get_unresolved(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LaneCreepsManager.try_resolve_lane(...) end

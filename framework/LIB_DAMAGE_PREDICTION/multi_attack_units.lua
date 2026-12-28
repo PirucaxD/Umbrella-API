@@ -10,7 +10,7 @@ LIB_DAMAGE_PREDICTION.multi_attack_units = {}
 ---@param self LIB_DAMAGE_PREDICTION.multi_attack_units Receiver supplied automatically by the colon call syntax.
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
----@return any
+---@return table
 function LIB_DAMAGE_PREDICTION.multi_attack_units.npc_dota_hero_jakiro(self, attacker, target) end
 
 ---Determines Weaver's extra attacks from Geminate Attack delay, bonus and count.

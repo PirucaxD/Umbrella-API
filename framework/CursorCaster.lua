@@ -18,7 +18,7 @@ function CursorCaster.new(ability_name, condition_func) end
 ---Example `CursorCaster:on_order(data)`.
 ---@param self CursorCaster Receiver supplied automatically by the colon call syntax.
 ---@param data table Input data for this handler.
----@return boolean
+---@return boolean|nil
 function CursorCaster.on_order(self, data) end
 
 ---Processes the pending cursor action on an update.

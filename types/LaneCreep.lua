@@ -10,7 +10,7 @@ local LaneCreep = {}
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_lane`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function LaneCreep.__get_lane(self) end
 
 ---Returns the bounds of its section of the lane.
@@ -18,7 +18,7 @@ function LaneCreep.__get_lane(self) end
 ---Example `creep:__get_lane_bounds()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_lane_bounds`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function LaneCreep.__get_lane_bounds(self) end
 
 ---Builds the route along the lane.
@@ -27,7 +27,7 @@ function LaneCreep.__get_lane_bounds(self) end
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_lane_path`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function LaneCreep.__get_lane_path(self) end
 
 ---Determines the wave spawn time.
@@ -36,7 +36,7 @@ function LaneCreep.__get_lane_path(self) end
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_spawn_time`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function LaneCreep.__get_spawn_time(self) end
 
 ---Initializes a lane creep record.
@@ -218,7 +218,7 @@ function LaneCreep.new(self, creep_ref) end
 ---Example `creep:position()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.position`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
----@return any
+---@return Vector
 function LaneCreep.position(self) end
 
 ---Restores the tracking state for a respawn.

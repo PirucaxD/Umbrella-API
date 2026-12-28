@@ -12,7 +12,7 @@ XHelpers.XHero = {}
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
----@return any
+---@return boolean
 ---@return boolean|nil
 ---@return any
 function XHelpers.XHero._DormantHeroFilter(self, hero, team_num, team_type, last_seen) end
@@ -53,7 +53,7 @@ function XHelpers.XHero.GetDormantTime(self, hero) end
 ---@param self XHelpers.XHero Receiver supplied automatically by the colon call syntax.
 ---@param ... any
 ---@return table
----@return any
+---@return table
 function XHelpers.XHero.GetLocalHeroAbilitiesByName(self, ...) end
 
 ---Lists additional abilities a hero could obtain, using special rules for Rubick and Morphling.
@@ -63,7 +63,7 @@ function XHelpers.XHero.GetLocalHeroAbilitiesByName(self, ...) end
 ---@param hero_name string Internal hero name.
 ---@param team_type integer Team relation filter.
 ---@param ignore_players boolean
----@return any
+---@return table
 function XHelpers.XHero.GetPossibleAdditionalAbilities(self, hero_name, team_type, ignore_players) end
 
 ---Lists spells Morphling can copy, filtered by team and excluded players.
@@ -72,7 +72,7 @@ function XHelpers.XHero.GetPossibleAdditionalAbilities(self, hero_name, team_typ
 ---@param self XHelpers.XHero Receiver supplied automatically by the colon call syntax.
 ---@param team_type integer Team relation filter.
 ---@param ignore_players boolean
----@return any
+---@return table
 function XHelpers.XHero.GetPossibleMorphlingSpells(self, team_type, ignore_players) end
 
 ---Lists spells Rubick can steal from selected teams, skipping excluded players.
@@ -81,7 +81,7 @@ function XHelpers.XHero.GetPossibleMorphlingSpells(self, team_type, ignore_playe
 ---@param self XHelpers.XHero Receiver supplied automatically by the colon call syntax.
 ---@param team_type integer Team relation filter.
 ---@param ignore_players boolean
----@return any
+---@return table
 function XHelpers.XHero.GetPossibleRubickSpells(self, team_type, ignore_players) end
 
 ---Returns heroes inside a cone defined by its starting and ending widths.
@@ -96,7 +96,7 @@ function XHelpers.XHero.GetPossibleRubickSpells(self, team_type, ignore_players)
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
 ---@param filter any
----@return any
+---@return table
 function XHelpers.XHero.InCone(self, start_pos, end_pos, start_radius, end_radius, team_num, team_type, last_seen, filter) end
 
 ---Collects heroes separately for each cone using direction, length, width and visibility conditions.
@@ -106,9 +106,9 @@ function XHelpers.XHero.InCone(self, start_pos, end_pos, start_radius, end_radiu
 ---@param cones any
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
----@param last_seen any
----@param filter any
----@param unique boolean
+---@param last_seen? any
+---@param filter? any
+---@param unique? boolean
 ---@return table
 function XHelpers.XHero.InCones(self, cones, team_num, team_type, last_seen, filter, unique) end
 
@@ -133,9 +133,9 @@ function XHelpers.XHero.InRadius(self, position, radius, team_num, team_type, la
 ---@param radiuses any
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
----@param last_seen any
----@param filter any
----@param unique boolean
+---@param last_seen? any
+---@param filter? any
+---@param unique? boolean
 ---@return table
 function XHelpers.XHero.InRadiuses(self, positions, radiuses, team_num, team_type, last_seen, filter, unique) end
 
@@ -148,8 +148,8 @@ function XHelpers.XHero.InRadiuses(self, positions, radiuses, team_num, team_typ
 ---@param angle number
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
----@param last_seen any
----@param filter any
+---@param last_seen? any
+---@param filter? any
 ---@return table
 function XHelpers.XHero.InSquare(self, position, radius, angle, team_num, team_type, last_seen, filter) end
 
@@ -161,8 +161,8 @@ function XHelpers.XHero.InSquare(self, position, radius, angle, team_num, team_t
 ---@param radius number Radius around the center point.
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
----@param last_seen any
----@param filter any
+---@param last_seen? any
+---@param filter? any
 ---@return boolean
 function XHelpers.XHero.IsInRadius(self, position, radius, team_num, team_type, last_seen, filter) end
 
@@ -174,7 +174,7 @@ function XHelpers.XHero.IsInRadius(self, position, radius, team_num, team_type, 
 ---@param radiuses any
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
----@param last_seen any
----@param filter any
+---@param last_seen? any
+---@param filter? any
 ---@return boolean
 function XHelpers.XHero.IsInRadiuses(self, positions, radiuses, team_num, team_type, last_seen, filter) end

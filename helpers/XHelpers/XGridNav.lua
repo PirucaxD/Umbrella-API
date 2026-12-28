@@ -10,10 +10,10 @@ XHelpers.XGridNav = {}
 ---@param self XHelpers.XGridNav Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param target any
----@param custom_npc_map table
----@param origin Vector
----@param after any
----@return any
+---@param custom_npc_map? table
+---@param origin? Vector
+---@param after? any
+---@return Vector[]
 function XHelpers.XGridNav.BuildPathForNPC(self, npc, target, custom_npc_map, origin, after) end
 
 ---Calls GridNav.BuildPath and prepends the starting point to a nonempty path when missing.
@@ -22,8 +22,8 @@ function XHelpers.XGridNav.BuildPathForNPC(self, npc, target, custom_npc_map, or
 ---@param self XHelpers.XGridNav Receiver supplied automatically by the colon call syntax.
 ---@param start any
 ---@param end_ any
----@param ignoreTrees any
----@param npc_map table
+---@param ignoreTrees? any
+---@param npc_map? table
 ---@return Vector[]
 function XHelpers.XGridNav.BuildPathFromStart(self, start, end_, ignoreTrees, npc_map) end
 
@@ -35,9 +35,9 @@ function XHelpers.XGridNav.BuildPathFromStart(self, start, end_, ignoreTrees, np
 ---@param end_ any
 ---@param from_start any
 ---@param cut_length any
----@param ignoreTrees any
----@param npc_map table
----@return any
+---@param ignoreTrees? any
+---@param npc_map? table
+---@return Vector[]
 function XHelpers.XGridNav.BuildPathWithStripped(self, start, end_, from_start, cut_length, ignoreTrees, npc_map) end
 
 ---Splits a path at a distance. Negative values count back from the end.
@@ -46,8 +46,8 @@ function XHelpers.XGridNav.BuildPathWithStripped(self, start, end_, from_start, 
 ---@param self XHelpers.XGridNav Receiver supplied automatically by the colon call syntax.
 ---@param path any
 ---@param distance number
----@return any
----@return table
+---@return Vector[]
+---@return Vector[]
 function XHelpers.XGridNav.CutPath(self, path, distance) end
 
 ---Splits a path at the position reachable in the specified time, accounting for velocity and turns.
@@ -105,9 +105,9 @@ function XHelpers.XGridNav.GetTravelTimes(self, ...) end
 ---@param self XHelpers.XGridNav Receiver supplied automatically by the colon call syntax.
 ---@param position Vector Position in the coordinate space used by this method.
 ---@param max_distance number
----@param flag any
----@param skip_initial boolean
----@param _i any
+---@param flag? any
+---@param skip_initial? boolean
+---@param _i? any
 ---@return Vector
 function XHelpers.XGridNav.GetTraversableSpace(self, position, max_distance, flag, skip_initial, _i) end
 

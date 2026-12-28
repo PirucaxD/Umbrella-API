@@ -20,9 +20,9 @@ function XHelpers.XNPC.AutoAttacksByDefault(self, npc) end
 ---@param position Vector Position in the coordinate space used by this method.
 ---@param distance number
 ---@param delta any
----@param excluded_npcs any
+---@param excluded_npcs? any
 ---@return table
----@return any
+---@return table
 function XHelpers.XNPC.BuildPathsToPosition(self, npc, position, distance, delta, excluded_npcs) end
 
 ---Checks health and mana recovery, including Io's tethered partner when applicable. Returns availability and
@@ -31,8 +31,11 @@ function XHelpers.XNPC.BuildPathsToPosition(self, npc, position, distance, delta
 ---Example `XHelpers.XNPC:CanHeal(npc, mode, ignore_tether)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@param mode any
----@param ignore_tether boolean
+---@param mode? any
+---@param ignore_tether? boolean
+---@return boolean
+---@return boolean
+---@return boolean
 ---@return boolean
 function XHelpers.XNPC.CanHeal(self, npc, mode, ignore_tether) end
 
@@ -51,7 +54,7 @@ function XHelpers.XNPC.CanPathThroughTrees(self, npc) end
 ---@param npc userdata Unit handle.
 ---@param strong any
 ---@param duration number Effect duration.
----@param after any
+---@param after? any
 ---@return boolean
 function XHelpers.XNPC.DispelsBuffs(self, npc, strong, duration, after) end
 
@@ -62,7 +65,7 @@ function XHelpers.XNPC.DispelsBuffs(self, npc, strong, duration, after) end
 ---@param npc userdata Unit handle.
 ---@param strong any
 ---@param duration number Effect duration.
----@param after any
+---@param after? any
 ---@return boolean
 function XHelpers.XNPC.DispelsDebuffs(self, npc, strong, duration, after) end
 
@@ -97,15 +100,17 @@ function XHelpers.XNPC.GetAttackBackswingTime(self, npc) end
 ---Example `XHelpers.XNPC:GetAttackCapability(npc)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return any
+---@return number
 function XHelpers.XNPC.GetAttackCapability(self, npc) end
 
 ---Estimates the autoattack target from location, team, acquisition range and hull size.
 ---
+---**Correction:** Called as declared, with a unit and `false`, it raises an error inside the library.
+---
 ---Example `XHelpers.XNPC:GetAutoAttackTarget(npc, ignore_neutrals_override)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@param ignore_neutrals_override boolean
+---@param ignore_neutrals_override? boolean
 ---@return userdata|nil
 function XHelpers.XNPC.GetAutoAttackTarget(self, npc, ignore_neutrals_override) end
 
@@ -155,8 +160,8 @@ function XHelpers.XNPC.GetDebuffDurationAmplification(self, npc) end
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param target any
----@param after any
----@param exclude_dispellable boolean
+---@param after? any
+---@param exclude_dispellable? boolean
 ---@return number
 function XHelpers.XNPC.GetDebuffDurationMultiplier(self, npc, target, after, exclude_dispellable) end
 
@@ -207,7 +212,7 @@ function XHelpers.XNPC.GetHealthbarSize(self, npc) end
 ---
 ---Example `XHelpers.XNPC.GetHullCollisionSize(hull_size)`.
 ---@param hull_size any
----@return any
+---@return number
 function XHelpers.XNPC.GetHullCollisionSize(hull_size) end
 
 ---Returns remaining invisibility time or zero when absent.
@@ -223,7 +228,7 @@ function XHelpers.XNPC.GetInvisibilityDuration(self, npc) end
 ---Example `XHelpers.XNPC:GetLearnedTalents(npc, return_numbers)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@param return_numbers any
+---@param return_numbers? any
 ---@return table
 function XHelpers.XNPC.GetLearnedTalents(self, npc, return_numbers) end
 
@@ -232,7 +237,7 @@ function XHelpers.XNPC.GetLearnedTalents(self, npc, return_numbers) end
 ---Example `XHelpers.XNPC:GetLifeTime(npc)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return number
+---@return number|nil
 function XHelpers.XNPC.GetLifeTime(self, npc) end
 
 ---Finds the first active modifier in the list of lifetime-limiting effects.
@@ -248,7 +253,7 @@ function XHelpers.XNPC.GetLifeTimeModifier(self, npc) end
 ---Example `XHelpers.XNPC:GetMovementCapability(npc)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return any
+---@return number
 function XHelpers.XNPC.GetMovementCapability(self, npc) end
 
 ---Returns fixed nighttime vision from a modifier or the standard NPC value.
@@ -264,7 +269,7 @@ function XHelpers.XNPC.GetNightTimeVisionRange(self, npc) end
 ---Example `XHelpers.XNPC:GetNothlProjection(npc)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return userdata
+---@return userdata|nil
 function XHelpers.XNPC.GetNothlProjection(self, npc) end
 
 ---Uses the last available position for a hidden hero, falling back to Entity.GetOrigin.
@@ -280,7 +285,7 @@ function XHelpers.XNPC.GetOrigin(self, npc) end
 ---Example `XHelpers.XNPC:GetSoulbindPartner(npc)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return integer|nil
+---@return userdata|nil
 function XHelpers.XNPC.GetSoulbindPartner(self, npc) end
 
 ---Estimates spell block availability from protective abilities and items.
@@ -330,9 +335,9 @@ function XHelpers.XNPC.GetSpellReflectDuration(self, npc) end
 ---Example `XHelpers.XNPC:GetStatusResistance(npc, after, exclude_dispellable)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@param after any
----@param exclude_dispellable boolean
----@return any
+---@param after? any
+---@param exclude_dispellable? boolean
+---@return number
 function XHelpers.XNPC.GetStatusResistance(self, npc, after, exclude_dispellable) end
 
 ---Estimates turn time for an angle using the unit's current turn rate and action mode.
@@ -341,7 +346,7 @@ function XHelpers.XNPC.GetStatusResistance(self, npc, after, exclude_dispellable
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param angle number
----@param check_type any
+---@param check_type? any
 ---@return number
 function XHelpers.XNPC.GetTurnTime(self, npc, angle, check_type) end
 
@@ -357,7 +362,7 @@ function XHelpers.XNPC.GetUFResultErrorMessage(uf_result) end
 ---Example `XHelpers.XNPC:GetUnitType(npc)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return any
+---@return number|nil
 function XHelpers.XNPC.GetUnitType(self, npc) end
 
 ---Checks both ordinary flight and flight used only for pathfinding.
@@ -389,8 +394,8 @@ function XHelpers.XNPC.HasTalent(self, npc, ability_name) end
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
 ---@param unit_type_flags integer
----@param filter any
----@return any
+---@param filter? any
+---@return table
 function XHelpers.XNPC.InCone(self, start_pos, end_pos, start_radius, end_radius, team_num, team_type, last_seen, unit_type_flags, filter) end
 
 ---Collects units per cone, accounting for varying width, unit types and additional filters.
@@ -402,8 +407,8 @@ function XHelpers.XNPC.InCone(self, start_pos, end_pos, start_radius, end_radius
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
 ---@param unit_type_flags integer
----@param filter any
----@param unique boolean
+---@param filter? any
+---@param unique? boolean
 ---@return table
 function XHelpers.XNPC.InCones(self, cones, team_num, team_type, last_seen, unit_type_flags, filter, unique) end
 
@@ -418,7 +423,7 @@ function XHelpers.XNPC.InCones(self, cones, team_num, team_type, last_seen, unit
 ---@param last_seen any
 ---@param unit_type_flags integer
 ---@param filter any
----@return number
+---@return table
 function XHelpers.XNPC.InRadius(self, position, radius, team_num, team_type, last_seen, unit_type_flags, filter) end
 
 ---Collects units for each circle using hull size, visibility, team and type filters.
@@ -431,8 +436,8 @@ function XHelpers.XNPC.InRadius(self, position, radius, team_num, team_type, las
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
 ---@param unit_type_flags integer
----@param filter any
----@param unique boolean
+---@param filter? any
+---@param unique? boolean
 ---@return table
 function XHelpers.XNPC.InRadiuses(self, positions, radiuses, team_num, team_type, last_seen, unit_type_flags, filter, unique) end
 
@@ -447,8 +452,8 @@ function XHelpers.XNPC.InRadiuses(self, positions, radiuses, team_num, team_type
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
 ---@param unit_type_flags integer
----@param filter any
----@return any
+---@param filter? any
+---@return table
 function XHelpers.XNPC.InSquare(self, position, radius, angle, team_num, team_type, last_seen, unit_type_flags, filter) end
 
 ---Checks specifically for Anti-Mage's Counterspell modifier.
@@ -619,8 +624,8 @@ function XHelpers.XNPC.IsInfested(self, npc) end
 ---@param radius number Radius around the center point.
 ---@param team_num integer
 ---@param team_type integer Team relation filter.
----@param last_seen any
----@param filter any
+---@param last_seen? any
+---@param filter? any
 ---@return boolean
 function XHelpers.XNPC.IsInRadius(self, position, radius, team_num, team_type, last_seen, filter) end
 
@@ -634,7 +639,7 @@ function XHelpers.XNPC.IsInRadius(self, position, radius, team_num, team_type, l
 ---@param team_type integer Team relation filter.
 ---@param last_seen any
 ---@param unit_type_flags integer
----@param filter any
+---@param filter? any
 ---@return boolean
 function XHelpers.XNPC.IsInRadiuses(self, positions, radiuses, team_num, team_type, last_seen, unit_type_flags, filter) end
 
@@ -844,7 +849,7 @@ function XHelpers.XNPC.RGetAttackBackswingTime(self, unit_name) end
 ---Example `XHelpers.XNPC:RGetAttackCapability(unit_name)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param unit_name string
----@return any
+---@return number
 function XHelpers.XNPC.RGetAttackCapability(self, unit_name) end
 
 ---Selects a probable autoattack target relative to a position and team using acquisition range and hull
@@ -855,9 +860,9 @@ function XHelpers.XNPC.RGetAttackCapability(self, unit_name) end
 ---@param position Vector Position in the coordinate space used by this method.
 ---@param team integer Team number.
 ---@param attack_acquisition_range number
----@param hull_size any
----@param ignore_neutrals_override boolean
----@return userdata
+---@param hull_size? any
+---@param ignore_neutrals_override? boolean
+---@return userdata|nil
 function XHelpers.XNPC.RGetAutoAttackTarget(self, position, team, attack_acquisition_range, hull_size, ignore_neutrals_override) end
 
 ---Converts MovementCapabilities in KeyValues to a numeric movement type mask.
@@ -865,7 +870,7 @@ function XHelpers.XNPC.RGetAutoAttackTarget(self, position, team, attack_acquisi
 ---Example `XHelpers.XNPC:RGetMovementCapability(unit_name)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param unit_name string
----@return any
+---@return number
 function XHelpers.XNPC.RGetMovementCapability(self, unit_name) end
 
 ---Computes turn time from rate and degrees. The move and attack modes allow a partial turn.
@@ -873,7 +878,7 @@ function XHelpers.XNPC.RGetMovementCapability(self, unit_name) end
 ---Example `XHelpers.XNPC.RGetTurnTime(turn_rate, angle, check_type)`.
 ---@param turn_rate any
 ---@param angle number
----@param check_type any
+---@param check_type? any
 ---@return number
 function XHelpers.XNPC.RGetTurnTime(turn_rate, angle, check_type) end
 
@@ -882,7 +887,7 @@ function XHelpers.XNPC.RGetTurnTime(turn_rate, angle, check_type) end
 ---Example `XHelpers.XNPC:RIsHero(unit_name)`.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param unit_name string
----@return any
+---@return boolean
 function XHelpers.XNPC.RIsHero(self, unit_name) end
 
 ---Checks team, unit type and target flags. Returns a UF_RESULT success or rejection code.
@@ -894,7 +899,7 @@ function XHelpers.XNPC.RIsHero(self, unit_name) end
 ---@param target_type any
 ---@param target_flags any
 ---@param team integer Team number.
----@return any
+---@return number
 function XHelpers.XNPC.UnitFilter(self, npc, target_team, target_type, target_flags, team) end
 
 ---Matches a unit against a UnitTypeFlags mask and returns the corresponding UF_RESULT.
@@ -903,12 +908,12 @@ function XHelpers.XNPC.UnitFilter(self, npc, target_team, target_type, target_fl
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param unit_type_flags integer
----@return any
+---@return number
 function XHelpers.XNPC.UnitTypeFlagsFilter(self, npc, unit_type_flags) end
 
 ---Maps a single unit type to a UF_RESULT targeting error.
 ---
 ---Example `XHelpers.XNPC.UnitTypeFlagsToUFResult(unit_type_flags)`.
 ---@param unit_type_flags integer
----@return any
+---@return number
 function XHelpers.XNPC.UnitTypeFlagsToUFResult(unit_type_flags) end

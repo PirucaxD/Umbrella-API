@@ -202,7 +202,7 @@ function LIB_DAMAGE_PREDICTION._auto_proj_launch(self, e) end
 ---@param attacker userdata Source of the attack.
 ---@param victim userdata
 ---@param flight any
----@return any
+---@return table|nil
 function LIB_DAMAGE_PREDICTION._auto_proj_poll(self, projectile, attacker, victim, flight) end
 
 ---Finds a live projectile handle by attacker and swing timestamp.
@@ -230,15 +230,15 @@ function LIB_DAMAGE_PREDICTION._auto_proj_swing_owned(self, attacker, swing_anch
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param time_to_damage number Estimated time until impact.
----@param need_max_damage number
----@param scale number
----@param skip_cd_proc boolean
----@param ignore_autocast boolean
----@param policy any
----@param phase any
----@param intent any
----@param orb_ability any
----@param attack_snapshot any
+---@param need_max_damage? number
+---@param scale? number
+---@param skip_cd_proc? boolean
+---@param ignore_autocast? boolean
+---@param policy? any
+---@param phase? any
+---@param intent? any
+---@param orb_ability? any
+---@param attack_snapshot? any
 ---@return number
 function LIB_DAMAGE_PREDICTION._calculate_attack_damage(self, attacker, target, time_to_damage, need_max_damage, scale, skip_cd_proc, ignore_autocast, policy, phase, intent, orb_ability, attack_snapshot) end
 
@@ -457,7 +457,7 @@ function LIB_DAMAGE_PREDICTION._freeze_orb_composition(self, anim_rec, attacker)
 ---Returns the cached modifier field collection.
 ---
 ---Example `LIB_DAMAGE_PREDICTION._get_modifier_cache_fields()`.
----@return any
+---@return table
 function LIB_DAMAGE_PREDICTION._get_modifier_cache_fields() end
 
 ---Resolves Rocket Barrage radius for Gyrocopter's Shard-enhanced Homing Missile.
@@ -512,8 +512,8 @@ function LIB_DAMAGE_PREDICTION._host_source_hidden(self, info) end
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param imp any
 ---@return boolean|nil
----@return any
----@return any
+---@return number|nil
+---@return number|nil
 function LIB_DAMAGE_PREDICTION._imp_decide_now(self, imp) end
 
 ---Closes the saved Jinada attack on a matching hit event.
@@ -674,7 +674,7 @@ function LIB_DAMAGE_PREDICTION._snapshot_hawk_dive(self, e) end
 ---@return number
 ---@return number
 ---@return number
----@return any
+---@return Vector|nil
 ---@return any
 ---@return any
 ---@return any
@@ -773,10 +773,10 @@ function LIB_DAMAGE_PREDICTION._update_death_anchor_casts(self) end
 ---@param cy any
 ---@param radius number Radius around the center point.
 ---@param now any
----@return any
----@return any
+---@return number|nil
 ---@return number
----@return any
+---@return number
+---@return userdata|nil
 function LIB_DAMAGE_PREDICTION._zone_nearest_cotarget(self, target, cx, cy, radius, now) end
 
 ---Reports Chilling Touch state for a committed attack as known, absent or unknown.
@@ -786,7 +786,7 @@ function LIB_DAMAGE_PREDICTION._zone_nearest_cotarget(self, target, cx, cy, radi
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@return string
----@return any
+---@return table|nil
 function LIB_DAMAGE_PREDICTION.aa_committed(self, attacker, target) end
 
 ---Matches an ability name against a single entry or a list.
@@ -808,11 +808,11 @@ function LIB_DAMAGE_PREDICTION.abil_name_matches(v, name) end
 ---@param time_to_damage number Estimated time until impact.
 ---@param is_tower boolean
 ---@param type any
----@param is_control_by_player boolean
----@param start_time number
----@param is_risk boolean
----@param anim_time number
----@return number
+---@param is_control_by_player? boolean
+---@param start_time? number
+---@param is_risk? boolean
+---@param anim_time? number
+---@return DamageEvent
 function LIB_DAMAGE_PREDICTION.add_damage(self, attacker, target, damage, max_damage, time_to_damage, is_tower, type, is_control_by_player, start_time, is_risk, anim_time) end
 
 ---Adds an external damage forecast to the target using opts.
@@ -821,7 +821,7 @@ function LIB_DAMAGE_PREDICTION.add_damage(self, attacker, target, damage, max_da
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param target userdata Target of the operation.
 ---@param opts any Options for this calculation.
----@return number
+---@return DamageEvent
 function LIB_DAMAGE_PREDICTION.add_external_damage(self, target, opts) end
 
 ---Resets the target's forecast and initializes current and maximum health for a new pass.
@@ -867,10 +867,10 @@ function LIB_DAMAGE_PREDICTION.calculate_attack_speed(npc) end
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param time_to_damage number Estimated time until impact.
----@param need_max_damage number
----@param scale number
----@param skip_cd_proc boolean
----@param ignore_autocast boolean
+---@param need_max_damage? number
+---@param scale? number
+---@param skip_cd_proc? boolean
+---@param ignore_autocast? boolean
 ---@return number
 function LIB_DAMAGE_PREDICTION.calculate_damage(self, attacker, target, time_to_damage, need_max_damage, scale, skip_cd_proc, ignore_autocast) end
 
@@ -899,7 +899,7 @@ function LIB_DAMAGE_PREDICTION.calculate_modifiers_will_damage(self, target) end
 ---@param attacker_info table
 ---@param target_ref userdata
 ---@return boolean
----@return any
+---@return number
 ---@return number
 function LIB_DAMAGE_PREDICTION.calculate_need_go(self, attacker_info, target_ref) end
 
@@ -995,7 +995,7 @@ function LIB_DAMAGE_PREDICTION.collect_attack_dot_persist(self, target) end
 ---Example `LIB_DAMAGE_PREDICTION:collect_attacks(target, outgoing_exact)`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param target userdata Target of the operation.
----@param outgoing_exact any
+---@param outgoing_exact? any
 function LIB_DAMAGE_PREDICTION.collect_attacks(self, target, outgoing_exact) end
 
 ---Adds recurring aura damage using observed cadence or individual sources.
@@ -1164,7 +1164,7 @@ function LIB_DAMAGE_PREDICTION.collect_monkey_king_primal_spring(self, target) e
 ---Example `LIB_DAMAGE_PREDICTION:collect_predictions(target, count)`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param target userdata Target of the operation.
----@param count integer Number of entries.
+---@param count? integer Number of entries.
 function LIB_DAMAGE_PREDICTION.collect_predictions(self, target, count) end
 
 ---Filters active attack projectiles and refreshes their flight records.
@@ -1172,7 +1172,7 @@ function LIB_DAMAGE_PREDICTION.collect_predictions(self, target, count) end
 ---Example `LIB_DAMAGE_PREDICTION:collect_projectiles(target, filter_fn)`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param target userdata Target of the operation.
----@param filter_fn function
+---@param filter_fn? function
 function LIB_DAMAGE_PREDICTION.collect_projectiles(self, target, filter_fn) end
 
 ---Estimates when Plasma Field crosses the target and damage at that distance.
@@ -1294,7 +1294,7 @@ function LIB_DAMAGE_PREDICTION.collect_winter_wyvern_splinter_blast(self, target
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param time_to_damage number Estimated time until impact.
----@return number
+---@return number|nil
 function LIB_DAMAGE_PREDICTION.committed_attack_damage(self, attacker, target, time_to_damage) end
 
 ---Matches a damage event to a pending ability projectile by source, target and timing.
@@ -1341,9 +1341,9 @@ function LIB_DAMAGE_PREDICTION.find_rotation_angle(self, attacker_pos, attacker_
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param ref any
 ---@param is_control_by_player boolean
----@param override_radius number
----@return any
----@return any
+---@param override_radius? number
+---@return number
+---@return userdata|nil
 function LIB_DAMAGE_PREDICTION.find_target(self, ref, is_control_by_player, override_radius) end
 
 ---Combines attacker and target damage adjustments for the current attack phase.
@@ -1354,14 +1354,14 @@ function LIB_DAMAGE_PREDICTION.find_target(self, ref, is_control_by_player, over
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param time_to_damage number Estimated time until impact.
----@param reflect_back_to_attacker any
----@param skip_cd_proc boolean
----@param ignore_autocast boolean
----@param policy any
----@param phase any
----@param intent any
----@param orb_ability any
----@param attack_snapshot any
+---@param reflect_back_to_attacker? any
+---@param skip_cd_proc? boolean
+---@param ignore_autocast? boolean
+---@param policy? any
+---@param phase? any
+---@param intent? any
+---@param orb_ability? any
+---@param attack_snapshot? any
 ---@return number
 function LIB_DAMAGE_PREDICTION.get_bonus_damage(self, attacker, terpila, attacker_damage, time_to_damage, reflect_back_to_attacker, skip_cd_proc, ignore_autocast, policy, phase, intent, orb_ability, attack_snapshot) end
 
@@ -1369,7 +1369,7 @@ function LIB_DAMAGE_PREDICTION.get_bonus_damage(self, attacker, terpila, attacke
 ---
 ---Example `LIB_DAMAGE_PREDICTION.get_proj_speed(ref)`.
 ---@param ref any
----@return number
+---@return number|nil
 function LIB_DAMAGE_PREDICTION.get_proj_speed(ref) end
 
 ---Checks whether a committed attack or airborne projectile carries Impetus.
@@ -1379,7 +1379,7 @@ function LIB_DAMAGE_PREDICTION.get_proj_speed(ref) end
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@return string
----@return any
+---@return table|nil
 ---@return string|nil
 function LIB_DAMAGE_PREDICTION.imp_committed(self, attacker, target) end
 
@@ -1418,8 +1418,8 @@ function LIB_DAMAGE_PREDICTION.mitigate_damage(dtype, target, attacker, raw, tim
 ---@param js_string any
 ---@param mod_info table
 ---@param abil_name string
----@param check_only_on_exists any
----@param log_add_text any
+---@param check_only_on_exists? any
+---@param log_add_text? any
 ---@return any
 function LIB_DAMAGE_PREDICTION.parse_number(self, json_path, js_string, mod_info, abil_name, check_only_on_exists, log_add_text) end
 
@@ -1449,10 +1449,10 @@ function LIB_DAMAGE_PREDICTION.particle_cp_collect(self, name_sub, cp, at, windo
 ---@param window any
 ---@param px any
 ---@param py any
----@return any
----@return any
----@return any
----@return any
+---@return number|nil
+---@return number|nil
+---@return number|nil
+---@return number|nil
 function LIB_DAMAGE_PREDICTION.particle_cp_near(self, name_sub, cp, at, window, px, py) end
 
 ---Collects the damage sources enabled in opts, processes events and returns the target forecast.
@@ -1522,9 +1522,9 @@ function LIB_DAMAGE_PREDICTION.resolve_orb_composition(self, spec, attacker, abi
 ---@param attacker_ref userdata
 ---@param target_pos Vector
 ---@param is_moving boolean
----@param compensation_forward any
----@param compensation_pos any
----@return any
+---@param compensation_forward? any
+---@param compensation_pos? any
+---@return number
 ---@return number
 function LIB_DAMAGE_PREDICTION.rotate_time_to_attack(self, attacker_ref, target_pos, is_moving, compensation_forward, compensation_pos) end
 
@@ -1550,6 +1550,7 @@ function LIB_DAMAGE_PREDICTION.scan_proj_correction(self) end
 ---
 ---Example `LIB_DAMAGE_PREDICTION:scan_who_attacker_func()`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@return table
 function LIB_DAMAGE_PREDICTION.scan_who_attacker_func(self) end
 
 ---Logs a diagnostic comparison of ordinary attacks and Lil' Shredder shots.
@@ -1599,7 +1600,7 @@ function LIB_DAMAGE_PREDICTION.target_have_bm(self, terpila) end
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param attacker_info table
 ---@param target_ref userdata
----@param is_unit_who_lasthit boolean
+---@param is_unit_who_lasthit? boolean
 ---@return number
 function LIB_DAMAGE_PREDICTION.time_to_deal_damage(self, attacker_info, target_ref, is_unit_who_lasthit) end
 
@@ -1608,6 +1609,526 @@ function LIB_DAMAGE_PREDICTION.time_to_deal_damage(self, attacker_info, target_r
 ---Example `LIB_DAMAGE_PREDICTION.units_get_info(npc, npc_name)`.
 ---@param npc userdata Unit handle.
 ---@param npc_name string
----@return any
+---@return table
 ---@return any
 function LIB_DAMAGE_PREDICTION.units_get_info(npc, npc_name) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.__on_threat_create(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.__on_threat_destroy(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.__on_threat_phase_change(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.__on_threat_update(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._ally_heal_probe(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._bonus_damage_source_facts(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._emit_heal(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._heal_cast_target(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._heal_mul(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._heal_probe(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._heal_probe_drops(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._heal_share(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._linear_entry_time(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._morphling_echo_scale(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._sample_wisp_formation(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._think_expired(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._think_grid(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._think_time(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_alt_flights(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_clock(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_clock_fit(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_clock_poll(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_clock_scan(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_eval_attach(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_find_switch(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_flight(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_fly(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_frame(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_hit_from(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_launch_point(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_anim(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_entity_destroy(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_hit(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_hurt(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_order(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_projectile(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_on_projectile_destroy(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_probe_my(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_probe_row(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_reset(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_sim_start(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_stamp_proj(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_stamp_swing(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_swing(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl0_walk(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_bind(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_bounds(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_classify(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_cleave_src(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_collect_cleave(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_crit(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_crit_billed(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_illusion_pct(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_index(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_owner(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_predict(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_probe_cleave(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_probe_row(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_scan_groups(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_shadow(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._track_chain_frost(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_bill(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_bind(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_cold_sample(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_cold_scan(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_cold_seed(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_drop_gen(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_emit(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_gen_new(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_project(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._wisp_tick(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.attack_class(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.attack_class_mult(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.attack_hand(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.barrier_break_time(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_chaos_knight_armageddon(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_death_prophet_witchcraft(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_heal_casts(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_heal_modifiers(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_heal_projectiles(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_kunkka_ghostship(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_pangolier_swashbuckle(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_sandking_burrowstrike_spines(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_techies_sticky_bomb(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_undying_bite(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.collect_wisp_spirits(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.get_incoming_forecast(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.healed_hp(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.hp_loss(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.loss_spread(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.observe_wisp_explosion(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.observe_wisp_generation(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.observe_wisp_guardian_create(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.observe_wisp_guardian_destroy(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.spell_is_lethal(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.split_heals(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.stifling_dagger_damage(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.time_l0_request(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.time_my_hit_window(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.time_my_swing_target(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.time_order_ticks(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.time_order_vetoed(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.time_stop_deadline(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.turn_ticks(...) end

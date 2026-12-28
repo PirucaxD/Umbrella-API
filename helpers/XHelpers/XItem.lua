@@ -9,7 +9,7 @@ XHelpers.XItem = {}
 ---Example `XHelpers.XItem:GetKeybinds(item)`.
 ---@param self XHelpers.XItem Receiver supplied automatically by the colon call syntax.
 ---@param item userdata Item handle.
----@return any
+---@return table
 function XHelpers.XItem.GetKeybinds(self, item) end
 
 ---Finds an item's slot by reference in the owner's inventory cache.
@@ -40,7 +40,7 @@ function XHelpers.XItem.RGetCost(self, item_name) end
 ---Example `XHelpers.XItem:RGetItemCategory(item_name)`.
 ---@param self XHelpers.XItem Receiver supplied automatically by the colon call syntax.
 ---@param item_name string Internal item name.
----@return string
+---@return string|nil
 function XHelpers.XItem.RGetItemCategory(self, item_name) end
 
 ---Parses recipe components and selects the main component using cost and recipe status.
@@ -48,7 +48,7 @@ function XHelpers.XItem.RGetItemCategory(self, item_name) end
 ---Example `XHelpers.XItem:RGetMainItemInRecipe(item_name, not_strict)`.
 ---@param self XHelpers.XItem Receiver supplied automatically by the colon call syntax.
 ---@param item_name string Internal item name.
----@param not_strict any
+---@param not_strict? any
 ---@return any
 function XHelpers.XItem.RGetMainItemInRecipe(self, item_name, not_strict) end
 
@@ -57,7 +57,7 @@ function XHelpers.XItem.RGetMainItemInRecipe(self, item_name, not_strict) end
 ---Example `XHelpers.XItem:RGetNeutralItemTier(item_name)`.
 ---@param self XHelpers.XItem Receiver supplied automatically by the colon call syntax.
 ---@param item_name string Internal item name.
----@return number
+---@return string|number
 function XHelpers.XItem.RGetNeutralItemTier(self, item_name) end
 
 ---Checks whether any requested item is a direct component of a recipe.
@@ -130,5 +130,20 @@ function XHelpers.XItem.RIsUpgrades(self, item_name) end
 ---
 ---Example `XHelpers.XItem.SortedByCategory(items)`.
 ---@param items table
----@return any
+---@return string[]
 function XHelpers.XItem.SortedByCategory(items) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XItem.RCanBeUsedWithoutInventory(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XItem.RIsAllowedInBackpack(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XItem.RIsPurchasable(...) end

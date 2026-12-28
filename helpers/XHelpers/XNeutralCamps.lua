@@ -40,7 +40,7 @@ function XHelpers.XNeutralCamps.GetDotaPlusTimerPositionInfo(self) end
 ---Example `XHelpers.XNeutralCamps:GetNeutralsMovespeed(neutrals)`.
 ---@param self XHelpers.XNeutralCamps Receiver supplied automatically by the colon call syntax.
 ---@param neutrals any
----@return any
+---@return table
 function XHelpers.XNeutralCamps.GetNeutralsMovespeed(self, neutrals) end
 
 ---Lists possible camp compositions consistent with the observed unit names and counts.

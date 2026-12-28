@@ -24,8 +24,8 @@ function LIB_HEROES_DATA.helpers.amplify(ent) end
 ---
 ---Example `LIB_HEROES_DATA.helpers.astral_duration(ent, include_unsafe_mods, disable_bkb_check)`.
 ---@param ent userdata Entity under consideration.
----@param include_unsafe_mods boolean
----@param disable_bkb_check any
+---@param include_unsafe_mods? boolean
+---@param disable_bkb_check? any
 ---@return number
 function LIB_HEROES_DATA.helpers.astral_duration(ent, include_unsafe_mods, disable_bkb_check) end
 
@@ -68,14 +68,14 @@ function LIB_HEROES_DATA.helpers.blind_amount(ent) end
 ---@param pos Vector
 ---@param your_hero_hull_radius number
 ---@param need_debug boolean
----@return number
+---@return Vector|nil
 function LIB_HEROES_DATA.helpers.calc_safe_pos(your_pos, pos, your_hero_hull_radius, need_debug) end
 
 ---Returns the centroid by averaging the position vectors.
 ---
 ---Example `LIB_HEROES_DATA.helpers.calculate_average_point(positions)`.
 ---@param positions any
----@return number
+---@return Vector
 function LIB_HEROES_DATA.helpers.calculate_average_point(positions) end
 
 ---Checks whether the attacker and target allow a normal attack, accounting for teleporting and disarm.
@@ -83,8 +83,8 @@ function LIB_HEROES_DATA.helpers.calculate_average_point(positions) end
 ---Example `LIB_HEROES_DATA.helpers.can_attack(source, target, ignore_ghost_check)`.
 ---@param source any
 ---@param target userdata Target of the operation.
----@param ignore_ghost_check boolean
----@return boolean
+---@param ignore_ghost_check? boolean
+---@return boolean|nil
 function LIB_HEROES_DATA.helpers.can_attack(source, target, ignore_ghost_check) end
 
 ---Tests whether ALWAYS_ETHEREAL_ATTACK is positive.
@@ -99,14 +99,14 @@ function LIB_HEROES_DATA.helpers.can_attack_in_ghost(ent) end
 ---Example `LIB_HEROES_DATA.helpers.can_mirror_ability(ent, include_mirror_shield)`.
 ---@param ent userdata Entity under consideration.
 ---@param include_mirror_shield boolean
----@return boolean
+---@return boolean|nil
 function LIB_HEROES_DATA.helpers.can_mirror_ability(ent, include_mirror_shield) end
 
 ---Treats movement as available when estimated control duration is at most zero.
 ---
 ---Example `LIB_HEROES_DATA.helpers.can_move(ent, igonre_hex)`.
 ---@param ent userdata Entity under consideration.
----@param igonre_hex any
+---@param igonre_hex? any
 ---@return boolean
 function LIB_HEROES_DATA.helpers.can_move(ent, igonre_hex) end
 
@@ -124,7 +124,7 @@ function LIB_HEROES_DATA.helpers.closest_point_on_line(start_point, end_point, p
 ---
 ---Example `LIB_HEROES_DATA.helpers.control_duration(ent, ignore_hex)`.
 ---@param ent userdata Entity under consideration.
----@param ignore_hex boolean
+---@param ignore_hex? boolean
 ---@return number
 function LIB_HEROES_DATA.helpers.control_duration(ent, ignore_hex) end
 
@@ -165,8 +165,8 @@ function LIB_HEROES_DATA.helpers.dist_to_2d(vector_1, vector_2) end
 ---Example `LIB_HEROES_DATA.helpers.etherials(ent, damage, timeoffset, need_multiplier)`.
 ---@param ent userdata Entity under consideration.
 ---@param damage number Damage amount.
----@param timeoffset any
----@param need_multiplier any
+---@param timeoffset? any
+---@param need_multiplier? any
 ---@return number
 function LIB_HEROES_DATA.helpers.etherials(ent, damage, timeoffset, need_multiplier) end
 
@@ -184,7 +184,7 @@ function LIB_HEROES_DATA.helpers.etherials(ent, damage, timeoffset, need_multipl
 ---@param allow_meepo_clone any
 ---@param is_teammates boolean
 ---@param need_debug boolean
----@return any
+---@return Vector|nil
 function LIB_HEROES_DATA.helpers.find_average_point(my_ent, my_team, scan_radius, radius, time, min_count, allow_invul, allow_bkb, allow_meepo_clone, is_teammates, need_debug) end
 
 ---Searches for an area target point and also returns the number of candidate units.
@@ -202,8 +202,8 @@ function LIB_HEROES_DATA.helpers.find_average_point(my_ent, my_team, scan_radius
 ---@param include_creep boolean
 ---@param override_pos Vector
 ---@param need_debug boolean
----@return number
----@return number
+---@return Vector|nil
+---@return number|nil
 function LIB_HEROES_DATA.helpers.find_best_point(my_pos, my_team, target, radius, time, cast_range, skip_self_check, is_teammates, include_illusion, include_creep, override_pos, need_debug) end
 
 ---Returns the first intersection between a segment and the four sides of a box.
@@ -222,7 +222,7 @@ function LIB_HEROES_DATA.helpers.find_box_point(spot, start_pos, end_pos) end
 ---@param rayDirection any
 ---@param sphereCenter any
 ---@param sphereRadius any
----@return number|nil
+---@return Vector|nil
 function LIB_HEROES_DATA.helpers.find_intersection_ray_to_circle(rayStart, rayDirection, sphereCenter, sphereRadius) end
 
 ---Returns x and y coordinates of the intersection of two XY segments, or nil.
@@ -232,7 +232,7 @@ function LIB_HEROES_DATA.helpers.find_intersection_ray_to_circle(rayStart, rayDi
 ---@param B any
 ---@param C any
 ---@param D any
----@return table|nil
+---@return Vector|nil
 function LIB_HEROES_DATA.helpers.find_segment_intersection(A, B, C, D) end
 
 ---Recursively generates combinations of the requested length as strings of indices without repetitions.
@@ -240,7 +240,7 @@ function LIB_HEROES_DATA.helpers.find_segment_intersection(A, B, C, D) end
 ---Example `LIB_HEROES_DATA.helpers.generate_combinations(arr, k)`.
 ---@param arr any
 ---@param k any
----@return any
+---@return string[]
 function LIB_HEROES_DATA.helpers.generate_combinations(arr, k) end
 
 ---Generates subsets that contain the required element.
@@ -248,7 +248,7 @@ function LIB_HEROES_DATA.helpers.generate_combinations(arr, k) end
 ---Example `LIB_HEROES_DATA.helpers.generate_combinations_with_element(input_list, element)`.
 ---@param input_list table
 ---@param element any
----@return any
+---@return table
 function LIB_HEROES_DATA.helpers.generate_combinations_with_element(input_list, element) end
 
 ---Adjusts Aftershock radius for the level-dependent Echo Slam bonus.
@@ -278,8 +278,8 @@ function LIB_HEROES_DATA.helpers.get_combo_units(additional_units, only_creeps) 
 ---
 ---Example `LIB_HEROES_DATA.helpers.get_move_speed(ent, ignore_run_check, ignore_river_bonus)`.
 ---@param ent userdata Entity under consideration.
----@param ignore_run_check boolean
----@param ignore_river_bonus boolean
+---@param ignore_run_check? boolean
+---@param ignore_river_bonus? boolean
 ---@return number
 function LIB_HEROES_DATA.helpers.get_move_speed(ent, ignore_run_check, ignore_river_bonus) end
 
@@ -302,7 +302,7 @@ function LIB_HEROES_DATA.helpers.get_sign(num) end
 ---
 ---Example `LIB_HEROES_DATA.helpers.get_target_movement_forward(target)`.
 ---@param target userdata Target of the operation.
----@return any
+---@return Vector
 function LIB_HEROES_DATA.helpers.get_target_movement_forward(target) end
 
 ---Calculates remaining ethereal time from the ghost modifier expiration.
@@ -325,7 +325,7 @@ function LIB_HEROES_DATA.helpers.has_aeon(ent) end
 ---@param ent userdata Entity under consideration.
 ---@param damage number Damage amount.
 ---@param caster userdata Unit that uses the ability.
----@param time_offset any
+---@param time_offset? any
 ---@return number
 function LIB_HEROES_DATA.helpers.hero_damage_amp(ent, damage, caster, time_offset) end
 
@@ -350,7 +350,7 @@ function LIB_HEROES_DATA.helpers.homing_projectile_time(projectile, target) end
 ---@param target userdata Target of the operation.
 ---@param include_teleports boolean
 ---@param include_charge boolean
----@param exclude_relocate boolean
+---@param exclude_relocate? boolean
 ---@return boolean
 ---@return Vector|nil
 function LIB_HEROES_DATA.helpers.interrupt_ability_check(target, include_teleports, include_charge, exclude_relocate) end
@@ -366,7 +366,7 @@ function LIB_HEROES_DATA.helpers.is_attack_immune(ent) end
 ---
 ---Example `LIB_HEROES_DATA.helpers.is_basic_dispeling(npc)`.
 ---@param npc userdata Unit handle.
----@return boolean
+---@return boolean|nil
 function LIB_HEROES_DATA.helpers.is_basic_dispeling(npc) end
 
 ---Tests numeric state 56, which this library treats as BKB protection.
@@ -393,7 +393,7 @@ function LIB_HEROES_DATA.helpers.is_disarmed(ent) end
 ---
 ---Example `LIB_HEROES_DATA.helpers.is_dispeling_buffs(npc)`.
 ---@param npc userdata Unit handle.
----@return boolean
+---@return boolean|nil
 function LIB_HEROES_DATA.helpers.is_dispeling_buffs(npc) end
 
 ---Tests MUTED, which prevents item use regardless of the source of the mute.
@@ -494,7 +494,7 @@ function LIB_HEROES_DATA.helpers.is_rooted(ent) end
 ---Example `LIB_HEROES_DATA.helpers.is_savable(npc, time)`.
 ---@param npc userdata Unit handle.
 ---@param time number Time value used in the calculation.
----@return boolean
+---@return boolean|nil
 function LIB_HEROES_DATA.helpers.is_savable(npc, time) end
 
 ---Checks whether SILENCED prevents spellcasting.
@@ -515,7 +515,7 @@ function LIB_HEROES_DATA.helpers.is_strong_dispeling(npc) end
 ---
 ---Example `LIB_HEROES_DATA.helpers.is_stunned(ent, only_stun)`.
 ---@param ent userdata Entity under consideration.
----@param only_stun any
+---@param only_stun? any
 ---@return boolean
 function LIB_HEROES_DATA.helpers.is_stunned(ent, only_stun) end
 
@@ -559,7 +559,7 @@ function LIB_HEROES_DATA.helpers.is_untargetable_to_enemy(ent) end
 ---Example `LIB_HEROES_DATA.helpers.item_slot_is_active(item_owner, slot, ignore_techies_facet)`.
 ---@param item_owner any
 ---@param slot integer Slot number.
----@param ignore_techies_facet boolean
+---@param ignore_techies_facet? boolean
 ---@return boolean
 function LIB_HEROES_DATA.helpers.item_slot_is_active(item_owner, slot, ignore_techies_facet) end
 
@@ -568,7 +568,7 @@ function LIB_HEROES_DATA.helpers.item_slot_is_active(item_owner, slot, ignore_te
 ---Example `LIB_HEROES_DATA.helpers.last_rotation_time(target, disable_calc_forward_by_move_direction)`.
 ---@param target userdata Target of the operation.
 ---@param disable_calc_forward_by_move_direction boolean
----@return any
+---@return number
 ---@return Vector|nil
 function LIB_HEROES_DATA.helpers.last_rotation_time(target, disable_calc_forward_by_move_direction) end
 
@@ -602,7 +602,7 @@ function LIB_HEROES_DATA.helpers.math_round(what, step) end
 ---Example `LIB_HEROES_DATA.helpers.medusa_shield(ent, damage)`.
 ---@param ent userdata Entity under consideration.
 ---@param damage number Damage amount.
----@return any
+---@return number
 function LIB_HEROES_DATA.helpers.medusa_shield(ent, damage) end
 
 ---Checks Mirror Shield availability and readiness and returns item data on success.
@@ -647,7 +647,7 @@ function LIB_HEROES_DATA.helpers.pma(npc, self_buff, m_a) end
 ---@param radius number Radius around the center point.
 ---@param need_debug boolean
 ---@return boolean
----@return any
+---@return number
 function LIB_HEROES_DATA.helpers.point_in_aoe_skill_area(my_ent, target_pos, cast_pos, cast_range, radius, need_debug) end
 
 ---Tests a point against a linear ability area using heading and distance to the segment, including the
@@ -661,10 +661,10 @@ function LIB_HEROES_DATA.helpers.point_in_aoe_skill_area(my_ent, target_pos, cas
 ---@param min_radius number
 ---@param max_radius number
 ---@param need_debug boolean
----@param override_start_pos any
----@param allowed_angle number
----@return any
----@return any
+---@param override_start_pos? any
+---@param allowed_angle? number
+---@return boolean
+---@return number
 function LIB_HEROES_DATA.helpers.point_in_linear_skill_area(my_ent, pos, cast_range, cast_pos, min_radius, max_radius, need_debug, override_start_pos, allowed_angle) end
 
 ---Estimates final magical damage after resistance, amplification, barriers, and defenses.
@@ -673,8 +673,8 @@ function LIB_HEROES_DATA.helpers.point_in_linear_skill_area(my_ent, pos, cast_ra
 ---@param ent userdata Entity under consideration.
 ---@param caster userdata Unit that uses the ability.
 ---@param damage number Damage amount.
----@param time_offset any
----@param manual_mods any
+---@param time_offset? any
+---@param manual_mods? any
 ---@return number
 function LIB_HEROES_DATA.helpers.predict_magic_damage(ent, caster, damage, time_offset, manual_mods) end
 
@@ -684,11 +684,11 @@ function LIB_HEROES_DATA.helpers.predict_magic_damage(ent, caster, damage, time_
 ---@param ent userdata Entity under consideration.
 ---@param caster userdata Unit that uses the ability.
 ---@param damage number Damage amount.
----@param time_offset any
----@param minus_armor any
----@param ignore_items_minus_armor boolean
----@param ignore_brooch boolean
----@param ignore_shield boolean
+---@param time_offset? any
+---@param minus_armor? any
+---@param ignore_items_minus_armor? boolean
+---@param ignore_brooch? boolean
+---@param ignore_shield? boolean
 ---@return number
 function LIB_HEROES_DATA.helpers.predict_physic_damage(ent, caster, damage, time_offset, minus_armor, ignore_items_minus_armor, ignore_brooch, ignore_shield) end
 
@@ -698,15 +698,15 @@ function LIB_HEROES_DATA.helpers.predict_physic_damage(ent, caster, damage, time
 ---@param my_ent userdata
 ---@param target userdata Target of the operation.
 ---@param max_time number
----@param passed_time number
----@param proj_speed number
----@param move_speed number
----@param debug any
----@param start_pos Vector
----@param forward any
----@param target_pos Vector
----@param need_z_proj_calc boolean
----@param disable_calc_forward_by_move_direction boolean
+---@param passed_time? number
+---@param proj_speed? number
+---@param move_speed? number
+---@param debug? any
+---@param start_pos? Vector
+---@param forward? any
+---@param target_pos? Vector
+---@param need_z_proj_calc? boolean
+---@param disable_calc_forward_by_move_direction? boolean
 ---@return Vector
 ---@return any
 ---@return number
@@ -719,9 +719,9 @@ function LIB_HEROES_DATA.helpers.predict_pos(my_ent, target, max_time, passed_ti
 ---@param ent userdata Entity under consideration.
 ---@param caster userdata Unit that uses the ability.
 ---@param damage number Damage amount.
----@param time_offset any
----@param manual_mods any
----@param axe_culling_blade any
+---@param time_offset? any
+---@param manual_mods? any
+---@param axe_culling_blade? any
 ---@return number
 function LIB_HEROES_DATA.helpers.predict_pure_damage(ent, caster, damage, time_offset, manual_mods, axe_culling_blade) end
 
@@ -739,7 +739,7 @@ function LIB_HEROES_DATA.helpers.projectile_travel_time(ent, distance, target_po
 ---
 ---Example `LIB_HEROES_DATA.helpers.root_duration(ent, disable_bkb_check)`.
 ---@param ent userdata Entity under consideration.
----@param disable_bkb_check any
+---@param disable_bkb_check? any
 ---@return number
 function LIB_HEROES_DATA.helpers.root_duration(ent, disable_bkb_check) end
 
@@ -748,7 +748,7 @@ function LIB_HEROES_DATA.helpers.root_duration(ent, disable_bkb_check) end
 ---Example `LIB_HEROES_DATA.helpers.rotate_time(attacker, target_pos, need_calc_time_rotate_for_move)`.
 ---@param attacker userdata Source of the attack.
 ---@param target_pos Vector
----@param need_calc_time_rotate_for_move any
+---@param need_calc_time_rotate_for_move? any
 ---@return any
 ---@return number
 function LIB_HEROES_DATA.helpers.rotate_time(attacker, target_pos, need_calc_time_rotate_for_move) end
@@ -793,6 +793,8 @@ function LIB_HEROES_DATA.helpers.skill_cast_time(skill_name) end
 
 ---Reduces damage by a percentage using damage * (100 - percent) / 100.
 ---
+---**Correction:** The second parameter is described as a number of entries. It is the percentage that comes off.
+---
 ---Example `LIB_HEROES_DATA.helpers.spec_armor(damage, count)`.
 ---@param damage number Damage amount.
 ---@param count integer Number of entries.
@@ -810,9 +812,11 @@ function LIB_HEROES_DATA.helpers.special_hero_reduce_damage(ent, damage, damage_
 
 ---Estimates remaining stun duration, optionally including Hex.
 ---
+---**Correction:** The text calls the hex an option. It is the other way round: a hex counts by default, and `only_stun` leaves it out.
+---
 ---Example `LIB_HEROES_DATA.helpers.stun_duration(ent, only_stun)`.
 ---@param ent userdata Entity under consideration.
----@param only_stun any
+---@param only_stun? any
 ---@return number
 function LIB_HEROES_DATA.helpers.stun_duration(ent, only_stun) end
 
@@ -834,7 +838,7 @@ function LIB_HEROES_DATA.helpers.to_angle(input) end
 ---
 ---Example `LIB_HEROES_DATA.helpers.tornado_duration(ent, disable_bkb_check)`.
 ---@param ent userdata Entity under consideration.
----@param disable_bkb_check any
+---@param disable_bkb_check? any
 ---@return number
 function LIB_HEROES_DATA.helpers.tornado_duration(ent, disable_bkb_check) end
 
@@ -843,8 +847,8 @@ function LIB_HEROES_DATA.helpers.tornado_duration(ent, disable_bkb_check) end
 ---Example `LIB_HEROES_DATA.helpers.value(ability, value, lvl)`.
 ---@param ability userdata Ability handle.
 ---@param value any
----@param lvl any
----@return any
+---@param lvl? any
+---@return number
 function LIB_HEROES_DATA.helpers.value(ability, value, lvl) end
 
 ---Returns the signed 2D cross product x1*y2 - y1*x2.
@@ -854,3 +858,68 @@ function LIB_HEROES_DATA.helpers.value(ability, value, lvl) end
 ---@param vec2 Vector
 ---@return number
 function LIB_HEROES_DATA.helpers.vector_mult(vec1, vec2) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.aura_die_time(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_active(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_angle(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_blocked(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_discover(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_is_generic(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_report(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.incoming_scale(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.is_bex_mass_predicted(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.magic_damage_wasted(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.mod_number(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.no_magic_damage_duration(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.helpers.predict_attack_damage(...) end

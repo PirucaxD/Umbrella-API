@@ -131,3 +131,53 @@ function JungleCampsManager.update_camps_is_farmed(self) end
 ---Example `JungleCampsManager:update_camps_type()`.
 ---@param self JungleCampsManager Receiver supplied automatically by the colon call syntax.
 function JungleCampsManager.update_camps_type(self) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_golem_parent_camp(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_guaranteed_missing_neutrals(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_neutral_group_main_icon(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_neutral_group_neutrals(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_neutral_groups(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_possible_neutral_groups(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.get_spawn_templates(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.match_golem_split_death(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.seconds_to_spawn(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCampsManager.try_restore_creep(...) end

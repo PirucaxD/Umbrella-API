@@ -11,5 +11,5 @@ local ProjectilesByName = {}
 ---Parameter names are inferred from a matching debug record.
 ---@param t any
 ---@param k any
----@return any
+---@return table
 function ProjectilesByName.__index(t, k) end

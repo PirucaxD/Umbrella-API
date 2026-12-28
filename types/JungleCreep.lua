@@ -16,7 +16,7 @@ function JungleCreep.__init__(self, creep_ref) end
 ---
 ---Example `creep:get_creation_number()`.
 ---@param self JungleCreep Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function JungleCreep.get_creation_number(self) end
 
 ---Returns estimated damage per second for the creep.
@@ -72,7 +72,7 @@ function JungleCreep.get_name_npc(self) end
 ---
 ---Example `creep:get_stacked_count()`.
 ---@param self JungleCreep Receiver supplied automatically by the colon call syntax.
----@return number
+---@return number|nil
 function JungleCreep.get_stacked_count(self) end
 
 ---Returns the creep’s team number.

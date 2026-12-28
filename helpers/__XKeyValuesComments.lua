@@ -24,8 +24,8 @@ function __XKeyValuesComments.constructor(self, comments, endOfLineComment) end
 ---
 ---Example `__XKeyValuesComments:EndOfLineComment(end_of_line_comment)`.
 ---@param self __XKeyValuesComments Receiver supplied automatically by the colon call syntax.
----@param end_of_line_comment any
----@return any
+---@param end_of_line_comment? any
+---@return string
 function __XKeyValuesComments.EndOfLineComment(self, end_of_line_comment) end
 
 ---Returns the node's internal list of comments.

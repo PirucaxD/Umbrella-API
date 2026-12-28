@@ -108,8 +108,8 @@ function __XVectorTarget.StartWidth(self, start_width) end
 ---
 ---Example `__XVectorTarget:Width(start_width, end_width)`.
 ---@param self __XVectorTarget Receiver supplied automatically by the colon call syntax.
----@param start_width any
----@param end_width any
+---@param start_width? any
+---@param end_width? any
 ---@return number
 ---@return number
 function __XVectorTarget.Width(self, start_width, end_width) end

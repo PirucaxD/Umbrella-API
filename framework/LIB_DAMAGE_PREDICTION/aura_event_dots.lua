@@ -58,7 +58,7 @@ function LIB_DAMAGE_PREDICTION.aura_event_dots.crystal_maiden_freezing_field.lif
 ---
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.crystal_maiden_freezing_field.radius_kv(ability)`.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.crystal_maiden_freezing_field.radius_kv(ability) end
 
 ---Returns raw damage per Freezing Field explosion.
@@ -80,6 +80,8 @@ LIB_DAMAGE_PREDICTION.aura_event_dots.dark_willow_bedlam = {}
 function LIB_DAMAGE_PREDICTION.aura_event_dots.dark_willow_bedlam.host_fallback_radius_kv(ability) end
 
 ---Limits Bedlam host displacement to roaming_radius.
+---
+---**Correction:** The text says that `roaming_radius` is the limit. The game's files have 200 there, and it gave 800.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.dark_willow_bedlam.host_move_cap(ability)`.
 ---@param ability userdata Ability handle.
@@ -147,7 +149,7 @@ function LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.interval_kv(ability)`.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.interval_kv(ability) end
 
 ---Resolves Rocket Barrage radius around Homing Missile using Shard settings.
@@ -155,7 +157,7 @@ function LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.radius_kv(ability, mod)`.
 ---@param ability userdata Ability handle.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.radius_kv(ability, mod) end
 
 ---Estimates a target's share of Homing Missile barrage damage among nearby units.
@@ -366,7 +368,7 @@ LIB_DAMAGE_PREDICTION.aura_event_dots.rattletrap_battery_assault = {}
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param host any
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.rattletrap_battery_assault.raw_damage_fn(ability, attacker, target, host) end
 
 ---Damage prediction rules for razor_eye_of_the_storm.

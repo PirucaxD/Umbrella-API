@@ -42,7 +42,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_cold_feet(attac
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_ember_spirit_flame_guard_debuff(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_ember_spirit_flame_guard_debuff(attacker, mod) end
 
 ---Adjusts Wheel of Wonder lifetime using trap duration and the pull modifier.
@@ -59,7 +59,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_ringmaster_whee
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_shadow_demon_purge_slow(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_shadow_demon_purge_slow(attacker, mod) end
 
 ---Computes Last Word expiry from its debuff duration.
@@ -99,7 +99,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_tiny_avalanche_
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_void_spirit_astral_step_debuff(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_void_spirit_astral_step_debuff(attacker, mod) end
 
 ---Estimates Upheaval expiry from cast start and channel duration.

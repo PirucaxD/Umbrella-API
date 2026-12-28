@@ -17,7 +17,7 @@ function XHelpers.xtable.slice(t, start, stop) end
 ---
 ---Example `XHelpers.xtable.stringify(t, separator)`.
 ---@param t any
----@param separator any
+---@param separator? any
 ---@return string
 function XHelpers.xtable.stringify(t, separator) end
 

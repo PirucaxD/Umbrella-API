@@ -123,7 +123,7 @@ GTD.dot_meta.item_blood_grenade = {}
 ---@param ent userdata Entity under consideration.
 ---@param ability userdata Ability handle.
 ---@param instant_damage number Immediate damage component.
----@param cap number Limit used by the calculation.
+---@param cap? number Limit used by the calculation.
 ---@return number
 function GTD.dot_meta.item_blood_grenade.fn(caster_data, name, ent, ability, instant_damage, cap) end
 
@@ -155,7 +155,7 @@ GTD.dot_meta.item_meteor_hammer = {}
 ---@param ent userdata Entity under consideration.
 ---@param ability userdata Ability handle.
 ---@param instant_damage number Immediate damage component.
----@param cap number Limit used by the calculation.
+---@param cap? number Limit used by the calculation.
 ---@return number
 function GTD.dot_meta.item_meteor_hammer.fn(caster_data, name, ent, ability, instant_damage, cap) end
 
@@ -171,7 +171,7 @@ GTD.dot_meta.item_spirit_vessel = {}
 ---@param ent userdata Entity under consideration.
 ---@param ability userdata Ability handle.
 ---@param instant_damage number Immediate damage component.
----@param cap number Limit used by the calculation.
+---@param cap? number Limit used by the calculation.
 ---@return number
 function GTD.dot_meta.item_spirit_vessel.fn(caster_data, name, ent, ability, instant_damage, cap) end
 

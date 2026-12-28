@@ -452,7 +452,7 @@ DANGEROUSES_LIB.dodgeable.frogmen_congregation_of_the_deep = {}
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.frogmen_congregation_of_the_deep.disable_duration_calc(ability)`.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.frogmen_congregation_of_the_deep.disable_duration_calc(ability) end
 
 ---Timing, area or damage checks for grimstroke_ink_creature.
@@ -1532,7 +1532,7 @@ DANGEROUSES_LIB.dodgeable.big_thunder_lizard_slam.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.big_thunder_lizard_slam.damage.calc(_, arg2, ability) end
 
 ---The damage rules for centaur_double_edge.
@@ -1558,7 +1558,7 @@ DANGEROUSES_LIB.dodgeable.centaur_khan_war_stomp.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.centaur_khan_war_stomp.damage.calc(_, arg2, ability) end
 
 ---The damage rules for chaos_knight_chaos_bolt.
@@ -1822,7 +1822,7 @@ DANGEROUSES_LIB.dodgeable.meepo_poof.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.meepo_poof.damage.calc(_, target, ability) end
 
 ---The damage rules for mirana_arrow.
@@ -1835,7 +1835,7 @@ DANGEROUSES_LIB.dodgeable.mirana_arrow.damage = {}
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
----@param origin_override any
+---@param origin_override? any
 ---@return number
 function DANGEROUSES_LIB.dodgeable.mirana_arrow.damage.calc(caster, target, ability, origin_override) end
 
@@ -1849,7 +1849,7 @@ DANGEROUSES_LIB.dodgeable.mirana_starfall.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return table
 function DANGEROUSES_LIB.dodgeable.mirana_starfall.damage.multi(_, arg2, ability) end
 
 ---The damage rules for monkey_king_boundless_strike.
@@ -1974,7 +1974,7 @@ DANGEROUSES_LIB.dodgeable.polar_furbolg_ursa_warrior_thunder_clap.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.polar_furbolg_ursa_warrior_thunder_clap.damage.calc(_, arg2, ability) end
 
 ---The damage rules for primal_beast_rock_throw.
@@ -2054,7 +2054,7 @@ DANGEROUSES_LIB.dodgeable.snapfire_scatterblast.damage = {}
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
----@param origin_override any
+---@param origin_override? any
 ---@return number
 function DANGEROUSES_LIB.dodgeable.snapfire_scatterblast.damage.calc(caster, target, ability, origin_override) end
 
@@ -2068,7 +2068,7 @@ DANGEROUSES_LIB.dodgeable.sven_storm_bolt.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.sven_storm_bolt.damage.calc(_, arg2, ability) end
 
 ---The damage rules for tidehunter_ravage.
@@ -2107,5 +2107,5 @@ DANGEROUSES_LIB.dodgeable.ursa_earthshock.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.ursa_earthshock.damage.calc(_, arg2, ability) end

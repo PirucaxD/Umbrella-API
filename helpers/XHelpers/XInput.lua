@@ -8,7 +8,7 @@ XHelpers.XInput = {}
 ---
 ---Example `XHelpers.XInput.ButtonCodeFromKeybind(key)`.
 ---@param key any
----@return any
+---@return number
 function XHelpers.XInput.ButtonCodeFromKeybind(key) end
 
 ---Reads the primary key binding for an inventory slot.
@@ -16,7 +16,7 @@ function XHelpers.XInput.ButtonCodeFromKeybind(key) end
 ---Example `XHelpers.XInput:GetInventoryKeybind(slot)`.
 ---@param self XHelpers.XInput Receiver supplied automatically by the colon call syntax.
 ---@param slot integer Slot number.
----@return any
+---@return table
 function XHelpers.XInput.GetInventoryKeybind(self, slot) end
 
 ---Reads the quickcast key binding for an inventory slot.
@@ -70,3 +70,23 @@ function XHelpers.XInput.IsShiftDown(self) end
 ---@param code any
 ---@return any
 function XHelpers.XInput.KeybindFromButtonCode(code) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XInput.GetControlGroupKeybind(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XInput.GetGlyphKeybind(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XInput.GetItemsQuickcastMode(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XInput.GetScanKeybind(...) end

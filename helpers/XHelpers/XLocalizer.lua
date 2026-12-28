@@ -12,7 +12,7 @@ XHelpers.XLocalizer = {}
 ---@param category any
 ---@param func function Function to invoke.
 ---@param ... any
----@return any
+---@return string
 function XHelpers.XLocalizer.CallLocaledFunction(self, locale, category, func, ...) end
 
 ---Maps a game language name to a library language code, defaulting to Steam's current language.
@@ -27,7 +27,7 @@ function XHelpers.XLocalizer.GameLanguageToLanguage(self, language) end
 ---
 ---Example `XHelpers.XLocalizer:GetLanguage()`.
 ---@param self XHelpers.XLocalizer Receiver supplied automatically by the colon call syntax.
----@return any
+---@return string
 function XHelpers.XLocalizer.GetLanguage(self) end
 
 ---Selects one of three Russian word forms by count, handling 11–14 specially. Returns nothing for other
@@ -38,7 +38,7 @@ function XHelpers.XLocalizer.GetLanguage(self) end
 ---@param n any
 ---@param forms any
 ---@param language any
----@return any
+---@return string|nil
 function XHelpers.XLocalizer.GetPluralForm(self, n, forms, language) end
 
 ---Indexes abilities by owner for localized labels that include a hero or unit.
@@ -52,7 +52,7 @@ function XHelpers.XLocalizer.Init(self) end
 ---Example `XHelpers.XLocalizer:LanguageToISO639(language)`.
 ---@param self XHelpers.XLocalizer Receiver supplied automatically by the colon call syntax.
 ---@param language any
----@return any
+---@return string|nil
 function XHelpers.XLocalizer.LanguageToISO639(self, language) end
 
 ---Looks up a localized item or ability name, falling back to a readable version of its internal name.
@@ -60,7 +60,7 @@ function XHelpers.XLocalizer.LanguageToISO639(self, language) end
 ---Example `XHelpers.XLocalizer:LocalizeAbilityName(name)`.
 ---@param self XHelpers.XLocalizer Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@return any
+---@return string
 function XHelpers.XLocalizer.LocalizeAbilityName(self, name) end
 
 ---Builds an owner-aware localized ability label, handling items separately.
@@ -68,8 +68,8 @@ function XHelpers.XLocalizer.LocalizeAbilityName(self, name) end
 ---Example `XHelpers.XLocalizer:LocalizeAbilityNameWithOwner(name, return_table)`.
 ---@param self XHelpers.XLocalizer Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@param return_table table
----@return any
+---@param return_table? boolean
+---@return string|table
 function XHelpers.XLocalizer.LocalizeAbilityNameWithOwner(self, name, return_table) end
 
 ---Returns a localized primary attribute name for an attribute ID.
@@ -77,7 +77,7 @@ function XHelpers.XLocalizer.LocalizeAbilityNameWithOwner(self, name, return_tab
 ---Example `XHelpers.XLocalizer:LocalizeAttribute(attribute)`.
 ---@param self XHelpers.XLocalizer Receiver supplied automatically by the colon call syntax.
 ---@param attribute any
----@return any
+---@return string
 function XHelpers.XLocalizer.LocalizeAttribute(self, attribute) end
 
 ---Looks up a translated team label by team ID.

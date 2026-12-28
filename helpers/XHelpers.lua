@@ -66,7 +66,7 @@ function XHelpers.BaseScript(script) end
 ---Example `XHelpers.EmitCallback(callback_name)`.
 ---@param callback_name string Event name or callback ID.
 ---@param ... any
----@return any
+---@return table
 function XHelpers.EmitCallback(callback_name, ...) end
 
 ---Returns the build identifier in name and the display label in pretty_name.
@@ -135,7 +135,7 @@ function XHelpers.IsFirstLoad() end
 ---Returns the current update tick stored by the library.
 ---
 ---Example `XHelpers.UpdateTick()`.
----@return any
+---@return number
 function XHelpers.UpdateTick() end
 
 ---Binds script methods to CallbacksManager and calls Init and RegLocalizerTokens when present.
@@ -145,3 +145,21 @@ function XHelpers.UpdateTick() end
 ---@param name? string Lookup name.
 ---@return table
 function XHelpers.WrapCallbacks(script, name) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.IsGameThreadReady(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.IsSameMatchReload(...) end
+
+---A table of functions seen in the game. By its name it makes a pool of something. Of what, we do not know.
+XHelpers.PoolManager = {}
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.PoolManager.new(...) end

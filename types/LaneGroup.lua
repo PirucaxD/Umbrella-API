@@ -41,7 +41,7 @@ function LaneGroup.can_add_creep(self, arg2) end
 ---Parameter names are inferred from a matching debug record.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@param attacker userdata Source of the attack.
----@param divisor any
+---@param divisor? any
 ---@return boolean
 function LaneGroup.can_be_farmed_by(self, attacker, divisor) end
 
@@ -59,7 +59,7 @@ function LaneGroup.get_creeps_health(self) end
 ---Example `group:get_current_group_position()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.get_current_group_position`.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
----@return any
+---@return Vector
 function LaneGroup.get_current_group_position(self) end
 
 ---Estimates how long the specified unit would take to clear the group.
@@ -69,7 +69,7 @@ function LaneGroup.get_current_group_position(self) end
 ---Only the positional arity was recovered.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@param arg3 any Positional argument. The original name is unavailable or repeated.
+---@param arg3? any Positional argument. The original name is unavailable or repeated.
 ---@return number
 function LaneGroup.get_farm_time_for(self, arg2, arg3) end
 
@@ -90,7 +90,7 @@ function LaneGroup.get_gold_bounty(self) end
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param npc_movespeed any
----@return any
+---@return Vector
 function LaneGroup.get_meeting_position(self, npc, npc_movespeed) end
 
 ---Returns the movement speed of the group.
@@ -107,7 +107,7 @@ function LaneGroup.get_movespeed(self) end
 ---Example `group:index()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.index`.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function LaneGroup.index(self) end
 
 ---Checks whether the group belongs to the local team.
@@ -166,7 +166,7 @@ function LaneGroup.new(self, arg2, arg3) end
 ---Example `group:position()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.position`.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
----@return any
+---@return Vector
 function LaneGroup.position(self) end
 
 ---Returns the point used to draw the group.
@@ -174,7 +174,7 @@ function LaneGroup.position(self) end
 ---Example `group:position_draw()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.position_draw`.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
----@return any
+---@return Vector
 function LaneGroup.position_draw(self) end
 
 ---Detaches a creep from the group.
@@ -191,7 +191,7 @@ function LaneGroup.remove_creep(self, creep) end
 ---Example `group:type()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.type`.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function LaneGroup.type(self) end
 
 ---Recomputes the route along the lane.

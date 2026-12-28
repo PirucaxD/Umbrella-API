@@ -36,7 +36,7 @@ function XHelpers.xkv.GetAbilityKeyValues(self, name) end
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
 ---@param return_simple any
----@return any
+---@return table
 function XHelpers.xkv.GetAbilitySpecials(self, name, return_simple) end
 
 ---Counts slots before AbilityTalentStart, defaulting to nine when the field is missing.
@@ -78,7 +78,7 @@ function XHelpers.xkv.GetHeroPrimaryAttribute(self, name) end
 ---Example `XHelpers.xkv:GetKV(name)`.
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@return any
+---@return table
 function XHelpers.xkv.GetKV(self, name) end
 
 ---Collects unique neutral abilities in the order of localized neutral names.
@@ -102,8 +102,8 @@ function XHelpers.xkv.GetUnitAbilities(self, name, include_talents) end
 ---Example `XHelpers.xkv:GetUnitAbilityCount(unit_name, exclude_empty, fast)`.
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
 ---@param unit_name string
----@param exclude_empty boolean
----@param fast any
+---@param exclude_empty? boolean
+---@param fast? any
 ---@return number
 function XHelpers.xkv.GetUnitAbilityCount(self, unit_name, exclude_empty, fast) end
 
@@ -149,8 +149,8 @@ function XHelpers.xkv.LoadKVfromVPK(self, name) end
 ---Example `XHelpers.xkv:RGetSpecialRequirements(special, condition)`.
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
 ---@param special any
----@param condition any
----@return any
+---@param condition? any
+---@return table|nil
 function XHelpers.xkv.RGetSpecialRequirements(self, special, condition) end
 
 ---Resolves a numeric special value for a level and conditions. Returns zero at level zero or for a missing
@@ -161,7 +161,7 @@ function XHelpers.xkv.RGetSpecialRequirements(self, special, condition) end
 ---@param special any
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.xkv.RParseSpecials(self, special, level, ctx) end
 
 ---Splits flag names, looks them up in an enum and sums the values. Unknown names contribute zero.

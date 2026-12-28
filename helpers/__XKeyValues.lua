@@ -213,7 +213,7 @@ function __XKeyValues.IsRoot(self) end
 ---
 ---Example `__XKeyValues:Key(key)`.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@param key any
+---@param key? any
 ---@return any
 function __XKeyValues.Key(self, key) end
 
@@ -253,6 +253,6 @@ function __XKeyValues.ToTable(self) end
 ---
 ---Example `__XKeyValues:Value(value)`.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@param value any
+---@param value? any
 ---@return string
 function __XKeyValues.Value(self, value) end

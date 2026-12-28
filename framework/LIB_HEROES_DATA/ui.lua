@@ -154,8 +154,8 @@ LIB_HEROES_DATA.ui.options_root = {}
 ---Example `LIB_HEROES_DATA.ui.options_root:create(name, align)`.
 ---@param self LIB_HEROES_DATA.ui.options_root Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@param align any
----@return any
+---@param align? any
+---@return table
 function LIB_HEROES_DATA.ui.options_root.create(self, name, align) end
 
 ---Menu state and event handlers for options_surround_block.
@@ -186,8 +186,8 @@ LIB_HEROES_DATA.ui.options_tab = {}
 ---Example `LIB_HEROES_DATA.ui.options_tab:create(name, align)`.
 ---@param self LIB_HEROES_DATA.ui.options_tab Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@param align any
----@return any
+---@param align? any
+---@return table
 function LIB_HEROES_DATA.ui.options_tab.create(self, name, align) end
 
 ---Menu state and event handlers for options_ts_extra.
@@ -214,7 +214,7 @@ function LIB_HEROES_DATA.ui.options_ts_extra.drag_restrict(self, state) end
 ---Example `LIB_HEROES_DATA.ui.options_ts_extra:list(only_enabled)`.
 ---@param self LIB_HEROES_DATA.ui.options_ts_extra Receiver supplied automatically by the colon call syntax.
 ---@param only_enabled boolean
----@return any
+---@return table
 function LIB_HEROES_DATA.ui.options_ts_extra.list(self, only_enabled) end
 
 ---Forwards the selection for extra target filters to the widget’s Set method and returns the control.
@@ -222,7 +222,7 @@ function LIB_HEROES_DATA.ui.options_ts_extra.list(self, only_enabled) end
 ---Example `LIB_HEROES_DATA.ui.options_ts_extra:set(...)`.
 ---@param self LIB_HEROES_DATA.ui.options_ts_extra Receiver supplied automatically by the colon call syntax.
 ---@param ... any
----@return any
+---@return table
 function LIB_HEROES_DATA.ui.options_ts_extra.set(self, ...) end
 
 ---Toggles single-selection mode for extra target filters.
@@ -454,8 +454,8 @@ function LIB_HEROES_DATA.ui.options_unit_abilities.drag_restrict(self, state) en
 ---
 ---Example `LIB_HEROES_DATA.ui.options_unit_abilities:list(only_enabled)`.
 ---@param self LIB_HEROES_DATA.ui.options_unit_abilities Receiver supplied automatically by the colon call syntax.
----@param only_enabled boolean
----@return any
+---@param only_enabled? boolean
+---@return table
 function LIB_HEROES_DATA.ui.options_unit_abilities.list(self, only_enabled) end
 
 ---Forwards the selection for controlled unit abilities to the widget’s Set method and returns the control.
@@ -463,7 +463,7 @@ function LIB_HEROES_DATA.ui.options_unit_abilities.list(self, only_enabled) end
 ---Example `LIB_HEROES_DATA.ui.options_unit_abilities:set(...)`.
 ---@param self LIB_HEROES_DATA.ui.options_unit_abilities Receiver supplied automatically by the colon call syntax.
 ---@param ... any
----@return any
+---@return table
 function LIB_HEROES_DATA.ui.options_unit_abilities.set(self, ...) end
 
 ---Toggles single-selection mode for controlled unit abilities.
@@ -507,8 +507,8 @@ function LIB_HEROES_DATA.ui.options_unit_selection._callback_func(self, callback
 ---
 ---Example `LIB_HEROES_DATA.ui.options_unit_selection:list(only_enabled)`.
 ---@param self LIB_HEROES_DATA.ui.options_unit_selection Receiver supplied automatically by the colon call syntax.
----@param only_enabled boolean
----@return any
+---@param only_enabled? boolean
+---@return table
 function LIB_HEROES_DATA.ui.options_unit_selection.list(self, only_enabled) end
 
 ---Forwards the selection for controlled unit selection to the widget’s Set method and returns the control.
@@ -516,7 +516,7 @@ function LIB_HEROES_DATA.ui.options_unit_selection.list(self, only_enabled) end
 ---Example `LIB_HEROES_DATA.ui.options_unit_selection:set(...)`.
 ---@param self LIB_HEROES_DATA.ui.options_unit_selection Receiver supplied automatically by the colon call syntax.
 ---@param ... any
----@return any
+---@return table
 function LIB_HEROES_DATA.ui.options_unit_selection.set(self, ...) end
 
 ---Invokes the change handler for controlled unit selection with the supplied argument.

@@ -36,14 +36,14 @@ function XHelpers.xutil.GetBase(self, position) end
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
 ---@param month any
 ---@param year any
----@return any
+---@return number
 function XHelpers.xutil.GetDaysInMonth(self, month, year) end
 
 ---Subtracts the game start time. Pregame returns zero unless negative times are enabled.
 ---
 ---Example `XHelpers.xutil:GetIngameTime(include_pregame)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
----@param include_pregame boolean
+---@param include_pregame? boolean
 ---@return number
 function XHelpers.xutil.GetIngameTime(self, include_pregame) end
 
@@ -52,7 +52,7 @@ function XHelpers.xutil.GetIngameTime(self, include_pregame) end
 ---Example `XHelpers.xutil:GetMMRRank(mmr)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
 ---@param mmr any
----@return any
+---@return number
 function XHelpers.xutil.GetMMRRank(self, mmr) end
 
 ---Returns the next rank's MMR threshold, nil at the top rank or the first threshold for unknown ranks.
@@ -82,14 +82,14 @@ function XHelpers.xutil.GetRankMMR(self, rank) end
 ---
 ---Example `XHelpers.xutil:GetState()`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function XHelpers.xutil.GetState(self) end
 
 ---Checks the daytime interval, accounting for temporary daylight when no time is supplied.
 ---
 ---Example `XHelpers.xutil:IsDayTime(time_of_day)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
----@param time_of_day any
+---@param time_of_day? any
 ---@return boolean
 function XHelpers.xutil.IsDayTime(self, time_of_day) end
 
@@ -97,7 +97,7 @@ function XHelpers.xutil.IsDayTime(self, time_of_day) end
 ---
 ---Example `XHelpers.xutil:IsInDemoLobby(ignore_cache)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
----@param ignore_cache boolean
+---@param ignore_cache? boolean
 ---@return boolean
 function XHelpers.xutil.IsInDemoLobby(self, ignore_cache) end
 
@@ -113,7 +113,7 @@ function XHelpers.xutil.IsLeapYear(self, year) end
 ---
 ---Example `XHelpers.xutil:IsNightTime(time_of_day)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
----@param time_of_day any
+---@param time_of_day? any
 ---@return boolean
 function XHelpers.xutil.IsNightTime(self, time_of_day) end
 
@@ -136,7 +136,7 @@ function XHelpers.xutil.OpenUrlInExternalBrowser(self, url) end
 ---Example `XHelpers.xutil:ParseBarracksStatus(barracks_status_bit_mask)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
 ---@param barracks_status_bit_mask any
----@return any
+---@return table
 function XHelpers.xutil.ParseBarracksStatus(self, barracks_status_bit_mask) end
 
 ---Decodes tower status by lane and tier. The recovered boundary tables omit bot2.
@@ -144,7 +144,7 @@ function XHelpers.xutil.ParseBarracksStatus(self, barracks_status_bit_mask) end
 ---Example `XHelpers.xutil:ParseTowerStatus(tower_status_bit_mask)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
 ---@param tower_status_bit_mask any
----@return any
+---@return table
 function XHelpers.xutil.ParseTowerStatus(self, tower_status_bit_mask) end
 
 ---Extracts the account ID from the low 32 bits of SteamID64. Returns −1 on conversion failure.
@@ -154,3 +154,8 @@ function XHelpers.xutil.ParseTowerStatus(self, tower_status_bit_mask) end
 ---@param steamid64 any
 ---@return number
 function XHelpers.xutil.SteamID64ToAccountID(self, steamid64) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.xutil.GameTimeToDotaTime(...) end

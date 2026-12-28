@@ -8,21 +8,21 @@ XHelpers.Timers = {}
 ---error.
 ---
 ---Example `local id = XHelpers.Timers:CreateTimer(0.5, fn)`.
----@overload fun(self: XHelpers.Timers, delay: number, fn: function, context?: any): integer
----@overload fun(self: XHelpers.Timers, fn: function): integer
----@overload fun(self: XHelpers.Timers, options: table): integer
+---@overload fun(self: XHelpers.Timers, delay: number, fn: function, context?: any): string
+---@overload fun(self: XHelpers.Timers, fn: function): string
+---@overload fun(self: XHelpers.Timers, options: table): string
 ---@param self XHelpers.Timers Receiver supplied automatically by the colon call syntax.
 ---@param callback function|number|table A delay in seconds, a function or an options table.
 ---@param args? any The callback when the first argument is a delay.
 ---@param context? any Optional context passed to the timer.
----@return integer timer_id
+---@return string timer_id
 function XHelpers.Timers.CreateTimer(self, callback, args, context) end
 
 ---Returns the remaining delay, clamped to zero, or −1 for an unknown timer.
 ---
 ---Example `XHelpers.Timers:GetRemainingTime(id)`.
 ---@param self XHelpers.Timers Receiver supplied automatically by the colon call syntax.
----@param id integer Identifier of the tracked entry.
+---@param id string Identifier of the tracked entry.
 ---@return number
 function XHelpers.Timers.GetRemainingTime(self, id) end
 
@@ -30,7 +30,7 @@ function XHelpers.Timers.GetRemainingTime(self, id) end
 ---
 ---Example `XHelpers.Timers:HandleEventError(id, event, err)`.
 ---@param self XHelpers.Timers Receiver supplied automatically by the colon call syntax.
----@param id integer Identifier of the tracked entry.
+---@param id string Identifier of the tracked entry.
 ---@param event any
 ---@param err any
 function XHelpers.Timers.HandleEventError(self, id, event, err) end
@@ -39,7 +39,7 @@ function XHelpers.Timers.HandleEventError(self, id, event, err) end
 ---
 ---Example `XHelpers.Timers:RemoveTimer(id)`.
 ---@param self XHelpers.Timers Receiver supplied automatically by the colon call syntax.
----@param id integer Identifier of the tracked entry.
+---@param id string Identifier of the tracked entry.
 function XHelpers.Timers.RemoveTimer(self, id) end
 
 ---Clears timers. Keeps entries marked persist unless a full reset is requested.

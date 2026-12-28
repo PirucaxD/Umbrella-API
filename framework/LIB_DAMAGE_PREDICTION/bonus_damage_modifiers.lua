@@ -61,7 +61,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_chilling_touch(at
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_clinkz_searing_arrows(attacker, terpila, attacker_damage, args) end
 
 ---Estimates Shadow Realm charge at attack time and caps the bonus.
@@ -161,7 +161,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_disperser(at
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_enhancement_audacious(attacker, terpila, attacker_damage, args) end
 
 ---Applies Giant Maul's critical strike multiplier.
@@ -191,7 +191,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_gunpowder_ga
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_invisibility_edge_windwalk(attacker, terpila, attacker_damage, args) end
 
 ---Scales Misericorde physical damage with missing health.
@@ -301,7 +301,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_meepo_ransack(att
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_mirana_celestial_quiver(attacker, terpila, attacker_damage, args) end
 
 ---Estimates the active Jingu Mastery physical attack bonus.
@@ -351,7 +351,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_phantom_assassin_
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_puck_shard_attack_bonus(attacker, terpila, attacker_damage, args) end
 
 ---Converts Clockwerk's armor to attack damage through damage_per_armor.
@@ -371,7 +371,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_rattletrap_armor_
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_roshan_bash(attacker, terpila, attacker_damage, args) end
 
 ---Reduces attacker damage if Fade Bolt remains active at impact.
@@ -441,7 +441,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_snapfire_lil_shre
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_sniper_keen_scope(attacker, terpila, attacker_damage, args) end
 
 ---Includes Headshot physical damage during Take Aim.
@@ -471,7 +471,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_special_bonus_man
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_spectre_desolate(attacker, terpila, attacker_damage, args) end
 
 ---Includes Overload damage added by Electric Rave.
@@ -551,5 +551,10 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_ursa_fury_swipes(
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_zuus_lightning_hands(attacker, terpila, attacker_damage, args) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_imp_claw(...) end

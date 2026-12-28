@@ -27,3 +27,8 @@ function XHelpers.protobuf.decodeToJSONfromObject(object) end
 ---@param json string
 ---@return table
 function XHelpers.protobuf.encodeFromJSON(message_type, json) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.protobuf.decodeToJSONfromString(...) end

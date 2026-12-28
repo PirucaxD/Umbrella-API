@@ -108,3 +108,8 @@ function XHelpers.XRender.PagedGridSpritesheetUV(self, paths, tile, tile_width, 
 ---@param color Color Drawing color.
 ---@param sound any
 function XHelpers.XRender.PingLocal(self, position, ping_type, color, sound) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function XHelpers.XRender.FilledCircleProgress(...) end

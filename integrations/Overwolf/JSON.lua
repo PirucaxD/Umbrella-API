@@ -25,8 +25,8 @@ function Overwolf.JSON.asNumber(self, arg2) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@param arg3 any Positional argument. The original name is unavailable or repeated.
----@param arg4 any Positional argument. The original name is unavailable or repeated.
+---@param arg3? any Positional argument. The original name is unavailable or repeated.
+---@param arg4? any Positional argument. The original name is unavailable or repeated.
 ---@return any
 function Overwolf.JSON.decode(self, arg2, arg3, arg4) end
 
@@ -36,8 +36,8 @@ function Overwolf.JSON.decode(self, arg2, arg3, arg4) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@param arg3 any Positional argument. The original name is unavailable or repeated.
----@param arg4 any Positional argument. The original name is unavailable or repeated.
+---@param arg3? any Positional argument. The original name is unavailable or repeated.
+---@param arg4? any Positional argument. The original name is unavailable or repeated.
 ---@return any
 function Overwolf.JSON.encode(self, arg2, arg3, arg4) end
 

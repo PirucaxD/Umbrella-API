@@ -141,7 +141,7 @@ function __AbilityData.is_hidden(self) end
 ---
 ---Example `abilityData:is_toggled()`.
 ---@param self __AbilityData Receiver supplied automatically by the colon call syntax.
----@return boolean
+---@return boolean|nil
 function __AbilityData.is_toggled(self) end
 
 ---Returns the internal name from the underlying ability reference.
@@ -155,7 +155,7 @@ function __AbilityData.name(self) end
 ---
 ---Example `abilityData:name_timer()`.
 ---@param self __AbilityData Receiver supplied automatically by the colon call syntax.
----@return any
+---@return string
 function __AbilityData.name_timer(self) end
 
 ---Returns the ability owner.
@@ -213,7 +213,7 @@ function __AbilityData.seconds_since_last_use(self) end
 ---Example `abilityData:special_value(string_name, lvl)`.
 ---@param self __AbilityData Receiver supplied automatically by the colon call syntax.
 ---@param string_name string
----@param lvl any
+---@param lvl? any
 ---@return number
 function __AbilityData.special_value(self, string_name, lvl) end
 

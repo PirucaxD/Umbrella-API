@@ -10,7 +10,7 @@ KV_LIB = {}
 ---Example `KV_LIB:GetAbilityBehavior(ability_name)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return number
 function KV_LIB.GetAbilityBehavior(self, ability_name) end
 
 ---Maps an AbilityCastAnimation name to an Enum.GameActivity value.
@@ -18,7 +18,7 @@ function KV_LIB.GetAbilityBehavior(self, ability_name) end
 ---Example `KV_LIB:GetAbilityCastAnimation(ability_name)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return number|nil
 function KV_LIB.GetAbilityCastAnimation(self, ability_name) end
 
 ---Extracts AbilityValues or merges the legacy AbilitySpecial entries.
@@ -26,7 +26,7 @@ function KV_LIB.GetAbilityCastAnimation(self, ability_name) end
 ---Example `KV_LIB:GetAbilityKVS(ability_name)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table
 function KV_LIB.GetAbilityKVS(self, ability_name) end
 
 ---Returns special value keys, or the whole value table when the flag is set.
@@ -34,8 +34,8 @@ function KV_LIB.GetAbilityKVS(self, ability_name) end
 ---Example `KV_LIB:GetAbilitySpecialKeys(ability_name, as_hm)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param as_hm any
----@return any
+---@param as_hm? any
+---@return table
 function KV_LIB.GetAbilitySpecialKeys(self, ability_name, as_hm) end
 
 ---Returns the full DOTAAbilities record for an ability or item, or an empty table if absent.
@@ -52,7 +52,7 @@ function KV_LIB.GetAbilitySpecialKeyValues(self, ability_name) end
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param value_name string
----@return any
+---@return string|table
 function KV_LIB.GetAbilitySpecialValue(self, ability_name, value_name) end
 
 ---Returns a hero facet record by index using the original JSON key order.
@@ -95,7 +95,7 @@ function KV_LIB.GetHeroAttribute(self, name) end
 ---Example `KV_LIB:GetKV(name)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@return any
+---@return table
 function KV_LIB.GetKV(self, name) end
 
 ---Merges a hero or unit record with its corresponding base definition.
@@ -111,7 +111,7 @@ function KV_LIB.GetUnitKV(self, name) end
 ---Example `KV_LIB:HasAbilityBehavior(ability_name, behavior)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param behavior any
+---@param behavior integer
 ---@return boolean
 function KV_LIB.HasAbilityBehavior(self, ability_name, behavior) end
 
@@ -120,7 +120,7 @@ function KV_LIB.HasAbilityBehavior(self, ability_name, behavior) end
 ---Example `KV_LIB:HeroIDToName(id)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param id any
----@return any
+---@return string
 function KV_LIB.HeroIDToName(self, id) end
 
 ---Checks AllowedInBackpack. A missing flag on a known item counts as permission.

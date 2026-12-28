@@ -62,5 +62,5 @@ function XHelpers.XModifier.IsSentryWard(self, modifier) end
 ---@param self XHelpers.XModifier Receiver supplied automatically by the colon call syntax.
 ---@param modifier_name string Internal modifier name.
 ---@param ability_or_name string
----@return any
+---@return number
 function XHelpers.XModifier.RGetDispellableType(self, modifier_name, ability_or_name) end

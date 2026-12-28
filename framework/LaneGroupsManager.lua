@@ -22,7 +22,7 @@ function LaneGroupsManager.__spawn_w2s_groups(self, w2s_groups) end
 ---@param self LaneGroupsManager Receiver supplied automatically by the colon call syntax.
 ---@param creep any
 ---@param group_type any
----@return any
+---@return table|nil
 function LaneGroupsManager.add_to_group(self, creep, group_type) end
 
 ---Checks for a change of ownership that invalidates wave membership.
@@ -133,3 +133,18 @@ function LaneGroupsManager.update_groups_positions(self) end
 ---@param self LaneGroupsManager Receiver supplied automatically by the colon call syntax.
 ---@param on_update_call boolean
 function LaneGroupsManager.update_public_field_groups(self, on_update_call) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LaneGroupsManager.get_promoted_wave(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LaneGroupsManager.get_w2s_group_by_index(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LaneGroupsManager.try_add_unresolved_creeps(...) end

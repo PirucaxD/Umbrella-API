@@ -63,3 +63,8 @@ function LIB_DAMAGE_PREDICTION.target_bonus_damage_modifiers.modifier_shadow_dem
 ---@param args table Arguments supplied by the caller.
 ---@return number
 function LIB_DAMAGE_PREDICTION.target_bonus_damage_modifiers.modifier_undying_flesh_golem_slow(attacker, terpila, attacker_damage, args) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.target_bonus_damage_modifiers.modifier_lycan_pack_hunter_marked(...) end

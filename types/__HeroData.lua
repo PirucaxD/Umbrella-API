@@ -59,8 +59,8 @@ function __HeroData.amplify(self) end
 ---Example `heroData:astral_duration(include_unsafe_mods, disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.astral_duration`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param include_unsafe_mods boolean
----@param disable_bkb_check any
+---@param include_unsafe_mods? boolean
+---@param disable_bkb_check? any
 ---@return number
 function __HeroData.astral_duration(self, include_unsafe_mods, disable_bkb_check) end
 
@@ -94,7 +94,7 @@ function __HeroData.bkb_duration(self) end
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.can_reflect_ability`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@param include_mirror_shield boolean
----@return boolean
+---@return boolean|nil
 function __HeroData.can_reflect_ability(self, include_mirror_shield) end
 
 ---Returns the longest remaining stun, hex, taunt or root duration. Hex can be excluded.
@@ -102,7 +102,7 @@ function __HeroData.can_reflect_ability(self, include_mirror_shield) end
 ---Example `heroData:control_duration(ignore_hex)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.control_duration`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param ignore_hex boolean
+---@param ignore_hex? boolean
 ---@return number
 function __HeroData.control_duration(self, ignore_hex) end
 
@@ -182,8 +182,8 @@ function __HeroData.init(self, init_ref) end
 ---Example `heroData:invul_duration(include_unsafe_mods, disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.invul_duration`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param include_unsafe_mods boolean
----@param disable_bkb_check any
+---@param include_unsafe_mods? boolean
+---@param disable_bkb_check? any
 ---@return number
 function __HeroData.invul_duration(self, include_unsafe_mods, disable_bkb_check) end
 
@@ -344,7 +344,7 @@ function __HeroData.is_silenced(self) end
 ---Example `heroData:is_stunned(only_stun)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.is_stunned`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param only_stun any
+---@param only_stun? any
 ---@return boolean
 function __HeroData.is_stunned(self, only_stun) end
 
@@ -431,8 +431,8 @@ function __HeroData.modifier_duration(self, name) end
 ---Example `heroData:movespeed(disable_move_check, ignore_river)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.movespeed`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param disable_move_check any
----@param ignore_river boolean
+---@param disable_move_check? any
+---@param ignore_river? boolean
 ---@return number
 function __HeroData.movespeed(self, disable_move_check, ignore_river) end
 
@@ -452,7 +452,7 @@ function __HeroData.projectile_travel_time(self, distance, target_pos, projectil
 ---Example `heroData:root_duration(disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.root_duration`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param disable_bkb_check any
+---@param disable_bkb_check? any
 ---@return number
 function __HeroData.root_duration(self, disable_bkb_check) end
 
@@ -478,7 +478,7 @@ function __HeroData.silence_duration(self) end
 ---Example `heroData:stun_duration(only_stun)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.stun_duration`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param only_stun any
+---@param only_stun? any
 ---@return number
 function __HeroData.stun_duration(self, only_stun) end
 
@@ -505,7 +505,7 @@ function __HeroData.taunt_duration(self) end
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.time_to_face`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@param target any
----@param type_ any
+---@param type_? any
 ---@return number
 function __HeroData.time_to_face(self, target, type_) end
 
@@ -514,7 +514,7 @@ function __HeroData.time_to_face(self, target, type_) end
 ---Example `heroData:tornado_duration(disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.tornado_duration`.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
----@param disable_bkb_check any
+---@param disable_bkb_check? any
 ---@return number
 function __HeroData.tornado_duration(self, disable_bkb_check) end
 

@@ -39,7 +39,7 @@ function XHelpers.XOrderQueue.IsNPCRegistered(self, npc) end
 ---Example `XHelpers.XOrderQueue:RegisterNPC(npc)`.
 ---@param self XHelpers.XOrderQueue Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
----@return any
+---@return string
 function XHelpers.XOrderQueue.RegisterNPC(self, npc) end
 
 ---Removes a subscription by ID and clears the unit's queue after the last subscription ends.

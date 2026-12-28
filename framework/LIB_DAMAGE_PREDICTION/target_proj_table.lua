@@ -97,8 +97,8 @@ local Rule_8286738553796497658 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_8286738553796497658.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -1971187689999900278.
@@ -151,8 +151,8 @@ local Rule_neg_2841703993284225185 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param arg6 any Positional argument. The original name is unavailable or repeated.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_2841703993284225185.custom_damage(_, attacker, target, ability, arg5, arg6) end
 
 ---Formula for projectile key -3711020744312398251.
@@ -315,8 +315,8 @@ local Rule_neg_8920496237733462635 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_8920496237733462635.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -9030758672415031029.

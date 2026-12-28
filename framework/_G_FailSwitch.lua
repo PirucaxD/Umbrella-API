@@ -22,15 +22,15 @@ function _G_FailSwitch.ClearAlert(self, id) end
 ---Example `_G_FailSwitch:GeneralizeAbilityName(ability_name, failswitch)`.
 ---@param self _G_FailSwitch Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param failswitch any
----@return any
+---@param failswitch? any
+---@return string
 function _G_FailSwitch.GeneralizeAbilityName(self, ability_name, failswitch) end
 
 ---Builds the Refresher checklist from the current hero, map mode, and options.
 ---
 ---Example `_G_FailSwitch:GetRefresherFailSwitchAbilities()`.
 ---@param self _G_FailSwitch Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function _G_FailSwitch.GetRefresherFailSwitchAbilities(self) end
 
 ---Initializes order validation rules, parameters, and interface controls.
@@ -64,8 +64,8 @@ function _G_FailSwitch.IsAoEFailSwitchHeroesOnlyByDefault(self, ability_name) en
 ---Example `_G_FailSwitch:IsRefresherFailSwitchAbility(ability_or_name, stolen, facet)`.
 ---@param self _G_FailSwitch Receiver supplied automatically by the colon call syntax.
 ---@param ability_or_name string
----@param stolen any
----@param facet any
+---@param stolen? any
+---@param facet? any
 ---@return boolean
 function _G_FailSwitch.IsRefresherFailSwitchAbility(self, ability_or_name, stolen, facet) end
 

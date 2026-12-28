@@ -67,7 +67,7 @@ function ZHelpers.get_duration_amp(self, target) end
 ---Example `ZHelpers:get_order_caster(order_data)`.
 ---@param self ZHelpers Receiver supplied automatically by the colon call syntax.
 ---@param order_data any Order fields supplied by the dispatcher.
----@return any
+---@return userdata
 ---@return any
 function ZHelpers.get_order_caster(self, order_data) end
 
@@ -104,7 +104,7 @@ function ZHelpers.get_thinkers(self, ability_name, owner, team) end
 ---Example `ZHelpers:is_attack_activity(activity, animation_name)`.
 ---@param self ZHelpers Receiver supplied automatically by the colon call syntax.
 ---@param activity any
----@param animation_name string
+---@param animation_name? string
 ---@return boolean
 function ZHelpers.is_attack_activity(self, activity, animation_name) end
 
@@ -126,7 +126,7 @@ function ZHelpers.is_enemy_near(self, position, radius, include_couriers) end
 ---@param check_position any
 ---@param center_position any
 ---@param radius number Radius around the center point.
----@param debug any
+---@param debug? any
 ---@return boolean
 function ZHelpers.is_in_aoe_area(self, check_position, center_position, radius, debug) end
 
@@ -140,7 +140,7 @@ function ZHelpers.is_in_aoe_area(self, check_position, center_position, radius, 
 ---@param range number
 ---@param start_radius number
 ---@param end_radius number
----@param debug any
+---@param debug? any
 ---@return boolean
 function ZHelpers.is_in_linear_area(self, check_position, start_pos, direction, range, start_radius, end_radius, debug) end
 
@@ -153,6 +153,11 @@ function ZHelpers.is_in_linear_area(self, check_position, start_pos, direction, 
 ---@param cast_position Vector
 ---@param cast_range number
 ---@param radius number Radius around the center point.
----@param try_extend any
----@return number|nil
+---@param try_extend? any
+---@return Vector|nil
 function ZHelpers.position_clamp(self, my_pos, cast_position, cast_range, radius, try_extend) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known. Not there since 24 December.
+---@param ... any
+---@return any
+function ZHelpers.get_attack_move_target(...) end

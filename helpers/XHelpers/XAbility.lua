@@ -32,7 +32,7 @@ function XHelpers.XAbility.CanBeCrafted(self, ability) end
 ---Example `XHelpers.XAbility:CanCastOnDebuffImmune(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.CanCastOnDebuffImmune(self, ability, ctx) end
 
@@ -66,7 +66,7 @@ function XHelpers.XAbility.Craft(self, ability, callback, context) end
 ---Example `XHelpers.XAbility:DisableIgnoresStatusResistance(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.DisableIgnoresStatusResistance(self, ability, ctx) end
 
@@ -84,7 +84,7 @@ function XHelpers.XAbility.ExecuteAbility(self, ability, is_quickcast, caster) e
 ---Example `XHelpers.XAbility:GetAOERadius(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetAOERadius(self, ability, ctx) end
 
@@ -93,7 +93,7 @@ function XHelpers.XAbility.GetAOERadius(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetBashDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetBashDuration(self, ability, ctx) end
 
@@ -102,7 +102,7 @@ function XHelpers.XAbility.GetBashDuration(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetChargeRestoreTime(ability, level)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param level integer Level used for the lookup.
+---@param level? integer Level used for the lookup.
 ---@return number
 function XHelpers.XAbility.GetChargeRestoreTime(self, ability, level) end
 
@@ -111,7 +111,7 @@ function XHelpers.XAbility.GetChargeRestoreTime(self, ability, level) end
 ---Example `XHelpers.XAbility:GetCooldownTime(ability, level)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param level integer Level used for the lookup.
+---@param level? integer Level used for the lookup.
 ---@return number
 function XHelpers.XAbility.GetCooldownTime(self, ability, level) end
 
@@ -120,7 +120,7 @@ function XHelpers.XAbility.GetCooldownTime(self, ability, level) end
 ---Example `XHelpers.XAbility:GetDisableDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetDisableDuration(self, ability, ctx) end
 
@@ -131,18 +131,20 @@ function XHelpers.XAbility.GetDisableDuration(self, ability, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param target any
----@param base_time number
----@param ctx table Context supplied by the caller.
+---@param base_time? number
+---@param ctx? table Context supplied by the caller.
 ---@return number
----@return any
+---@return number
 function XHelpers.XAbility.GetDisableDurationToTarget(self, ability, target, base_time, ctx) end
 
 ---Resolves cast range including owner bonuses and ability-specific rules.
 ---
+---**Correction:** The text says that bonuses of the owner are included. The number was the plain `Ability.GetCastRange` also with a bonus on the hero.
+---
 ---Example `XHelpers.XAbility:GetEffectiveCastRange(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetEffectiveCastRange(self, ability, ctx) end
 
@@ -160,7 +162,7 @@ function XHelpers.XAbility.GetEffectiveCooldown(self, ability) end
 ---Example `XHelpers.XAbility:GetEndWidth(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetEndWidth(self, ability, ctx) end
 
@@ -169,8 +171,8 @@ function XHelpers.XAbility.GetEndWidth(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetEnemyDispelType(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return string|nil
 function XHelpers.XAbility.GetEnemyDispelType(self, ability, ctx) end
 
 ---Returns fear duration, or zero when absent.
@@ -178,7 +180,7 @@ function XHelpers.XAbility.GetEnemyDispelType(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetFearDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetFearDuration(self, ability, ctx) end
 
@@ -187,7 +189,7 @@ function XHelpers.XAbility.GetFearDuration(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetHexDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetHexDuration(self, ability, ctx) end
 
@@ -196,7 +198,7 @@ function XHelpers.XAbility.GetHexDuration(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetImmunityType(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function XHelpers.XAbility.GetImmunityType(self, ability) end
 
 ---Returns the delay before the effect triggers, or zero if unspecified.
@@ -204,7 +206,7 @@ function XHelpers.XAbility.GetImmunityType(self, ability) end
 ---Example `XHelpers.XAbility:GetImpactDelay(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetImpactDelay(self, ability, ctx) end
 
@@ -213,7 +215,7 @@ function XHelpers.XAbility.GetImpactDelay(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetLinearProjectileAcceleration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetLinearProjectileAcceleration(self, ability, ctx) end
 
@@ -222,7 +224,7 @@ function XHelpers.XAbility.GetLinearProjectileAcceleration(self, ability, ctx) e
 ---Example `XHelpers.XAbility:GetLinearProjectileLength(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetLinearProjectileLength(self, ability, ctx) end
 
@@ -231,16 +233,18 @@ function XHelpers.XAbility.GetLinearProjectileLength(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetLinearProjectileSpeed(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetLinearProjectileSpeed(self, ability, ctx) end
 
 ---Determines maximum cast range and adds the range bonus unless already included.
 ---
+---**Correction:** The name and the text read as if it were the cast range. It was 0 for every live spell but one, and there it was the length of a charge.
+---
 ---Example `XHelpers.XAbility:GetMaxCastRange(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetMaxCastRange(self, ability, ctx) end
 
@@ -249,7 +253,7 @@ function XHelpers.XAbility.GetMaxCastRange(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetMinCastRange(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetMinCastRange(self, ability, ctx) end
 
@@ -258,7 +262,7 @@ function XHelpers.XAbility.GetMinCastRange(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetMuteDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetMuteDuration(self, ability, ctx) end
 
@@ -279,7 +283,7 @@ function XHelpers.XAbility.GetNormalizedOrderTargets(self, order, last_seen, fil
 ---Example `XHelpers.XAbility:GetOnAttackSlow(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetOnAttackSlow(self, ability, ctx) end
 
@@ -288,7 +292,7 @@ function XHelpers.XAbility.GetOnAttackSlow(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetOnAttackSlowDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetOnAttackSlowDuration(self, ability, ctx) end
 
@@ -298,7 +302,7 @@ function XHelpers.XAbility.GetOnAttackSlowDuration(self, ability, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param position Vector Position in the coordinate space used by this method.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number|nil
 function XHelpers.XAbility.GetProjectileHitPositionTime(self, ability, position, ctx) end
 
@@ -308,7 +312,7 @@ function XHelpers.XAbility.GetProjectileHitPositionTime(self, ability, position,
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param target any
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number|nil
 function XHelpers.XAbility.GetProjectileHitTargetTime(self, ability, target, ctx) end
 
@@ -317,7 +321,7 @@ function XHelpers.XAbility.GetProjectileHitTargetTime(self, ability, target, ctx
 ---Example `XHelpers.XAbility:GetRadius(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetRadius(self, ability, ctx) end
 
@@ -326,7 +330,7 @@ function XHelpers.XAbility.GetRadius(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetRootDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetRootDuration(self, ability, ctx) end
 
@@ -335,7 +339,7 @@ function XHelpers.XAbility.GetRootDuration(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetSilenceDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetSilenceDuration(self, ability, ctx) end
 
@@ -344,7 +348,7 @@ function XHelpers.XAbility.GetSilenceDuration(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetStartWidth(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetStartWidth(self, ability, ctx) end
 
@@ -353,7 +357,7 @@ function XHelpers.XAbility.GetStartWidth(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetStunDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetStunDuration(self, ability, ctx) end
 
@@ -362,7 +366,7 @@ function XHelpers.XAbility.GetStunDuration(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetTauntDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetTauntDuration(self, ability, ctx) end
 
@@ -372,7 +376,7 @@ function XHelpers.XAbility.GetTauntDuration(self, ability, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param position Vector Position in the coordinate space used by this method.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetTimeToMove(self, ability, position, ctx) end
 
@@ -381,7 +385,7 @@ function XHelpers.XAbility.GetTimeToMove(self, ability, position, ctx) end
 ---Example `XHelpers.XAbility:GetTrackingProjectileAcceleration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetTrackingProjectileAcceleration(self, ability, ctx) end
 
@@ -390,7 +394,7 @@ function XHelpers.XAbility.GetTrackingProjectileAcceleration(self, ability, ctx)
 ---Example `XHelpers.XAbility:GetTrackingProjectileSpeed(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetTrackingProjectileSpeed(self, ability, ctx) end
 
@@ -399,7 +403,7 @@ function XHelpers.XAbility.GetTrackingProjectileSpeed(self, ability, ctx) end
 ---Example `XHelpers.XAbility:GetTrueSightRadius(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.GetTrueSightRadius(self, ability, ctx) end
 
@@ -424,7 +428,7 @@ function XHelpers.XAbility.GetVectorTargetPosition(self, ability) end
 ---Example `XHelpers.XAbility:GuessAOETargetFlags(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function XHelpers.XAbility.GuessAOETargetFlags(self, ability) end
 
 ---Infers affected teams from ability rules, target settings and immunity interactions.
@@ -432,7 +436,7 @@ function XHelpers.XAbility.GuessAOETargetFlags(self, ability) end
 ---Example `XHelpers.XAbility:GuessAOETargetTeam(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function XHelpers.XAbility.GuessAOETargetTeam(self, ability) end
 
 ---Infers affected unit types, defaulting to heroes and basic units.
@@ -440,7 +444,7 @@ function XHelpers.XAbility.GuessAOETargetTeam(self, ability) end
 ---Example `XHelpers.XAbility:GuessAOETargetTypes(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function XHelpers.XAbility.GuessAOETargetTypes(self, ability) end
 
 ---Checks IGNORE_SILENCE for spells or IGNORE_MUTED for items.
@@ -448,7 +452,7 @@ function XHelpers.XAbility.GuessAOETargetTypes(self, ability) end
 ---Example `XHelpers.XAbility:IgnoresSilence(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@return any
+---@return boolean
 function XHelpers.XAbility.IgnoresSilence(self, ability) end
 
 ---Checks IGNORE_PSEUDO_QUEUE as a proxy for casting while stunned.
@@ -456,7 +460,7 @@ function XHelpers.XAbility.IgnoresSilence(self, ability) end
 ---Example `XHelpers.XAbility:IgnoresStun(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@return any
+---@return boolean
 function XHelpers.XAbility.IgnoresStun(self, ability) end
 
 ---Treats non-ultimate abilities as eligible for Chakra Magic cooldown reduction.
@@ -472,7 +476,7 @@ function XHelpers.XAbility.IsChakraMagicCooldownReducable(self, ability) end
 ---Example `XHelpers.XAbility:IsDoubleTapTargetToPosition(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.IsDoubleTapTargetToPosition(self, ability, ctx) end
 
@@ -490,7 +494,7 @@ function XHelpers.XAbility.IsMorphable(self, ability, ctx) end
 ---Example `XHelpers.XAbility:IsRefreshable(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.IsRefreshable(self, ability, ctx) end
 
@@ -499,7 +503,7 @@ function XHelpers.XAbility.IsRefreshable(self, ability, ctx) end
 ---Example `XHelpers.XAbility:IsStealable(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.IsStealable(self, ability, ctx) end
 
@@ -516,8 +520,8 @@ function XHelpers.XAbility.IsTalent(self, ability) end
 ---Example `XHelpers.XAbility:LinearProjectileDestroyesOnHit(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.LinearProjectileDestroyesOnHit(self, ability, ctx) end
 
 ---Normalizes cast targets and effect geometry using ability-specific callbacks when present.
@@ -526,7 +530,7 @@ function XHelpers.XAbility.LinearProjectileDestroyesOnHit(self, ability, ctx) en
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param order UnitOrderData Order being processed.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return table
 function XHelpers.XAbility.NormalizeCastOrder(self, order, ctx) end
 
 ---Checks whether the effect pierces Black King Bar for the selected team.
@@ -534,7 +538,7 @@ function XHelpers.XAbility.NormalizeCastOrder(self, order, ctx) end
 ---Example `XHelpers.XAbility:PiercesBKB(ability, team_type)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param team_type integer Team relation filter.
+---@param team_type? integer Team relation filter.
 ---@return boolean
 function XHelpers.XAbility.PiercesBKB(self, ability, team_type) end
 
@@ -544,7 +548,7 @@ function XHelpers.XAbility.PiercesBKB(self, ability, team_type) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.RCanCastOnDebuffImmune(self, ability_name, level, ctx) end
 
@@ -554,7 +558,7 @@ function XHelpers.XAbility.RCanCastOnDebuffImmune(self, ability_name, level, ctx
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param target_team any
 ---@param team_type integer Team relation filter.
----@return any
+---@return boolean
 function XHelpers.XAbility.RCanTargetTeamType(self, target_team, team_type) end
 
 ---Checks the ability and invisibility source names to determine whether casting breaks invisibility.
@@ -573,8 +577,8 @@ function XHelpers.XAbility.RCastBreaksInvisibility(self, ability_name, source, s
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.RDisableIgnoresStatusResistance(self, ability_name, level, ctx) end
 
 ---Builds a cast-mode mask from ability rules and AbilityBehavior flags.
@@ -582,7 +586,7 @@ function XHelpers.XAbility.RDisableIgnoresStatusResistance(self, ability_name, l
 ---Example `XHelpers.XAbility:RGetAbilityCastType(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return number
 function XHelpers.XAbility.RGetAbilityCastType(self, ability_name) end
 
 ---Looks up the area radius by name and level, falling back to aoe in ability data.
@@ -591,7 +595,7 @@ function XHelpers.XAbility.RGetAbilityCastType(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetAOERadius(self, ability_name, level, ctx) end
 
@@ -600,7 +604,7 @@ function XHelpers.XAbility.RGetAOERadius(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetAOERadiusRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetAOERadiusRequirements(self, ability_name) end
 
 ---Calculates bash duration by ability name and level.
@@ -609,7 +613,7 @@ function XHelpers.XAbility.RGetAOERadiusRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetBashDuration(self, ability_name, level, ctx) end
 
@@ -618,7 +622,7 @@ function XHelpers.XAbility.RGetBashDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetBashRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetBashRequirements(self, ability_name) end
 
 ---Reads charge restoration time from KeyValues with owner upgrades, facet and talents when available.
@@ -647,7 +651,7 @@ function XHelpers.XAbility.RGetCooldownTime(self, ability_name, caster, level) e
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetDisableDuration(self, ability_name, level, ctx) end
 
@@ -656,7 +660,7 @@ function XHelpers.XAbility.RGetDisableDuration(self, ability_name, level, ctx) e
 ---Example `XHelpers.XAbility:RGetDisableRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetDisableRequirements(self, ability_name) end
 
 ---Looks up the final width by name and level, falling back to the starting width.
@@ -665,7 +669,7 @@ function XHelpers.XAbility.RGetDisableRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetEndWidth(self, ability_name, level, ctx) end
 
@@ -675,8 +679,8 @@ function XHelpers.XAbility.RGetEndWidth(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return string|nil
 function XHelpers.XAbility.RGetEnemyDispelType(self, ability_name, level, ctx) end
 
 ---Calculates fear duration by ability name and level.
@@ -685,7 +689,7 @@ function XHelpers.XAbility.RGetEnemyDispelType(self, ability_name, level, ctx) e
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetFearDuration(self, ability_name, level, ctx) end
 
@@ -694,7 +698,7 @@ function XHelpers.XAbility.RGetFearDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetFearRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetFearRequirements(self, ability_name) end
 
 ---Calculates hex duration by ability name and level.
@@ -703,7 +707,7 @@ function XHelpers.XAbility.RGetFearRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetHexDuration(self, ability_name, level, ctx) end
 
@@ -712,7 +716,7 @@ function XHelpers.XAbility.RGetHexDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetHexRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetHexRequirements(self, ability_name) end
 
 ---Looks up the immunity interaction type using the ability name and KeyValues.
@@ -721,8 +725,8 @@ function XHelpers.XAbility.RGetHexRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return number
 function XHelpers.XAbility.RGetImmunityType(self, ability_name, level, ctx) end
 
 ---Resolves the delay between cast and impact by ability name and level.
@@ -731,7 +735,7 @@ function XHelpers.XAbility.RGetImmunityType(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetImpactDelay(self, ability_name, level, ctx) end
 
@@ -741,8 +745,8 @@ function XHelpers.XAbility.RGetImpactDelay(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return number
 function XHelpers.XAbility.RGetLinearProjectileAcceleration(self, ability_name, level, ctx) end
 
 ---Resolves maximum linear projectile travel distance by name and level.
@@ -751,7 +755,7 @@ function XHelpers.XAbility.RGetLinearProjectileAcceleration(self, ability_name, 
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetLinearProjectileLength(self, ability_name, level, ctx) end
 
@@ -761,7 +765,7 @@ function XHelpers.XAbility.RGetLinearProjectileLength(self, ability_name, level,
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetLinearProjectileSpeed(self, ability_name, level, ctx) end
 
@@ -771,7 +775,7 @@ function XHelpers.XAbility.RGetLinearProjectileSpeed(self, ability_name, level, 
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetMaxCastRange(self, ability_name, level, ctx) end
 
@@ -781,7 +785,7 @@ function XHelpers.XAbility.RGetMaxCastRange(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetMinCastRange(self, ability_name, level, ctx) end
 
@@ -791,7 +795,7 @@ function XHelpers.XAbility.RGetMinCastRange(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetMuteDuration(self, ability_name, level, ctx) end
 
@@ -800,7 +804,7 @@ function XHelpers.XAbility.RGetMuteDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetMuteRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetMuteRequirements(self, ability_name) end
 
 ---Returns the absolute magnitude of the on-hit slow by ability name and level.
@@ -809,7 +813,7 @@ function XHelpers.XAbility.RGetMuteRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetOnAttackSlow(self, ability_name, level, ctx) end
 
@@ -819,7 +823,7 @@ function XHelpers.XAbility.RGetOnAttackSlow(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetOnAttackSlowDuration(self, ability_name, level, ctx) end
 
@@ -828,7 +832,7 @@ function XHelpers.XAbility.RGetOnAttackSlowDuration(self, ability_name, level, c
 ---Example `XHelpers.XAbility:RGetOnAttackSlowDurationsRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetOnAttackSlowDurationsRequirements(self, ability_name) end
 
 ---Returns the conditions affecting on-hit slow magnitude.
@@ -836,7 +840,7 @@ function XHelpers.XAbility.RGetOnAttackSlowDurationsRequirements(self, ability_n
 ---Example `XHelpers.XAbility:RGetOnAttackSlowRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetOnAttackSlowRequirements(self, ability_name) end
 
 ---Looks up the radius by name and level, falling back to radius in ability data.
@@ -845,7 +849,7 @@ function XHelpers.XAbility.RGetOnAttackSlowRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetRadius(self, ability_name, level, ctx) end
 
@@ -855,7 +859,7 @@ function XHelpers.XAbility.RGetRadius(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param table_name string
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetRequirementsForSpecial(self, table_name, ability_name) end
 
 ---Calculates root duration by ability name and level.
@@ -864,7 +868,7 @@ function XHelpers.XAbility.RGetRequirementsForSpecial(self, table_name, ability_
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetRootDuration(self, ability_name, level, ctx) end
 
@@ -873,7 +877,7 @@ function XHelpers.XAbility.RGetRootDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetRootRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetRootRequirements(self, ability_name) end
 
 ---Calculates silence duration by ability name and level.
@@ -882,7 +886,7 @@ function XHelpers.XAbility.RGetRootRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetSilenceDuration(self, ability_name, level, ctx) end
 
@@ -891,7 +895,7 @@ function XHelpers.XAbility.RGetSilenceDuration(self, ability_name, level, ctx) e
 ---Example `XHelpers.XAbility:RGetSilenceRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetSilenceRequirements(self, ability_name) end
 
 ---Looks up the modifier that links accumulated stacks to the ability cooldown.
@@ -908,7 +912,7 @@ function XHelpers.XAbility.RGetStackCooldownModifier(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetStartWidth(self, ability_name, level, ctx) end
 
@@ -918,7 +922,7 @@ function XHelpers.XAbility.RGetStartWidth(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetStunDuration(self, ability_name, level, ctx) end
 
@@ -927,7 +931,7 @@ function XHelpers.XAbility.RGetStunDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetStunRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetStunRequirements(self, ability_name) end
 
 ---Calculates taunt duration by ability name and level.
@@ -936,7 +940,7 @@ function XHelpers.XAbility.RGetStunRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetTauntDuration(self, ability_name, level, ctx) end
 
@@ -945,7 +949,7 @@ function XHelpers.XAbility.RGetTauntDuration(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RGetTauntRequirements(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return table|nil
 function XHelpers.XAbility.RGetTauntRequirements(self, ability_name) end
 
 ---Looks up tracking projectile acceleration by name and level.
@@ -954,8 +958,8 @@ function XHelpers.XAbility.RGetTauntRequirements(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return number
 function XHelpers.XAbility.RGetTrackingProjectileAcceleration(self, ability_name, level, ctx) end
 
 ---Looks up tracking projectile speed by name and level.
@@ -964,7 +968,7 @@ function XHelpers.XAbility.RGetTrackingProjectileAcceleration(self, ability_name
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetTrackingProjectileSpeed(self, ability_name, level, ctx) end
 
@@ -974,7 +978,7 @@ function XHelpers.XAbility.RGetTrackingProjectileSpeed(self, ability_name, level
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return number
 function XHelpers.XAbility.RGetTrueSightRadius(self, ability_name, level, ctx) end
 
@@ -983,8 +987,8 @@ function XHelpers.XAbility.RGetTrueSightRadius(self, ability_name, level, ctx) e
 ---Example `XHelpers.XAbility:RGuessAOETargetFlags(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param kv any
----@return any
+---@param kv? any
+---@return number
 function XHelpers.XAbility.RGuessAOETargetFlags(self, ability_name, kv) end
 
 ---Infers affected teams from the named ability's data.
@@ -992,8 +996,8 @@ function XHelpers.XAbility.RGuessAOETargetFlags(self, ability_name, kv) end
 ---Example `XHelpers.XAbility:RGuessAOETargetTeam(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param kv any
----@return any
+---@param kv? any
+---@return number
 function XHelpers.XAbility.RGuessAOETargetTeam(self, ability_name, kv) end
 
 ---Infers the unit type mask for the named ability's area of effect.
@@ -1001,8 +1005,8 @@ function XHelpers.XAbility.RGuessAOETargetTeam(self, ability_name, kv) end
 ---Example `XHelpers.XAbility:RGuessAOETargetTypes(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param kv any
----@return any
+---@param kv? any
+---@return number
 function XHelpers.XAbility.RGuessAOETargetTypes(self, ability_name, kv) end
 
 ---Checks the named ability's behavior flags for exceptions to silence or mute.
@@ -1010,7 +1014,7 @@ function XHelpers.XAbility.RGuessAOETargetTypes(self, ability_name, kv) end
 ---Example `XHelpers.XAbility:RIgnoresSilence(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return boolean
 function XHelpers.XAbility.RIgnoresSilence(self, ability_name) end
 
 ---Checks the named ability for the IGNORE_PSEUDO_QUEUE behavior flag.
@@ -1018,7 +1022,7 @@ function XHelpers.XAbility.RIgnoresSilence(self, ability_name) end
 ---Example `XHelpers.XAbility:RIgnoresStun(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return boolean
 function XHelpers.XAbility.RIgnoresStun(self, ability_name) end
 
 ---Checks by name and level whether a unit-targeted spell has an area effect.
@@ -1027,8 +1031,8 @@ function XHelpers.XAbility.RIgnoresStun(self, ability_name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.RIsAOEUnitTarget(self, ability_name, level, ctx) end
 
 ---Checks the aoe_target_triggers_aoe rule for secondary units affected by a targeted spell.
@@ -1037,8 +1041,8 @@ function XHelpers.XAbility.RIsAOEUnitTarget(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.RIsAOEUnitTargetTriggersUnits(self, ability_name, level, ctx) end
 
 ---Excludes named ultimates from Chakra Magic cooldown reduction.
@@ -1055,8 +1059,8 @@ function XHelpers.XAbility.RIsChakraMagicCooldownReducable(self, name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.RIsDoubleTapTargetToPosition(self, ability_name, level, ctx) end
 
 ---Checks the ability's KeyValues entry for innate status.
@@ -1083,7 +1087,7 @@ function XHelpers.XAbility.RIsMorphable(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.RIsRefreshable(self, ability_name, level, ctx) end
 
@@ -1093,7 +1097,7 @@ function XHelpers.XAbility.RIsRefreshable(self, ability_name, level, ctx) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
+---@param ctx? table Context supplied by the caller.
 ---@return boolean
 function XHelpers.XAbility.RIsStealable(self, ability_name, level, ctx) end
 
@@ -1102,7 +1106,7 @@ function XHelpers.XAbility.RIsStealable(self, ability_name, level, ctx) end
 ---Example `XHelpers.XAbility:RIsTalent(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@return any
+---@return boolean
 function XHelpers.XAbility.RIsTalent(self, ability_name) end
 
 ---Checks whether KeyValues classifies the ability as an ultimate.
@@ -1119,8 +1123,8 @@ function XHelpers.XAbility.RIsUltimate(self, name) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.RLinearProjectileDestroyesOnHit(self, ability_name, level, ctx) end
 
 ---Maps variants to a common ability or item name, such as item_tango_single to item_tango.
@@ -1140,7 +1144,7 @@ function XHelpers.XAbility.RNormalizeName(self, ability_name) end
 ---@param caster userdata Unit that uses the ability.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.RParseSpecials(self, ability_name, special_name, caster, level, ctx) end
 
 ---Checks whether the named ability can affect units protected by Black King Bar.
@@ -1148,9 +1152,9 @@ function XHelpers.XAbility.RParseSpecials(self, ability_name, special_name, cast
 ---Example `XHelpers.XAbility:RPiercesBKB(ability_name, immunity_type, flags, team_type)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param immunity_type any
----@param flags integer
----@param team_type integer Team relation filter.
+---@param immunity_type? any
+---@param flags? integer
+---@param team_type? integer Team relation filter.
 ---@return boolean
 function XHelpers.XAbility.RPiercesBKB(self, ability_name, immunity_type, flags, team_type) end
 
@@ -1175,7 +1179,7 @@ function XHelpers.XAbility.RSpellReflectTriggerRequiresImpact(self, ability_name
 ---Example `XHelpers.XAbility:RTriggersPlanarPocket(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param kv any
+---@param kv? any
 ---@return boolean
 function XHelpers.XAbility.RTriggersPlanarPocket(self, ability_name, kv) end
 
@@ -1184,7 +1188,7 @@ function XHelpers.XAbility.RTriggersPlanarPocket(self, ability_name, kv) end
 ---Example `XHelpers.XAbility:RTriggersSpellBlock(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param kv any
+---@param kv? any
 ---@return boolean
 function XHelpers.XAbility.RTriggersSpellBlock(self, ability_name, kv) end
 
@@ -1193,7 +1197,7 @@ function XHelpers.XAbility.RTriggersSpellBlock(self, ability_name, kv) end
 ---Example `XHelpers.XAbility:RTriggersSpellReflect(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
----@param kv any
+---@param kv? any
 ---@return boolean
 function XHelpers.XAbility.RTriggersSpellReflect(self, ability_name, kv) end
 
@@ -1203,15 +1207,15 @@ function XHelpers.XAbility.RTriggersSpellReflect(self, ability_name, kv) end
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.RTrueSightAffectsWards(self, ability_name, level, ctx) end
 
 ---Converts TargetTeam to TeamType, mapping CUSTOM and NONE to both teams.
 ---
 ---Example `XHelpers.XAbility.TargetTeamToTeamType(target_team)`.
 ---@param target_team any
----@return any
+---@return number
 function XHelpers.XAbility.TargetTeamToTeamType(target_team) end
 
 ---Converts target types and additional flags into a UnitTypeFlags mask for unit filtering.
@@ -1251,8 +1255,8 @@ function XHelpers.XAbility.TriggersSpellReflect(self, ability) end
 ---Example `XHelpers.XAbility:TrueSightAffectsWards(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
----@param ctx table Context supplied by the caller.
----@return any
+---@param ctx? table Context supplied by the caller.
+---@return boolean
 function XHelpers.XAbility.TrueSightAffectsWards(self, ability, ctx) end
 
 ---Ability-specific adjustments for aoe radiuses.
@@ -1426,7 +1430,7 @@ XHelpers.XAbility.aoe_radiuses.item_ward_dispenser = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.aoe_radiuses.item_ward_dispenser.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for medusa gorgon grasp.
@@ -1482,7 +1486,7 @@ XHelpers.XAbility.dispel_enemy_types.sven_storm_bolt = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number|nil
 function XHelpers.XAbility.dispel_enemy_types.sven_storm_bolt.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for nevermore requiem.
@@ -1542,7 +1546,7 @@ XHelpers.XAbility.linear_projectile_lengths.earth_spirit_boulder_smash = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.linear_projectile_lengths.earth_spirit_boulder_smash.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for lion impale.
@@ -1617,7 +1621,7 @@ XHelpers.XAbility.linear_projectile_speeds.ember_spirit_activate_fire_remnant = 
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.linear_projectile_speeds.ember_spirit_activate_fire_remnant.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for ember spirit fire remnant.
@@ -2017,7 +2021,7 @@ XHelpers.XAbility.on_attack_slow.item_orb_of_corrosion = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number|nil
 function XHelpers.XAbility.on_attack_slow.item_orb_of_corrosion.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for item orb of frost.
@@ -2032,7 +2036,7 @@ XHelpers.XAbility.on_attack_slow.item_orb_of_frost = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number|nil
 function XHelpers.XAbility.on_attack_slow.item_orb_of_frost.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for item skadi.
@@ -2047,7 +2051,7 @@ XHelpers.XAbility.on_attack_slow.item_skadi = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number|nil
 function XHelpers.XAbility.on_attack_slow.item_skadi.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for lycan howl.
@@ -2062,7 +2066,7 @@ XHelpers.XAbility.radiuses.lycan_howl = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.radiuses.lycan_howl.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for nevermore requiem.
@@ -2092,7 +2096,7 @@ XHelpers.XAbility.radiuses.skywrath_mage_concussive_shot = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.radiuses.skywrath_mage_concussive_shot.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for enchantress little friends.
@@ -2107,7 +2111,7 @@ XHelpers.XAbility.root_durations.enchantress_little_friends = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.root_durations.enchantress_little_friends.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for oracle fortunes end.
@@ -2137,7 +2141,7 @@ XHelpers.XAbility.silence_durations.night_stalker_crippling_fear = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.silence_durations.night_stalker_crippling_fear.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for templar assassin self trap.
@@ -2197,7 +2201,7 @@ XHelpers.XAbility.start_widths.brewmaster_cinder_brew = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.start_widths.brewmaster_cinder_brew.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for earthshaker slugger.
@@ -2212,7 +2216,7 @@ XHelpers.XAbility.start_widths.earthshaker_slugger = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.start_widths.earthshaker_slugger.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for alchemist unstable concoction throw.
@@ -2243,7 +2247,7 @@ XHelpers.XAbility.stun_durations.brewmaster_storm_cyclone = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.stun_durations.brewmaster_storm_cyclone.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for centaur khan war stomp.
@@ -2258,7 +2262,7 @@ XHelpers.XAbility.stun_durations.centaur_khan_war_stomp = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.stun_durations.centaur_khan_war_stomp.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for mirana arrow.
@@ -2318,7 +2322,7 @@ XHelpers.XAbility.stun_durations.winter_wyvern_winters_curse = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.stun_durations.winter_wyvern_winters_curse.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for enchantress little friends.
@@ -2333,7 +2337,7 @@ XHelpers.XAbility.taunt_durations.enchantress_little_friends = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.taunt_durations.enchantress_little_friends.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for winter wyvern winters curse.
@@ -2348,7 +2352,7 @@ XHelpers.XAbility.taunt_durations.winter_wyvern_winters_curse = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.taunt_durations.winter_wyvern_winters_curse.override_value(value, ability, ability_name, level, ctx) end
 
 ---Ability-specific adjustments for slardar slithereen crush.
@@ -2364,5 +2368,5 @@ XHelpers.XAbility.true_sight_radiuses.slardar_slithereen_crush = {}
 ---@param ability_name string Internal ability name.
 ---@param level integer Level used for the lookup.
 ---@param ctx table Context supplied by the caller.
----@return any
+---@return number
 function XHelpers.XAbility.true_sight_radiuses.slardar_slithereen_crush.override_value(value, ability, ability_name, level, ctx) end

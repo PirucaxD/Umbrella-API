@@ -8,7 +8,7 @@ XHelpers.XPlayer = {}
 ---
 ---Example `XHelpers.XPlayer:CancelActiveAbility()`.
 ---@param self XHelpers.XPlayer Receiver supplied automatically by the colon call syntax.
----@return boolean
+---@return boolean|nil
 function XHelpers.XPlayer.CancelActiveAbility(self) end
 
 ---Returns stored input compensation minus 0.033 seconds.
@@ -39,8 +39,8 @@ function XHelpers.XPlayer.GetInvisibleDelay(self) end
 ---Example `XHelpers.XPlayer:GetOrderNPCs(order, as_ht)`.
 ---@param self XHelpers.XPlayer Receiver supplied automatically by the colon call syntax.
 ---@param order UnitOrderData Order being processed.
----@param as_ht any
----@return any
+---@param as_ht? any
+---@return table
 function XHelpers.XPlayer.GetOrderNPCs(self, order, as_ht) end
 
 ---Reads respawnTime from team data. XEntity.IsAlive treats −1 as alive.

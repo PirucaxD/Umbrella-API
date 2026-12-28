@@ -168,3 +168,8 @@ function AoEPositioner.update_draw_info(self, is_on_draw_call) end
 ---Example `AoEPositioner:update_internal_data()`.
 ---@param self AoEPositioner Receiver supplied automatically by the colon call syntax.
 function AoEPositioner.update_internal_data(self) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function AoEPositioner.find_circle(...) end

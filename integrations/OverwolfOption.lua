@@ -25,7 +25,7 @@ function OverwolfOption.calculateSize(self) end
 ---Example `instance:getValue()`.
 ---Observed as `Overwolf.MainWindow.CustomMenu.options[9].getValue`.
 ---@param self OverwolfOption Receiver supplied automatically by the colon call syntax.
----@return integer
+---@return string|integer
 function OverwolfOption.getValue(self) end
 
 ---Detects a single press of the assigned key.

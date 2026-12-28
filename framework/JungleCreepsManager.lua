@@ -65,3 +65,28 @@ function JungleCreepsManager.remove_creep(self, entity) end
 ---@param entity userdata Entity handle.
 ---@param modifier userdata Modifier handle.
 function JungleCreepsManager.update_creep_stacked_count(self, entity, modifier) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCreepsManager.force_spawn_creep(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCreepsManager.get_dota_time_at(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCreepsManager.hurt_creep(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCreepsManager.seconds_to_spawn(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function JungleCreepsManager.set_creep_visible(...) end

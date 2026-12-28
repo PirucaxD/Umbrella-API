@@ -17,7 +17,7 @@ Overwolf.Models.EmptyHero = {}
 ---Example `Overwolf.Models.EmptyHero:Create(hero_id)`.
 ---@param self Overwolf.Models.EmptyHero Receiver supplied automatically by the colon call syntax.
 ---@param hero_id integer
----@return any
+---@return table
 function Overwolf.Models.EmptyHero.Create(self, hero_id) end
 
 ---The HeroData subtable of Overwolf.Models.
@@ -42,7 +42,7 @@ Overwolf.Models.PlayerData = {}
 ---@param self Overwolf.Models.PlayerData Receiver supplied automatically by the colon call syntax.
 ---@param steamId any
 ---@param playerId any
----@return any
+---@return table
 function Overwolf.Models.PlayerData.Create(self, steamId, playerId) end
 
 ---Finds a hero by hero_id in the player's hero statistics.

@@ -39,6 +39,7 @@ function RenderHitbox.func() end
 ---Observed as `LIB_RENDER.hitbox_array[98].on_frame`.
 ---@param self RenderHitbox Receiver supplied automatically by the colon call syntax.
 ---@param enable boolean
+---@return RenderHitbox
 function RenderHitbox.on_frame(self, enable) end
 
 ---Handles a single key press in the region.

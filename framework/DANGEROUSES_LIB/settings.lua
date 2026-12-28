@@ -7,5 +7,5 @@ DANGEROUSES_LIB.settings = {}
 ---Returns the configured minimum Shadowraze stack count.
 ---
 ---Example `DANGEROUSES_LIB.settings.razes_min_stacks()`.
----@return any
+---@return number
 function DANGEROUSES_LIB.settings.razes_min_stacks() end

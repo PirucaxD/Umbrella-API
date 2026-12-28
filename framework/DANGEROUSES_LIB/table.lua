@@ -56,7 +56,7 @@ DANGEROUSES_LIB.table.frogmen_tendrils_of_the_deep = {}
 ---
 ---Example `DANGEROUSES_LIB.table.frogmen_tendrils_of_the_deep.disable_duration_calc(ability)`.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.table.frogmen_tendrils_of_the_deep.disable_duration_calc(ability) end
 
 ---Timing, area or damage checks for hoodwink_hunters_boomerang.

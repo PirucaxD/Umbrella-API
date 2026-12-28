@@ -8,7 +8,7 @@ XHelpers.toml = {}
 ---
 ---Example `XHelpers.toml.encode(input_table, options)`.
 ---@param input_table table
----@param options table
+---@param options? table
 ---@return string
 function XHelpers.toml.encode(input_table, options) end
 
@@ -17,5 +17,5 @@ function XHelpers.toml.encode(input_table, options) end
 ---Example `XHelpers.toml.parse(filename, options)`.
 ---@param filename string
 ---@param options table
----@return any
+---@return table
 function XHelpers.toml.parse(filename, options) end

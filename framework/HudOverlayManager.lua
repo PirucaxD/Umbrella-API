@@ -124,3 +124,108 @@ function HudOverlayManager.ResetShopLauncherScale(self) end
 ---@param self HudOverlayManager Receiver supplied automatically by the colon call syntax.
 ---@return PanoramaPanel|nil
 function HudOverlayManager.shop_launcher_panel(self) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GetGlyphBounds(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GetInventoryBounds(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GetMinimapScale(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GetRoshanTimerBounds(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GetScanBounds(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GetTormentorTimerBounds(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.GlyphPanel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.InventoryPanel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetGlyphBoundsCache(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetInventoryBoundsCache(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetMinimapPanelsBoundsCache(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetMinimapScale(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetRoshanTimerBoundsCache(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetScanBoundsCache(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ResetTormentorTimerBoundsCache(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.RoshanTimerPanel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.ScanPanel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.StashPanel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.TormentorTimerPanel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.minimap_panel(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function HudOverlayManager.right_flare_panel(...) end

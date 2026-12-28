@@ -29,7 +29,7 @@ function Roshan._update_predicted_position(self) end
 ---
 ---Example `Roshan:get_angle()`.
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function Roshan.get_angle(self) end
 
 ---Identifies the current map region or pit.
@@ -37,7 +37,7 @@ function Roshan.get_angle(self) end
 ---Example `Roshan:get_current_location()`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function Roshan.get_current_location(self) end
 
 ---Reads the recorded time of death.
@@ -83,7 +83,7 @@ function Roshan.get_roshan_dps(self) end
 ---Example `Roshan:get_state()`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function Roshan.get_state(self) end
 
 ---Estimates the time until the next relocation.
@@ -137,3 +137,38 @@ function Roshan.is_under_attack(self) end
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
 ---@return boolean
 function Roshan.is_visible(self) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan.SpawnInfo(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan._advance_route(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan._register_entity(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan._start_route(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan._update_attack_log(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan.get_drop(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function Roshan.get_max_hp(...) end

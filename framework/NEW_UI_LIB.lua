@@ -63,3 +63,28 @@ function NEW_UI_LIB.get_element(ui_ref, group_array, gear_ref) end
 ---@param tab_ref any
 ---@return table
 function NEW_UI_LIB.get_group(tab_ref) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function NEW_UI_LIB.get_interrupt_list(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function NEW_UI_LIB.get_linkbreaker_items(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function NEW_UI_LIB.get_unsafe_features_widget(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function NEW_UI_LIB.is_unsafe_features_enabled(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function NEW_UI_LIB.on_unsafe_features_change(...) end

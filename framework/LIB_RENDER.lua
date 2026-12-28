@@ -51,10 +51,10 @@ function LIB_RENDER.blur(pos_1, pos_2, strength, round, alpha, flags) end
 ---@param def_value any
 ---@param key_code integer
 ---@param func function Function to invoke.
----@param enable_dota_input any Allow input to reach the game.
----@param dont_block_other boolean
----@param custom_func_call_logic any
----@param on_frame_enabled any
+---@param enable_dota_input? any Allow input to reach the game.
+---@param dont_block_other? boolean
+---@param custom_func_call_logic? any
+---@param on_frame_enabled? any
 ---@return any
 function LIB_RENDER.button_hitbox(pos_1, pos_2, def_value, key_code, func, enable_dota_input, dont_block_other, custom_func_call_logic, on_frame_enabled) end
 
@@ -66,8 +66,8 @@ function LIB_RENDER.button_hitbox(pos_1, pos_2, def_value, key_code, func, enabl
 ---@param mult any
 ---@param min number
 ---@param max number
----@param force_anim_value any
----@return any
+---@param force_anim_value? any
+---@return number
 function LIB_RENDER.calculate_value(var_name, state, mult, min, max, force_anim_value) end
 
 ---Moves a stored animation value toward its target, including from outside new bounds.
@@ -142,9 +142,9 @@ function LIB_RENDER.clone_c(orig_color, a, r, g, b, disable_mult) end
 ---@param size any
 ---@param func function Function to invoke.
 ---@param key_code integer
----@param enable_dota_input any Allow input to reach the game.
----@param dont_edit_pos boolean
----@param on_frame_enabled any
+---@param enable_dota_input? any Allow input to reach the game.
+---@param dont_edit_pos? boolean
+---@param on_frame_enabled? any
 ---@return any
 function LIB_RENDER.drag_hitbox(pos_1, size, func, key_code, enable_dota_input, dont_edit_pos, on_frame_enabled) end
 
@@ -210,17 +210,17 @@ function LIB_RENDER.font(name, fontflag, weight) end
 ---
 ---Example `LIB_RENDER.get_ability_icon_path(ability_name, ignore_texture_name, ignore_square_image_for_items)`.
 ---@param ability_name string Internal ability name.
----@param ignore_texture_name string
----@param ignore_square_image_for_items boolean
----@return any
+---@param ignore_texture_name? string
+---@param ignore_square_image_for_items? boolean
+---@return string
 function LIB_RENDER.get_ability_icon_path(ability_name, ignore_texture_name, ignore_square_image_for_items) end
 
 ---Builds a Panorama path for a hero portrait or compact icon.
 ---
 ---Example `LIB_RENDER.get_hero_icon_path(hero_name, get_big_image)`.
 ---@param hero_name string Internal hero name.
----@param get_big_image any
----@return any
+---@param get_big_image? any
+---@return string
 function LIB_RENDER.get_hero_icon_path(hero_name, get_big_image) end
 
 ---Interpolates opacity according to the cursor's distance from the center of the element.
@@ -317,7 +317,7 @@ function LIB_RENDER.image(path, pos, size, centered, color, round, corner_flags,
 ---
 ---Example `LIB_RENDER.image_size(image_or_path, dont_cache)`.
 ---@param image_or_path any
----@param dont_cache boolean
+---@param dont_cache? boolean
 ---@return any
 function LIB_RENDER.image_size(image_or_path, dont_cache) end
 
@@ -326,7 +326,7 @@ function LIB_RENDER.image_size(image_or_path, dont_cache) end
 ---Example `LIB_RENDER.in_bounds(pos_1, pos_2)`.
 ---@param pos_1 Vec2
 ---@param pos_2 Vec2
----@return any
+---@return boolean
 function LIB_RENDER.in_bounds(pos_1, pos_2) end
 
 ---Checks bounds using four individual coordinates.
@@ -336,7 +336,7 @@ function LIB_RENDER.in_bounds(pos_1, pos_2) end
 ---@param y1 any
 ---@param x2 any
 ---@param y2 any
----@return any
+---@return boolean
 function LIB_RENDER.in_bounds_coordinates(x1, y1, x2, y2) end
 
 ---Matches tracked items to inventory slots and updates Panorama status indicators.
@@ -351,7 +351,7 @@ function LIB_RENDER.inventory_slot_update(ent, is_local_hud) end
 ---Example `LIB_RENDER.is_visible(position, size, is_centered)`.
 ---@param position any
 ---@param size any
----@param is_centered boolean
+---@param is_centered? boolean
 ---@return boolean
 function LIB_RENDER.is_visible(position, size, is_centered) end
 
@@ -381,7 +381,7 @@ function LIB_RENDER.line_arrowed(start, end_, line_color, arrow_color, arrows_co
 ---
 ---Example `LIB_RENDER.load_image(path)`.
 ---@param path any
----@return any
+---@return number
 function LIB_RENDER.load_image(path) end
 
 ---Registers a localization token on first use and caches its translation.
@@ -397,7 +397,7 @@ function LIB_RENDER.localizer(token) end
 ---@param value any
 ---@param min number
 ---@param max number
----@return any
+---@return number
 function LIB_RENDER.math_clamp(value, min, max) end
 
 ---Draws the outline of a rectangle.
@@ -503,16 +503,16 @@ function LIB_RENDER.text(font_name, size, pos, text, color, center_array, shadow
 ---@param font_handle any
 ---@param size any
 ---@param text string Text to display or process.
----@param dont_cache boolean
----@return any
+---@param dont_cache? boolean
+---@return Vec2
 function LIB_RENDER.text_size(font_handle, size, text, dont_cache) end
 
 ---Looks up a theme entry, supplying a fallback color if needed.
 ---
 ---Example `LIB_RENDER.theme(key, in_place)`.
 ---@param key any
----@param in_place any
----@return any
+---@param in_place? any
+---@return Color
 function LIB_RENDER.theme(key, in_place) end
 
 ---Draws a triangle outline. The original symbol uses the spelling triagle.
@@ -620,3 +620,16 @@ function LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle._callb
 ---@param ref any
 ---@return any
 function LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.update(ref) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_RENDER.circle_in_world(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_RENDER.get_unit_icon_path(...) end
+
+---It stood in `LIB_HEROES_DATA.helpers` before. We have not called it at its new place.
+LIB_RENDER.is_local_hero_hud = LIB_HEROES_DATA.helpers.is_local_hero_hud

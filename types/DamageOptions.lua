@@ -5,4 +5,20 @@
 ---@field hp? number Initial health used in the prediction.
 ---@field max_hp? number Target’s maximum health.
 ---@field predict_count? integer Limit on the number of predicted attacks.
+---@field ability_animations? boolean Count the spells that are being cast. Off without it, like the six below.
+---@field ability_projectiles? boolean Count the projectiles of spells.
+---@field aura_event_dots? boolean Count auras, and what single spells do over time.
+---@field modifiers? boolean Count the effects on the target that tick.
+---@field projectiles? boolean Count the attacks that are in the air.
+---@field reflect_damage? boolean Count what comes back from a reflected hit.
+---@field self_attack_cost? boolean Count what an attack costs the attacker himself.
+---@field movement_max_units? number The library reads it. It changed nothing we could see, and `true` makes the forecast fail.
+---@field player_ref? userdata The library reads it. It changed nothing we could see, and `true` makes the forecast fail.
+---@field cleave? any The library reads it. It changed nothing we could see.
+---@field heals? any The library reads it. It changed nothing we could see.
+---@field horizon? any The library reads it. It changed nothing we could see.
+---@field movement? any The library reads it. It changed nothing we could see.
+---@field movement_scan_heroes? any The library reads it. It changed nothing we could see.
+---@field need_risk? any The library reads it. It changed nothing we could see.
+---@field projectile_filter? any The library reads it. It changed nothing we could see.
 local DamageOptions = {}

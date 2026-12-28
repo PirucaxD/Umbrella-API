@@ -9,7 +9,7 @@ Bdbl = {}
 ---Example `Bdbl.get_best_unit_in_orbwalker(units, target)`.
 ---@param units table
 ---@param target any
----@return userdata
+---@return userdata|nil
 function Bdbl.get_best_unit_in_orbwalker(units, target) end
 
 ---Computes a ground position from the source, target and extra spacing.

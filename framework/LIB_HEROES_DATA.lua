@@ -74,7 +74,7 @@ function LIB_HEROES_DATA.cast_is_in_flight(ability) end
 ---Example `LIB_HEROES_DATA.combo_key_state(hero_name, pressed)`.
 ---@param hero_name string Internal hero name.
 ---@param pressed boolean
----@return any
+---@return boolean
 function LIB_HEROES_DATA.combo_key_state(hero_name, pressed) end
 
 ---Returns the allied or enemy fountain record or position. A non-nil third argument requests the full list.
@@ -83,7 +83,7 @@ function LIB_HEROES_DATA.combo_key_state(hero_name, pressed) end
 ---@param need_my boolean
 ---@param need_only_pos? boolean
 ---@param need_list? boolean
----@return any
+---@return table|Vector
 function LIB_HEROES_DATA.fountain(need_my, need_only_pos, need_list) end
 
 ---Builds script-specific hero data, timers, caches, and targeting helpers. Returns 11 values.
@@ -94,9 +94,9 @@ function LIB_HEROES_DATA.fountain(need_my, need_only_pos, need_list) end
 ---@param ui_items? table
 ---@param hero_script_ui? table
 ---@param bound_hero_name? string
----@return table hero_lib
+---@return __HeroData hero_lib
 ---@return __HeroData my_data
----@return LIB_HEROES_DATA.helpers helpers
+---@return LIB_HEROES_DATA.script_helpers helpers
 ---@return table array_helpers
 ---@return table variables
 ---@return table linkbreaker
@@ -116,12 +116,16 @@ function LIB_HEROES_DATA.get_controlled_hero(hero_name) end
 
 ---Builds a hero-specific collection of geometry, damage, movement, and effect duration helpers.
 ---
+---**Correction:** The declared return is the table `LIB_HEROES_DATA.helpers`. Since 24 December, when that table lost nearly all of its functions, it is another one with two entries.
+---
 ---Example `LIB_HEROES_DATA.get_helpers()`.
 ---@return LIB_HEROES_DATA.helpers
 function LIB_HEROES_DATA.get_helpers() end
 
 ---Selects a target using range, mode, and filters. Uses hero-specific settings when ts_override is enabled.
 ---The second result contains additional selection data.
+---
+---**Correction:** The text does not say that the call can move the hero. It does, unless `ignore_ts_move` is `true`.
 ---
 ---Example `local target, selection = LIB_HEROES_DATA.get_target(my_data, team_relation)`.
 ---@param my_data __HeroData Current hero data.
@@ -196,3 +200,61 @@ function LIB_HEROES_DATA.script_hero_data(hero_name) end
 ---@param hero_name string Internal hero name.
 ---@return boolean
 function LIB_HEROES_DATA.script_is_relevant(hero_name) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function LIB_HEROES_DATA.glyph_ready(...) end
+
+---The helper table that `LIB_HEROES_DATA.get()` makes for a hero script, its third result: the shared helpers and the names below.
+---@class LIB_HEROES_DATA.script_helpers: LIB_HEROES_DATA.helpers
+local script_helpers = {}
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function script_helpers.auto_orb(...) end
+
+---It said yes for a hero's data and an enemy unit in every look, 237 to 870 units away, also with an attack range of 250. So it is no range test. It gave nothing for one argument or none. We only know the calls we tried.
+---@param ... any
+---@return any
+function script_helpers.auto_orb_target_check(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function script_helpers.can_cast_ability(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function script_helpers.can_cast_item(...) end
+
+---By our reading it asks whether the hero whose record comes first can act. On 27 December it said yes for the record of an enemy in the 17 looks in which he was free, and nothing in the three in which he was stunned. For the own record it always said yes, with an enemy unit behind it or without, and with no argument too. It gave nothing for the data table of the entry call. A unit as the first argument raises an error: the first parameter is named `my_data_local`. We only know the calls we tried.
+---@param ... any
+---@return any
+function script_helpers.can_combo(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function script_helpers.check_combo_target(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function script_helpers.damage_return_check(...) end
+
+---A table seen in the game. What is in it is not known.
+---@type table
+script_helpers.hero_data = {}
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
+function script_helpers.pierces_spell_immunity(...) end
+
+---It gave nothing in each of seven call forms, in every look of two demo games. What it wants is not understood. We only know the calls we tried.
+---@param ... any
+---@return any
+function script_helpers.target_check(...) end
