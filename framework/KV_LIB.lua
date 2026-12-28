@@ -7,7 +7,7 @@ KV_LIB = {}
 
 ---Parses AbilityBehavior into a bitmask of item or ability behavior flags.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetBehavior(ability, true)` (26,613 of 28,590 looks, 26,419 of 28,396 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetBehavior(ability, true)` (29,334 of 31,443 looks, 29,126 of 31,235 telling).
 ---
 ---Not the whole mask. The probe wrote out 35 spells and items, and in each a flag was missing. Mostly it is a high one, 33, 38, 43, 44, 45, 48, 49 or 50, counted from 0 (38 for Blink Dagger, 49 for innate abilities such as Runic Infusion). For six it was 0 (HIDDEN), for two 27 (IGNORE_BACKSWING), and for one of Riki's 6 (NOT_LEARNABLE). It never had one too many, and what to aim at, passive, channelled and toggle were right in all 35. For three other spells one of these is missing, see `HasAbilityBehavior`. Use instead: `Ability.GetBehavior` for a live spell.
 ---
@@ -31,7 +31,7 @@ function KV_LIB.GetAbilityCastAnimation(self, ability_name) end
 
 ---Extracts AbilityValues or merges the legacy AbilitySpecial entries.
 ---
----**In-game check:** right. Same as as many entries as the spell's `AbilityValues` (22,889 of 22,889 looks, 22,889 telling).
+---**In-game check:** right. Same as as many entries as the spell's `AbilityValues` (25,676 of 25,676 looks, 25,676 telling).
 ---
 ---The spell's values as in the game files, and an empty table for a spell without any. Only the number of the entries was held against the live spell.
 ---
@@ -43,7 +43,7 @@ function KV_LIB.GetAbilityKVS(self, ability_name) end
 
 ---Returns special value keys, or the whole value table when the flag is set.
 ---
----**In-game check:** right. Same as as many entries as the spell's `AbilityValues` (22,889 of 22,889 looks, 22,889 telling).
+---**In-game check:** right. Same as as many entries as the spell's `AbilityValues` (25,676 of 25,676 looks, 25,676 telling).
 ---
 ---The names of the spell's values, and an empty table for a spell without any (190 looks). Only their number was held against the live spell.
 ---
@@ -68,7 +68,7 @@ function KV_LIB.GetAbilitySpecialKeyValues(self, ability_name) end
 
 ---Looks up a top-level property, then checks special values and unwraps a nested value field.
 ---
----**In-game check:** right with a limit: `Ability.GetLevelSpecialValueFor` in 314 of 331 reads. The others had a talent or an area bonus on the live spell.
+---**In-game check:** right with a limit: `Ability.GetLevelSpecialValueFor` in 329 of 347 reads. The others had a talent or an area bonus on the live spell.
 ---
 ---It gives the text of the game file, for example `"1.0 1.5 2.0 2.5"` for the root of Bex's Cosmic Horrors, not the number at your level. It is the base value: talents, area bonuses and what a spell gains with the hero's level are not in it. The last of these stands in the record of `GetAbilitySpecialKeyValues`.
 ---
@@ -136,6 +136,8 @@ function KV_LIB.GetKV(self, name) end
 ---
 ---**In-game check:** answers, for 488 units: a table.
 ---
+---The unit's record from the framework's copy of the game files, with the fields it leaves out filled in from the base unit. For 43 names that is wrong, such as the second and third ward of Shadow Shaman or Lycan's wolves: their record has a field `include_keys_from` with the name of the unit they take the rest from, and this function does not follow it. More: docs/game-data.md. Use instead: for a record with `include_keys_from`: `XNPC:RGetAttackCapability`, `XNPC:RGetMovementCapability` and `xkv:GetUnitAbilities`, which ask by name as well.
+---
 ---Example `KV_LIB:GetUnitKV(name)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
@@ -144,9 +146,9 @@ function KV_LIB.GetUnitKV(self, name) end
 
 ---Tests whether the ability behavior shares any bits with the supplied mask.
 ---
----**In-game check:** differs in some looks. Closest to that flag in `Ability.GetBehavior(ability, true)` (188,748 of 188,790 looks, 32,471 of 32,513 telling).
+---**In-game check:** differs in some looks. Closest to that flag in `Ability.GetBehavior(ability, true)` (208,716 of 208,761 looks, 35,874 of 35,919 telling).
 ---
----Give it the flag as a number (`Enum.AbilityBehavior`). A text raises an error inside the library. It said that Dragon Blood is not passive and that Primal Beast's Pulverize and Lich's Sinister Gaze are not channelled, where the documented call has the flag. It differed on six days up to 28 December, and agreed in all 16,058 looks of the demo games since, 3,113 of them telling.
+---Give it the flag as a number (`Enum.AbilityBehavior`). A text raises an error inside the library. It said that Dragon Blood is not passive, that Primal Beast's Pulverize and Lich's Sinister Gaze are not channelled and that Roshan's Banner has no area, where the documented call has the flag. It differed on six days up to 28 December, and agreed in all 2,534 looks of the demo game since, 453 of them telling.
 ---
 ---Example `KV_LIB:HasAbilityBehavior(ability_name, behavior)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.

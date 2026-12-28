@@ -34,9 +34,9 @@ The rest went on as before in both builds: the record of your own hero, the modu
 forecast, the creep managers and Roshan. And of course the documented API.
 
 **Is that how it is from now on?** Yes, as far as anybody can tell from outside. After the first match of that day there were two ways to read it.
-Either the helpers were gone for good, or the library did not get itself ready in that one session. We have twelve more starts of Dota since, two on
-the same evening, one on 26 December, six on the 27th and three on the 28th, and the table was as empty in every one. The library that kept stopping
-with an error was not repaired either, it was taken out. That is no accident any more, that is somebody cleaning up.
+Either the helpers were gone for good, or the library did not get itself ready in that one session. We have fourteen more starts of Dota since, two
+on the same evening, one on 26 December, six on the 27th and five on the 28th, and the table was as empty in every one. The library that kept
+stopping with an error was not repaired either, it was taken out. That is no accident any more, that is somebody cleaning up.
 
 Two doors were still open. The scripts UCZone ships for single heroes do not take the shared helper table, they ask `LIB_HEROES_DATA.get()` for one of
 their own. And `LIB_HEROES_DATA.get_helpers()` builds a set of helpers, by the words of the definitions. On 27 December we opened both in a demo game,

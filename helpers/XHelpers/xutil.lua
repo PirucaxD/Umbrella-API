@@ -28,7 +28,7 @@ function XHelpers.xutil.FixFacetID(self, facet_id) end
 
 ---Identifies a base's team from altitude and fountain proximity, returning nil outside known bases.
 ---
----**In-game check:** answers, gave `nil`: 52,280, `2`: 3,993, `3`: 3,911.
+---**In-game check:** answers, gave `nil`: 58,455, `3`: 4,271, `2`: 4,228.
 ---
 ---Example `XHelpers.xutil:GetBase(position)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
@@ -49,9 +49,9 @@ function XHelpers.xutil.GetDaysInMonth(self, month, year) end
 
 ---Subtracts the game start time. Pregame returns zero unless negative times are enabled.
 ---
----**In-game check:** right with a limit. Same as `GameRules.GetDOTATime` (8,127 of 8,141 looks, 7,927 of 7,941 telling).
+---**In-game check:** right with a limit. Same as `GameRules.GetDOTATime` (8,900 of 8,915 looks, 8,680 of 8,695 telling).
 ---
----The clock of the game as you see it on screen, and 0 before the horn. In about one look in five hundred it was 4 to 10 seconds ahead, in the middle of a match. It differed on five days up to 27 December, and agreed in all 611 looks of the demo games since.
+---The clock of the game as you see it on screen, and 0 before the horn. In about one look in five hundred it was 4 to 10 seconds ahead, in the middle of a match. It differed on six days up to 28 December, and agreed in all 37 looks of the demo game since.
 ---
 ---Example `XHelpers.xutil:GetIngameTime(include_pregame)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
@@ -111,9 +111,9 @@ function XHelpers.xutil.GetState(self) end
 
 ---Checks the daytime interval, accounting for temporary daylight when no time is supplied.
 ---
----**In-game check:** right. Same as `GameRules.GetTimeOfDay` between 0.25 and 0.75 (8,138 of 8,141 looks, 4,980 telling).
+---**In-game check:** right. Same as `GameRules.GetTimeOfDay` between 0.25 and 0.75 (8,909 of 8,915 looks, 5,395 telling).
 ---
----Without a parameter it asks the game. With a number between 0 and 1 it judges that time of day. It differed only in two of the five matches of 27 December, and agreed in all 1,485 looks since, 1,058 of them telling.
+---Without a parameter it asks the game. With a number between 0 and 1 it judges that time of day. It differed only in two of the five matches of 27 December and the two matches of 28 December, and agreed in all 37 looks of the demo game since.
 ---
 ---Example `XHelpers.xutil:IsDayTime(time_of_day)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
@@ -123,7 +123,7 @@ function XHelpers.xutil.IsDayTime(self, time_of_day) end
 
 ---Recognizes demo lobbies by Panorama elements and caches the result until forced to recheck.
 ---
----**In-game check:** right. Same as a map whose name holds `demo` (8,141 of 8,141 looks, 1,707 telling).
+---**In-game check:** right. Same as a map whose name holds `demo` (8,915 of 8,915 looks, 1,744 telling).
 ---
 ---Right in the demo games and in the matches.
 ---
@@ -145,7 +145,7 @@ function XHelpers.xutil.IsLeapYear(self, year) end
 
 ---Checks nighttime, accounting for temporary day, temporary night and Night Stalker's night by default.
 ---
----**In-game check:** right. Same as the time of day, with temporary day, temporary night and Night Stalker's night counted (8,141 of 8,141 looks, 3,192 telling).
+---**In-game check:** right. Same as the time of day, with temporary day, temporary night and Night Stalker's night counted (8,915 of 8,915 looks, 3,551 telling).
 ---
 ---Without a parameter it asks the game and counts a temporary night.
 ---

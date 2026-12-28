@@ -57,9 +57,9 @@ function LaneGroup.can_be_farmed_by(self, attacker, divisor) end
 
 ---Computes the combined health of the creeps.
 ---
----**In-game check:** differs in some looks. Closest to not less than that of the creep it was found by (2,337 of 2,337 looks, 2,337 telling). A camp of neutral creeps: not less than that of the creep it was found by (613 of 858 looks, 613 of 858 telling).
+---**In-game check:** differs in some looks. Closest to not less than that of the creep it was found by (2,643 of 2,643 looks, 2,643 telling). A camp of neutral creeps: not less than that of the creep it was found by (704 of 993 looks, 704 of 993 telling).
 ---
----The health of the whole wave, 2,086 for a fresh one. For a camp it was less than the one creep in sight had in more than a quarter of the looks, mostly 0, so ask the creeps of a camp one by one. It differed on four days up to 27 December, and agreed in all 147 looks of the demo games since.
+---The health of the whole wave, 2,086 for a fresh one. For a camp it was less than the one creep in sight had in more than a quarter of the looks, mostly 0, so ask the creeps of a camp one by one. It differed on five days up to 28 December, and agreed in all 18 looks of the demo game since.
 ---
 ---Example `group:get_creeps_health()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.get_creeps_health`.
@@ -70,7 +70,7 @@ function LaneGroup.get_creeps_health(self) end
 
 ---Estimates the current group position from its movement.
 ---
----**In-game check:** right with a limit. Same as a place at most 1,200 away from the creep it was found by (2,388 of 2,388 looks, 2,154 telling).
+---**In-game check:** right with a limit. Same as a place at most 1,200 away from the creep it was found by (2,700 of 2,700 looks, 2,436 telling).
 ---
 ---The same place as `position` in every look that was written out. A camp has no such method.
 ---
@@ -82,7 +82,7 @@ function LaneGroup.get_current_group_position(self) end
 
 ---Estimates how long the specified unit would take to clear the group.
 ---
----**In-game check:** answers, gave `1`: 6, `14.240`: 2, `14.626`: 2, `27.984`: 2, others 2,285.
+---**In-game check:** answers, gave `1`: 6, `14.240`: 2, `14.626`: 2, `27.984`: 2, others 2,586.
 ---
 ---How long your hero needs for the group, in seconds: 42.6 for a wave with 2,086 health and 20.1 for one with 1,073. 1 for a camp whose health it does not know.
 ---
@@ -97,9 +97,9 @@ function LaneGroup.get_farm_time_for(self, arg2, arg3) end
 
 ---Calculates the group's gold bounty.
 ---
----**In-game check:** differs in some looks. Closest to not less than that of the creep it was found by (2,388 of 2,388 looks, 2,388 telling). A camp of neutral creeps: not less than that of the creep it was found by (631 of 858 looks, 631 of 858 telling).
+---**In-game check:** differs in some looks. Closest to not less than that of the creep it was found by (2,700 of 2,700 looks, 2,700 telling). A camp of neutral creeps: not less than that of the creep it was found by (722 of 993 looks, 722 of 993 telling).
 ---
----The gold of the whole wave. For a camp it was less than the bounty of the one creep in sight in more than a quarter of the looks, mostly 0. It differed on four days up to 27 December, and agreed in all 147 looks of the demo games since.
+---The gold of the whole wave. For a camp it was less than the bounty of the one creep in sight in more than a quarter of the looks, mostly 0. It differed on five days up to 28 December, and agreed in all 18 looks of the demo game since.
 ---
 ---Example `group:get_gold_bounty()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.get_gold_bounty`.
@@ -125,9 +125,9 @@ function LaneGroup.get_meeting_position(self, npc, npc_movespeed) end
 
 ---Returns the movement speed of the group.
 ---
----**In-game check:** right with a limit. Same as `NPC.GetMoveSpeed` (2,365 of 2,388 looks, 2,365 of 2,388 telling).
+---**In-game check:** right with a limit. Same as `NPC.GetMoveSpeed` (2,673 of 2,700 looks, 2,673 of 2,700 telling).
 ---
----A camp has no such method. It differed on four days up to 27 December, and agreed in all 147 looks of the demo games since.
+---A camp has no such method. It differed on five days up to 28 December, and agreed in all 18 looks of the demo game since.
 ---
 ---Example `group:get_movespeed()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.get_movespeed`.
@@ -138,7 +138,7 @@ function LaneGroup.get_movespeed(self) end
 
 ---Returns its tracking index.
 ---
----**In-game check:** answers, gave `50`: 26, `54`: 18, `64`: 14, `51`: 10, others 2,289.
+---**In-game check:** answers, gave `50`: 29, `54`: 20, `70`: 14, `64`: 14, others 2,589.
 ---
 ---The number to hand to `LaneGroupsManager:get_group_by_index`, and for a camp to `JungleCampsManager:get_by_index`.
 ---
@@ -150,9 +150,9 @@ function LaneGroup.index(self) end
 
 ---Checks whether the group belongs to the local team.
 ---
----**In-game check:** differs in some looks. Closest to the creep it was found by is on your own team (2,388 of 2,388 looks, 1,316 telling). A camp of neutral creeps: the creep it was found by is on your own team (324 of 858 looks, none telling).
+---**In-game check:** differs in some looks. Closest to the creep it was found by is on your own team (2,700 of 2,700 looks, 1,474 telling). A camp of neutral creeps: the creep it was found by is on your own team (355 of 993 looks, none telling).
 ---
----Right for waves. For a camp of neutral creeps it said yes in about six looks of ten, and `is_enemy` no. That may be the side of the map the camp is on, which is a guess. It differed on four days up to 27 December, and agreed in all 147 looks of the demo games since, 76 of them telling.
+---Right for waves. For a camp of neutral creeps it said yes in about six looks of ten, and `is_enemy` no. That may be the side of the map the camp is on, which is a guess. It differed on five days up to 28 December, and agreed in all 18 looks of the demo game since, 9 of them telling.
 ---
 ---Example `group:is_ally()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.is_ally`.
@@ -162,9 +162,9 @@ function LaneGroup.is_ally(self) end
 
 ---Checks whether the group belongs to the opposing team.
 ---
----**In-game check:** differs in some looks. Closest to the creep it was found by is not on your own team (2,388 of 2,388 looks, 1,072 telling). A camp of neutral creeps: the creep it was found by is not on your own team (324 of 858 looks, 324 of 858 telling).
+---**In-game check:** differs in some looks. Closest to the creep it was found by is not on your own team (2,700 of 2,700 looks, 1,226 telling). A camp of neutral creeps: the creep it was found by is not on your own team (355 of 993 looks, 355 of 993 telling).
 ---
----Right for waves. For a camp of neutral creeps it said no in about six looks of ten, see `is_ally`. It differed on four days up to 27 December, and agreed in all 147 looks of the demo games since, 71 of them telling.
+---Right for waves. For a camp of neutral creeps it said no in about six looks of ten, see `is_ally`. It differed on five days up to 28 December, and agreed in all 18 looks of the demo game since, 9 of them telling.
 ---
 ---Example `group:is_enemy()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.is_enemy`.
@@ -174,7 +174,7 @@ function LaneGroup.is_enemy(self) end
 
 ---Tests whether the group represents a neutral camp.
 ---
----**In-game check:** right. Same as yes for a group found by a neutral creep (2,388 of 2,388 looks, none telling). A camp of neutral creeps: yes for a group found by a neutral creep (858 of 858 looks, 858 telling).
+---**In-game check:** right. Same as yes for a group found by a neutral creep (2,700 of 2,700 looks, none telling). A camp of neutral creeps: yes for a group found by a neutral creep (993 of 993 looks, 993 telling).
 ---
 ---Example `group:is_jungle_camp()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.is_jungle_camp`.
@@ -184,7 +184,7 @@ function LaneGroup.is_jungle_camp(self) end
 
 ---Tests whether the group represents a wave on a lane.
 ---
----**In-game check:** right. Same as yes for a group found by a lane creep (2,388 of 2,388 looks, 2,388 telling). A camp of neutral creeps: yes for a group found by a lane creep (858 of 858 looks, none telling).
+---**In-game check:** right. Same as yes for a group found by a lane creep (2,700 of 2,700 looks, 2,700 telling). A camp of neutral creeps: yes for a group found by a lane creep (993 of 993 looks, none telling).
 ---
 ---Example `group:is_lane_group()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.is_lane_group`.
@@ -194,7 +194,7 @@ function LaneGroup.is_lane_group(self) end
 
 ---Checks visibility at the group position.
 ---
----**In-game check:** differs in some looks. Closest to `FogOfWar.IsPointVisible` for the place of the group (334 of 2,388 looks, 323 of 2,375 telling). A camp of neutral creeps: `FogOfWar.IsPointVisible` for the place of the group (163 of 858 looks, 70 of 756 telling).
+---**In-game check:** differs in some looks. Closest to `FogOfWar.IsPointVisible` for the place of the group (360 of 2,700 looks, 347 of 2,685 telling). A camp of neutral creeps: `FogOfWar.IsPointVisible` for the place of the group (182 of 993 looks, 75 of 874 telling).
 ---
 ---It is not what your team can see: it said no for most places that were in sight. What it means is not known. Use instead: `FogOfWar.IsPointVisible`.
 ---
@@ -219,9 +219,9 @@ function LaneGroup.new(self, arg2, arg3) end
 
 ---Returns its world position.
 ---
----**In-game check:** differs in some looks. Closest to a place at most 900 away from the creep it was found by (2,388 of 2,388 looks, 2,154 telling). A camp of neutral creeps: a place at most 900 away from the creep it was found by (264 of 273 looks, 264 of 273 telling).
+---**In-game check:** differs in some looks. Closest to a place at most 900 away from the creep it was found by (2,700 of 2,700 looks, 2,436 telling). A camp of neutral creeps: a place at most 900 away from the creep it was found by (264 of 273 looks, 264 of 273 telling).
 ---
----For a camp it is the place of the camp, wherever its creeps are: in about three looks of a hundred more than 900 units away from the creep it was found by, up to 1,562. It differed only in four of the six matches of 23 December, and agreed in all 1,599 looks since, 1,454 of them telling.
+---For a camp it is the place of the camp, wherever its creeps are: in about three looks of a hundred more than 900 units away from the creep it was found by, up to 1,562. It differed only in four of the six matches of 23 December, and agreed in all 1,911 looks since, 1,736 of them telling.
 ---
 ---Example `group:position()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.position`.
@@ -231,9 +231,9 @@ function LaneGroup.position(self) end
 
 ---Returns the point used to draw the group.
 ---
----**In-game check:** differs in some looks. Closest to a place at most 900 away from the creep it was found by (2,388 of 2,388 looks, 2,154 telling). A camp of neutral creeps: a place at most 900 away from the creep it was found by (264 of 273 looks, 264 of 273 telling).
+---**In-game check:** differs in some looks. Closest to a place at most 900 away from the creep it was found by (2,700 of 2,700 looks, 2,436 telling). A camp of neutral creeps: a place at most 900 away from the creep it was found by (264 of 273 looks, 264 of 273 telling).
 ---
----The same place as `position` in every look that was written out. It differed only in four of the six matches of 23 December, and agreed in all 1,599 looks since, 1,454 of them telling.
+---The same place as `position` in every look that was written out. It differed only in four of the six matches of 23 December, and agreed in all 1,911 looks since, 1,736 of them telling.
 ---
 ---Example `group:position_draw()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.position_draw`.
@@ -254,7 +254,7 @@ function LaneGroup.remove_creep(self, creep) end
 
 ---Identifies the group category.
 ---
----**In-game check:** answers, gave `3`: 1,265, `4`: 1,067, `1`: 51, `5`: 5.
+---**In-game check:** answers, gave `3`: 1,417, `4`: 1,219, `1`: 57, `5`: 7.
 ---
 ---3 is a wave of your own and 4 one of the enemy. 1 came three times in each match, for the own creeps that stood ready before the horn. 5 came once in three of the matches, and what it stands for is not known. A camp gave 0 to 3, which fits the sizes of `Enum.ECampType`: small, medium, large and ancient.
 ---

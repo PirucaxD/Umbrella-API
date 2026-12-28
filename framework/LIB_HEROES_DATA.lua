@@ -125,7 +125,7 @@ function LIB_HEROES_DATA.get(items_system_list, linkbreaker_list, ui_items, hero
 
 ---Finds a controllable hero by internal name among the local hero and controlled units.
 ---
----**In-game check:** right. Same as the local hero (`Heroes.GetLocal`) (8,141 of 8,141 looks, 8,141 telling).
+---**In-game check:** right. Same as the local hero (`Heroes.GetLocal`) (8,915 of 8,915 looks, 8,915 telling).
 ---
 ---Asked with the name of the hero that was played, such as `npc_dota_hero_sniper`. The short name (`bex`) gave nil.
 ---
@@ -199,7 +199,7 @@ function LIB_HEROES_DATA.inventory_update(ent) end
 
 ---Returns the local hero's internal name when available.
 ---
----**In-game check:** right. Same as `NPC.GetUnitName` (8,141 of 8,141 looks, 8,141 telling).
+---**In-game check:** right. Same as `NPC.GetUnitName` (8,915 of 8,915 looks, 8,915 telling).
 ---
 ---Example `LIB_HEROES_DATA.local_hero_name()`.
 ---@return string|nil

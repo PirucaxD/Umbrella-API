@@ -45,9 +45,9 @@ function XHelpers.XNeutralCamps.GetDotaPlusTimerPositionInfo(self) end
 
 ---Maps neutrals to movement speeds and estimates aura bonuses for hidden units.
 ---
----**In-game check:** differs in some looks. Closest to `NPC.GetMoveSpeed`, without the part behind the point (691 of 695 looks, 691 of 695 telling).
+---**In-game check:** differs in some looks. Closest to `NPC.GetMoveSpeed`, without the part behind the point (840 of 844 looks, 840 of 844 telling).
 ---
----Hand it a list of the library's own creep records, the ones `JungleCreepsManager` gives. With unit handles it stops inside the library ("attempt to index a userdata value (local 'neutral')"). Asked with one record it gave a table with one speed. It cuts off what is behind the point, 324 where `NPC.GetMoveSpeed` said 324.8. The few looks that differ are all at the frogs of a camp, and each time it said 10 percent more than the documented speed: 330 for 300, 297 for 270 and 319 for 290. What gives them the bonus is not known. It differed only in the two matches of 26 December and four of the five matches of 27 December, and agreed in all 19 looks of the demo games since.
+---Hand it a list of the library's own creep records, the ones `JungleCreepsManager` gives. With unit handles it stops inside the library ("attempt to index a userdata value (local 'neutral')"). Asked with one record it gave a table with one speed. It cuts off what is behind the point, 324 where `NPC.GetMoveSpeed` said 324.8. The few looks that differ are all at the frogs of a camp, and each time it said 10 percent more than the documented speed: 330 for 300, 297 for 270 and 319 for 290. What gives them the bonus is not known. It differed only in the two matches of 26 December and four of the five matches of 27 December, and agreed in all 168 looks since.
 ---
 ---Example `XHelpers.XNeutralCamps:GetNeutralsMovespeed(neutrals)`.
 ---@param self XHelpers.XNeutralCamps Receiver supplied automatically by the colon call syntax.

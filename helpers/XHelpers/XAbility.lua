@@ -21,7 +21,7 @@ XHelpers.XAbility = {}
 
 ---Checks whether Invoker can prepare the hidden spell using Invoke.
 ---
----**In-game check:** answers, gave `false`: 28,557, `true`: 33.
+---**In-game check:** answers, gave `false`: 31,410, `true`: 33.
 ---
 ---Example `XHelpers.XAbility:CanBeCrafted(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -31,7 +31,7 @@ function XHelpers.XAbility.CanBeCrafted(self, ability) end
 
 ---Checks whether a debuff-immune unit can be selected. PiercesBKB checks whether the effect applies.
 ---
----**In-game check:** answers, gave `true`: 28,534, `false`: 56.
+---**In-game check:** answers, gave `true`: 31,381, `false`: 62.
 ---
 ---Example `XHelpers.XAbility:CanCastOnDebuffImmune(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -71,7 +71,7 @@ function XHelpers.XAbility.Craft(self, ability, callback, context) end
 
 ---Checks whether status resistance is ignored when calculating disable duration.
 ---
----**In-game check:** answers, gave `false`: 28,046, `true`: 544.
+---**In-game check:** answers, gave `false`: 30,867, `true`: 576.
 ---
 ---Example `XHelpers.XAbility:DisableIgnoresStatusResistance(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -93,9 +93,9 @@ function XHelpers.XAbility.ExecuteAbility(self, ability, is_quickcast, caster) e
 
 ---Resolves the area radius, falling back to the current level's aoe value.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `radius`, `true_sight_range`, `vision_range_tooltip` (2,344 of 2,393 looks, 2,344 of 2,393 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `radius`, `true_sight_range`, `vision_range_tooltip` (2,605 of 2,663 looks, 2,605 of 2,663 telling).
 ---
----Right for most spells. For Ice Blast it gave not a number (NaN), for its release NaN or 300. Each comparison with NaN is false, so check `x == x` first. It said 0 for 281 spells and items that have a value with such a name. Use instead: `XHelpers.XAbility:GetRadius` first, then the key itself.
+---Right for most spells. For Ice Blast it gave not a number (NaN), for its release NaN or 300. Each comparison with NaN is false, so check `x == x` first. It said 0 for 284 spells and items that have a value with such a name. Use instead: `XHelpers.XAbility:GetRadius` first, then the key itself.
 ---
 ---Example `XHelpers.XAbility:GetAOERadius(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -106,9 +106,9 @@ function XHelpers.XAbility.GetAOERadius(self, ability, ctx) end
 
 ---Returns the bash duration, or zero when absent.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `bash_duration`, `duration`, `knockback_duration` (54 of 55 looks, 54 of 55 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `bash_duration`, `duration`, `knockback_duration` (63 of 72 looks, 63 of 72 telling).
 ---
----For Nether Strike of Spirit Breaker it said 0.5, which is none of its values. It said 0 for 2 spells and items that have a value with such a name.
+---For Spirit Breaker's Greater Bash it gives 0.5, which is how long the push takes (`knockback_duration`). The stun is longer, 0.9 to 1.5 seconds by level (`duration`): a Viper who was hit by one still had 1.1 to 1.37 seconds of it left. For Nether Strike, which sets off such a bash, it said 0.5 as well, and that is none of its own values. It said 0 for 2 spells and items that have a value with such a name. Use instead: for Greater Bash `Ability.GetLevelSpecialValueFor` with the key `duration`.
 ---
 ---Example `XHelpers.XAbility:GetBashDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -119,7 +119,7 @@ function XHelpers.XAbility.GetBashDuration(self, ability, ctx) end
 
 ---Calculates the time to restore one charge for the specified or current ability level.
 ---
----**In-game check:** right. Same as the special value `AbilityChargeRestoreTime` of the live spell (28,590 of 28,590 looks, 513 telling).
+---**In-game check:** right. Same as the special value `AbilityChargeRestoreTime` of the live spell (31,443 of 31,443 looks, 560 telling).
 ---
 ---Example `XHelpers.XAbility:GetChargeRestoreTime(ability, level)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -130,9 +130,9 @@ function XHelpers.XAbility.GetChargeRestoreTime(self, ability, level) end
 
 ---Calculates the full cooldown for the owner and the specified or current level.
 ---
----**In-game check:** differs in some looks. Closest to the special value `AbilityCooldown` of the live spell (28,425 of 28,590 looks, 15,306 of 15,471 telling).
+---**In-game check:** differs in some looks. Closest to the special value `AbilityCooldown` of the live spell (31,270 of 31,443 looks, 16,813 of 16,986 telling).
 ---
----The full cooldown with talents and items. It comes from the framework's copy of the game data, so it can be behind the game right after a patch: 9 against 30 for Bex's Engorge. It leaves out a cooldown that gets shorter with the hero's level: 24.5 against 12 for Monkey King's Mischief, and at level 30 it said 36 against 6 for Treant Protector's Nature's Guise, 200 against 50 for Marci's Special Delivery and 50.5 against 35.5 for Kunkka's Admiral's Rum. It also leaves out what a Scepter takes off: 50 against 20 for Lifestealer's Infest, 30 against 18 for Ursa's Enrage.
+---The full cooldown with talents and items. It comes from the framework's copy of the game data, so it can be behind the game right after a patch: 9 against 30 for Bex's Engorge. It leaves out a cooldown that gets shorter with the hero's level: 24.5 against 12 for Monkey King's Mischief, and at level 30 it said 36 against 6 for Treant Protector's Nature's Guise, 200 against 50 for Marci's Special Delivery and 50.5 against 35.5 for Kunkka's Admiral's Rum. It also leaves out what a Scepter takes off: 50 against 20 for Lifestealer's Infest, 30 against 18 for Ursa's Enrage. It differed on six days up to 28 December, and agreed in all 362 looks of the demo game since, 215 of them telling.
 ---
 ---Example `XHelpers.XAbility:GetCooldownTime(ability, level)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -143,9 +143,9 @@ function XHelpers.XAbility.GetCooldownTime(self, ability, level) end
 
 ---Returns the first positive disable duration, checking stun, bash and hex first.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `duration`, `stun_duration`, `silence_duration` (1,792 of 1,903 looks, 1,792 of 1,903 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `duration`, `stun_duration`, `silence_duration` (1,943 of 2,069 looks, 1,943 of 2,069 telling).
 ---
----The first hold it finds: stun, then bash, then hex and so on. As `GetStunDuration` it gives 0.1 s for Battery Assault, 0.033 s for Assassinate and 0.35 s for Zeus's Nimbus, which have no value to compare with.
+---The first hold it finds: stun, then bash, then hex and so on. As `GetStunDuration` it gives 0.1 s for Battery Assault, 0.033 s for Assassinate and 0.35 s for Zeus's Nimbus, which have no value to compare with. For Spirit Breaker's Greater Bash and Nether Strike it is the half second of the push and not the stun, see `GetBashDuration`.
 ---
 ---Example `XHelpers.XAbility:GetDisableDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -157,9 +157,9 @@ function XHelpers.XAbility.GetDisableDuration(self, ability, ctx) end
 ---Returns adjusted and base disable durations in that order. Accounts for impact conditions and status
 ---resistance.
 ---
----**In-game check:** differs in some looks. Closest to the base time times 1 minus the modifier property STATUS_RESISTANCE / 100 (1,222 of 1,264 looks, 1,222 of 1,264 telling).
+---**In-game check:** differs in some looks. Closest to the base time times 1 minus the modifier property STATUS_RESISTANCE / 100 (1,365 of 1,407 looks, 1,365 of 1,407 telling).
 ---
----The first result is the time on that target, the second the base time. The first is the second times what `XNPC:GetDebuffDurationMultiplier` says, so the bonus of the caster counts too. The probe only held it against the resistance of the target, and that is where the looks of 26 December come from that differ, as far as they were written out: a Lion with the 20 percent of his To Hell and Back got 1.92 for an Impale of 1.6 seconds, 2.28 for one of 1.9 and 2.4 for a Hex of 2. Before that day the target had a resistance in 14 of the looks that could tell. In 13 of them the time was cut by it, in one it was the base time. Perhaps that spell can not be shortened, which is a guess.
+---The first result is the time on that target, the second the base time. The first is the second times what `XNPC:GetDebuffDurationMultiplier` says, so the bonus of the caster counts too. The probe only held it against the resistance of the target, and that is where the looks of 26 December come from that differ, as far as they were written out: a Lion with the 20 percent of his To Hell and Back got 1.92 for an Impale of 1.6 seconds, 2.28 for one of 1.9 and 2.4 for a Hex of 2. Before that day the target had a resistance in 14 of the looks that could tell. In 13 of them the time was cut by it, in one it was the base time. Perhaps that spell can not be shortened, which is a guess. It differed on five days up to 28 December, and agreed in all 143 looks since.
 ---
 ---Example `XHelpers.XAbility:GetDisableDurationToTarget(ability, target, base_time, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -173,7 +173,7 @@ function XHelpers.XAbility.GetDisableDurationToTarget(self, ability, target, bas
 
 ---Resolves cast range including owner bonuses and ability-specific rules.
 ---
----**In-game check:** right. Same as `Ability.GetCastRange` (28,590 of 28,590 looks, 12,158 telling).
+---**In-game check:** right. Same as `Ability.GetCastRange` (31,443 of 31,443 looks, 13,280 telling).
 ---
 ---The plain cast range. When the hero had a cast range bonus, the bonus was never in it.
 ---
@@ -189,9 +189,9 @@ function XHelpers.XAbility.GetEffectiveCastRange(self, ability, ctx) end
 ---Returns the remaining cooldown. For hidden Invoker spells, takes the longer of the spell and Invoke
 ---cooldowns.
 ---
----**In-game check:** right with a limit. Same as `Ability.GetCooldown` (28,582 of 28,590 looks, 3,383 telling).
+---**In-game check:** right with a limit. Same as `Ability.GetCooldown` (31,435 of 31,443 looks, 3,770 telling).
 ---
----The time left until you can cast the spell. For a spell of Invoker that is not invoked the cooldown of Invoke counts too: 6.3 for a Cold Snap and a Ghost Walk that were ready themselves. The looks that differ are of that kind, as far as they were written out. It differed only in the two matches of 26 December, and agreed in all 8,586 looks since, 961 of them telling.
+---The time left until you can cast the spell. For a spell of Invoker that is not invoked the cooldown of Invoke counts too: 6.3 for a Cold Snap and a Ghost Walk that were ready themselves. The looks that differ are of that kind, as far as they were written out. It differed only in the two matches of 26 December, and agreed in all 11,439 looks since, 1,348 of them telling.
 ---
 ---Example `XHelpers.XAbility:GetEffectiveCooldown(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -201,7 +201,7 @@ function XHelpers.XAbility.GetEffectiveCooldown(self, ability) end
 
 ---Returns the width at the end of the path, defaulting to the starting width.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `radius`, `width`, `arrow_width` (885 of 885 looks, 885 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `width`, `radius`, `arrow_width` (961 of 961 looks, 961 telling).
 ---
 ---Right when it answers. It said 0 for 16 spells and items that have a value with such a name.
 ---
@@ -214,7 +214,7 @@ function XHelpers.XAbility.GetEndWidth(self, ability, ctx) end
 
 ---Returns the type of dispel applied to enemies, if specified.
 ---
----**In-game check:** answers, gave `nil`: 28,486, `"basic"`: 104.
+---**In-game check:** answers, gave `nil`: 31,318, `"basic"`: 125.
 ---
 ---`"basic"` or nil in the games.
 ---
@@ -227,7 +227,7 @@ function XHelpers.XAbility.GetEnemyDispelType(self, ability, ctx) end
 
 ---Returns fear duration, or zero when absent.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `fear_duration_min`, `AbilityChannelTime`, `duration` (127 of 127 looks, 127 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `fear_duration_min`, `destination_status_duration`, `AbilityChannelTime` (136 of 136 looks, 136 telling).
 ---
 ---Right when it answers. It counts more than fear: the hold of Ringmaster's Wheel of Wonder (`wheel_stun`) and the pull of Void Spirit's Aether Remnant (`pull_duration`) have a number too. It said 0 for 2 spells and items that have a value with such a name.
 ---
@@ -240,7 +240,7 @@ function XHelpers.XAbility.GetFearDuration(self, ability, ctx) end
 
 ---Returns hex duration, or zero when absent.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `duration`, `sheep_duration` (164 of 164 looks, 164 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `duration`, `sheep_duration` (176 of 176 looks, 176 telling).
 ---
 ---Right for the Hex of Lion and of Shadow Shaman and for the Scythe of Vyse. It said 0 for 2 spells and items that have a value with such a name.
 ---
@@ -253,9 +253,9 @@ function XHelpers.XAbility.GetHexDuration(self, ability, ctx) end
 
 ---Resolves immunity interactions, falling back to Ability.GetImmunityType.
 ---
----**In-game check:** right with a limit. Same as `Ability.GetImmunityType` (28,585 of 28,590 looks, 9,461 of 9,466 telling).
+---**In-game check:** right with a limit. Same as `Ability.GetImmunityType` (31,438 of 31,443 looks, 10,419 of 10,424 telling).
 ---
----A number of `Enum.ImmunityTypes`. It knows of talents, which the documented call does not: once Skywrath Mage had learned the one that lets his Arcane Bolt pierce debuff immunity, it said 3 where `Ability.GetImmunityType` stayed at 4. It differed only in two of the six matches of 23 December, and agreed in all 16,203 looks since, 5,317 of them telling.
+---A number of `Enum.ImmunityTypes`. It knows of talents, which the documented call does not: once Skywrath Mage had learned the one that lets his Arcane Bolt pierce debuff immunity, it said 3 where `Ability.GetImmunityType` stayed at 4. It differed only in two of the six matches of 23 December, and agreed in all 19,056 looks since, 6,275 of them telling.
 ---
 ---Example `XHelpers.XAbility:GetImmunityType(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -265,9 +265,9 @@ function XHelpers.XAbility.GetImmunityType(self, ability) end
 
 ---Returns the delay before the effect triggers, or zero if unspecified.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `delay`, `path_delay`, `windup_time` (164 of 192 looks, 164 of 192 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `delay`, `path_delay`, `windup_time` (188 of 221 looks, 188 of 221 telling).
 ---
----Right when it answers. The 26 looks that differ are all Ancient Apparition's Cold Feet, for which it says 4: the seconds until it freezes, a number that no value of the spell holds. It said 0 for 52 spells and items that have a value with such a name.
+---Right when it answers. The 26 looks that differ are all Ancient Apparition's Cold Feet, for which it says 4: the seconds until it freezes, a number that no value of the spell holds. It said 0 for 53 spells and items that have a value with such a name.
 ---
 ---Example `XHelpers.XAbility:GetImpactDelay(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -291,7 +291,7 @@ function XHelpers.XAbility.GetLinearProjectileAcceleration(self, ability, ctx) e
 
 ---Returns the distance a linear projectile travels.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `AbilityCastRange`, `arrow_range`, `travel_distance` (511 of 919 looks, 511 of 919 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `AbilityCastRange`, `arrow_range`, `range` (557 of 994 looks, 557 of 994 telling).
 ---
 ---It counts what the projectile really flies: 925 for Lion's Impale, which is the cast range of 650 plus 275 from the spell's length buffer, and the cast range itself for Hookshot, for Jakiro's Ice Path (1,100), for Spectre's Spectral Dagger (1,800), for Ringmaster's Impalement Arts (2,400) and for Weaver's Swarm (3,000). So it equals no single value of the spell, which is why the table says that it differs. -1 for Ice Blast.
 ---
@@ -304,7 +304,7 @@ function XHelpers.XAbility.GetLinearProjectileLength(self, ability, ctx) end
 
 ---Returns linear projectile speed, defaulting to zero.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `speed`, `projectile_speed`, `arrow_speed` (1,218 of 1,323 looks, 1,218 of 1,323 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `speed`, `projectile_speed`, `arrow_speed` (1,333 of 1,444 looks, 1,333 of 1,444 telling).
 ---
 ---Right for all spells but three, where its number is no value of the spell: 750 for the release of Ice Blast, 1200 for Wild Axes and 2500 for Concussive Grenade. It said 0 for 63 spells and items that have a value with such a name. Use instead: `Ability.GetLevelSpecialValueFor` with the key, when it says 0.
 ---
@@ -332,7 +332,7 @@ function XHelpers.XAbility.GetMaxCastRange(self, ability, ctx) end
 
 ---Returns the minimum cast distance, or zero without a restriction.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `min_range`, `min_blink_range` (78 of 78 looks, 78 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `min_range`, `min_blink_range` (79 of 79 looks, 79 telling).
 ---
 ---Right when it answers. It said 0 for 3 spells and items that have a value with such a name.
 ---
@@ -374,7 +374,7 @@ function XHelpers.XAbility.GetNormalizedOrderTargets(self, order, last_seen, fil
 
 ---Returns the absolute magnitude of the on-hit slow.
 ---
----**In-game check:** agrees so far, not proven. Same as a value of the spell itself, mostly `curse_slow`, `slow` (54 of 54 looks, 54 telling).
+---**In-game check:** agrees so far, not proven. Same as a value of the spell itself, mostly `curse_slow`, `slow` (59 of 59 looks, 59 telling).
 ---
 ---Example `XHelpers.XAbility:GetOnAttackSlow(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -385,7 +385,7 @@ function XHelpers.XAbility.GetOnAttackSlow(self, ability, ctx) end
 
 ---Returns how long the on-hit slow lasts.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `duration`, `curse_duration`, `cold_duration` (135 of 135 looks, 135 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `duration`, `curse_duration`, `cold_duration` (151 of 151 looks, 151 telling).
 ---
 ---It has a number for few spells only. Each of them equals a value of the spell, and all but one a value whose name fits.
 ---
@@ -398,7 +398,7 @@ function XHelpers.XAbility.GetOnAttackSlowDuration(self, ability, ctx) end
 
 ---Estimates travel time to a point using cast range and the owner's hull size.
 ---
----**In-game check:** answers, gave `nil`: 27,267, `-0.004`: 95, `0.807`: 83, `-0.005`: 57, others 986.
+---**In-game check:** answers, gave `nil`: 29,999, `-0.004`: 101, `0.807`: 97, `-0.005`: 57, others 1,067.
 ---
 ---Example `XHelpers.XAbility:GetProjectileHitPositionTime(ability, position, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -410,7 +410,7 @@ function XHelpers.XAbility.GetProjectileHitPositionTime(self, ability, position,
 
 ---Estimates travel time to a unit using distance, cast range and both units' hull sizes.
 ---
----**In-game check:** answers, gave `nil`: 26,411, `-0.044`: 140, `-0.009`: 101, `0.796`: 70, others 1,719.
+---**In-game check:** answers, gave `nil`: 29,071, `-0.044`: 151, `-0.009`: 107, `0.796`: 84, others 1,860.
 ---
 ---Example `XHelpers.XAbility:GetProjectileHitTargetTime(ability, target, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -422,9 +422,9 @@ function XHelpers.XAbility.GetProjectileHitTargetTime(self, ability, target, ctx
 
 ---Resolves the effect radius, falling back to the current level's radius value.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `radius`, `aura_radius`, `application_radius` (3,824 of 3,921 looks, 3,824 of 3,921 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `radius`, `aura_radius`, `application_radius` (4,180 of 4,279 looks, 4,180 of 4,279 telling).
 ---
----Right when it answers. Two answers are the radius of another spell: 400 for `templar_assassin_trap`, from the trap that this spell sets off (`trap_radius` of `templar_assassin_psionic_trap`), and 600 for `life_stealer_consume`, from Infest. -1 came for Thundergod's Wrath and for Spectre's Haunt, which reach the whole map. 0 does not mean that a spell has no radius. It said 0 for 186 spells and items that have a value with such a name. Use instead: `Ability.GetLevelSpecialValueFor` with the key, when it says 0.
+---Right when it answers. Two answers are the radius of another spell: 400 for `templar_assassin_trap`, from the trap that this spell sets off (`trap_radius` of `templar_assassin_psionic_trap`), and 600 for `life_stealer_consume`, from Infest. -1 came for Thundergod's Wrath and for Spectre's Haunt, which reach the whole map. 0 does not mean that a spell has no radius. It said 0 for 188 spells and items that have a value with such a name. Use instead: `Ability.GetLevelSpecialValueFor` with the key, when it says 0.
 ---
 ---Example `XHelpers.XAbility:GetRadius(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -435,7 +435,7 @@ function XHelpers.XAbility.GetRadius(self, ability, ctx) end
 
 ---Returns root duration, defaulting to zero.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `duration`, `ensnare_duration`, `minimum_purge_duration` (63 of 63 looks, 63 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `duration`, `ensnare_duration`, `minimum_purge_duration` (69 of 69 looks, 69 telling).
 ---
 ---Right when it answers. It said 0 for 4 spells and items that have a value with such a name.
 ---
@@ -448,7 +448,7 @@ function XHelpers.XAbility.GetRootDuration(self, ability, ctx) end
 
 ---Returns silence duration, defaulting to zero.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `silence_duration`, `latch_duration`, `duration` (240 of 274 looks, 240 of 274 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `silence_duration`, `latch_duration`, `duration` (279 of 317 looks, 279 of 317 telling).
 ---
 ---Not a number (NaN) for `templar_assassin_trap` and `templar_assassin_trap_teleport`, as `RGetSilenceDuration` by name. Each comparison with it is false, so check `x == x` first. Right for the other spells when it answers. It said 0 for 3 spells and items that have a value with such a name.
 ---
@@ -461,7 +461,7 @@ function XHelpers.XAbility.GetSilenceDuration(self, ability, ctx) end
 
 ---Returns the starting width of the effect, defaulting to zero.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `radius`, `width`, `arrow_width` (885 of 885 looks, 885 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `width`, `radius`, `arrow_width` (961 of 961 looks, 961 telling).
 ---
 ---Right when it answers. It said 0 for 16 spells and items that have a value with such a name.
 ---
@@ -474,7 +474,7 @@ function XHelpers.XAbility.GetStartWidth(self, ability, ctx) end
 
 ---Returns stun duration under the supplied conditions, or zero if absent.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `stun_duration`, `duration`, `AbilityChannelTime` (1,092 of 1,188 looks, 1,092 of 1,188 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `stun_duration`, `duration`, `AbilityChannelTime` (1,163 of 1,262 looks, 1,163 of 1,262 telling).
 ---
 ---Right when it answers, with three exceptions that are no fault: 0.1 s for Battery Assault, 0.033 s for Assassinate and 0.35 s for Zeus's Nimbus, whose data hold no such value to compare with. It said 0 for 22 spells and items that have a value with such a name.
 ---
@@ -487,7 +487,7 @@ function XHelpers.XAbility.GetStunDuration(self, ability, ctx) end
 
 ---Returns the duration of the forced attack caused by taunt.
 ---
----**In-game check:** agrees so far, not proven. Same as a value of the spell itself, mostly `duration` (77 of 77 looks, 77 telling).
+---**In-game check:** agrees so far, not proven. Same as a value of the spell itself, mostly `duration` (82 of 82 looks, 82 telling).
 ---
 ---Example `XHelpers.XAbility:GetTauntDuration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -498,7 +498,7 @@ function XHelpers.XAbility.GetTauntDuration(self, ability, ctx) end
 
 ---Estimates how long the owner needs to move into cast range using path and movement speed.
 ---
----**In-game check:** answers, gave `0`: 1,330, `0.100`: 423, `0.067`: 366, `0.133`: 257, others 1,218.
+---**In-game check:** answers, gave `0`: 1,473, `0.100`: 446, `0.067`: 437, `0.133`: 278, others 1,322.
 ---
 ---Asked in demo games only, with the place of our own hero as the target, so most of these numbers are probably a turn and no walk. Since 24 December they come in whole ticks of 1/30 second, up to four of them, which they did not before. A few longer ones, such as 0.213, 0.525 and 0.907, do not, and we guess that those have a walk in them. When it finds no way it raises an error inside the library, `attempt to get length of a nil value (local 'shortest_path')`, 245 times in the last demo game of 28 December.
 ---
@@ -512,9 +512,9 @@ function XHelpers.XAbility.GetTimeToMove(self, ability, position, ctx) end
 
 ---Returns tracking projectile acceleration, defaulting to zero.
 ---
----**In-game check:** agrees so far, not proven. Same as a value of the spell itself.
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `acceleration` (1 of 1 looks, 1 telling).
 ---
----It said 0 for 14 spells and items that have a value with such a name.
+---The one number it gave is 15 for Gyrocopter's Homing Missile, the spell's own `acceleration`. It said 0 for 14 spells and items that have a value with such a name.
 ---
 ---Example `XHelpers.XAbility:GetTrackingProjectileAcceleration(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -525,7 +525,7 @@ function XHelpers.XAbility.GetTrackingProjectileAcceleration(self, ability, ctx)
 
 ---Returns tracking projectile speed, defaulting to zero.
 ---
----**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `projectile_speed`, `wraith_speed_base`, `speed` (854 of 904 looks, 854 of 904 telling).
+---**In-game check:** differs in some looks. Closest to a value of the spell itself, mostly `projectile_speed`, `wraith_speed_base`, `speed` (920 of 976 looks, 920 of 976 telling).
 ---
 ---Right for the spells it knows, but it gives a number of its own for Death Seeker, Gungir and Rod of Atos. It said 0 for 68 spells and items that have a value with such a name.
 ---
@@ -538,7 +538,7 @@ function XHelpers.XAbility.GetTrackingProjectileSpeed(self, ability, ctx) end
 
 ---Determines the radius in which True Sight reveals invisible objects.
 ---
----**In-game check:** right with a limit. Same as a value of the spell itself, mostly `true_sight_range`, `radius`, `sight_radius_day` (336 of 336 looks, 336 telling).
+---**In-game check:** right with a limit. Same as a value of the spell itself, mostly `true_sight_range`, `radius`, `sight_radius_day` (373 of 373 looks, 373 telling).
 ---
 ---Right when it answers. It said 0 for `item_ward_dispenser`, which has such a value (`true_sight_range`).
 ---
@@ -571,9 +571,9 @@ function XHelpers.XAbility.GetVectorTargetPosition(self, ability) end
 
 ---Infers area target flags from ability properties and special rules.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetTargetFlags` (28,520 of 28,590 looks, 3,573 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetTargetFlags` (31,368 of 31,443 looks, 3,907 telling).
 ---
----Where the game says 0, it guesses. That is its job: 16 for Skywrath Mage's Concussive Shot, so debuff immune enemies too, and 8192 for Thundergod's Wrath and for Spectre's Haunt, so no illusions. Where the game says something it said the same every time. It differed on five days up to 28 December, and agreed in all 1,862 looks of the demo game since, 323 of them telling.
+---Where the game says 0, it guesses. That is its job: 16 for Skywrath Mage's Concussive Shot, so debuff immune enemies too, 8192 for Thundergod's Wrath and for Spectre's Haunt, so no illusions, and 131072 for Roshan's Banner, so no creep that counts as a hero. Where the game says something it said the same every time.
 ---
 ---Example `XHelpers.XAbility:GuessAOETargetFlags(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -583,7 +583,7 @@ function XHelpers.XAbility.GuessAOETargetFlags(self, ability) end
 
 ---Infers affected teams from ability rules, target settings and immunity interactions.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetTargetTeam` (10,560 of 28,590 looks, 10,560 of 10,685 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetTargetTeam` (11,656 of 31,443 looks, 11,656 of 11,806 telling).
 ---
 ---Where the game says 0, it guesses. That is its job. Now and then the documented call did say something and it said something else. The one spell that was written out is Grimstroke's Ink Swell (`grimstroke_spirit_walk`), 2 against 1.
 ---
@@ -595,7 +595,7 @@ function XHelpers.XAbility.GuessAOETargetTeam(self, ability) end
 
 ---Infers affected unit types, defaulting to heroes and basic units.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetTargetType` (10,790 of 28,590 looks, 10,790 of 10,830 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetTargetType` (11,857 of 31,443 looks, 11,857 of 11,912 telling).
 ---
 ---Where the game says 0, it guesses. That is its job. Where the game says something it says the same, but for 25 looks in the matches of Sniper and Grimstroke, for example 1 against 19 for Grimstroke's Ink Swell (`grimstroke_spirit_walk`).
 ---
@@ -607,7 +607,7 @@ function XHelpers.XAbility.GuessAOETargetTypes(self, ability) end
 
 ---Checks IGNORE_SILENCE for spells or IGNORE_MUTED for items.
 ---
----**In-game check:** answers, gave `false`: 26,691, `true`: 1,899.
+---**In-game check:** answers, gave `false`: 29,340, `true`: 2,103.
 ---
 ---Example `XHelpers.XAbility:IgnoresSilence(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -617,7 +617,7 @@ function XHelpers.XAbility.IgnoresSilence(self, ability) end
 
 ---Checks IGNORE_PSEUDO_QUEUE as a proxy for casting while stunned.
 ---
----**In-game check:** answers, gave `false`: 28,433, `true`: 157.
+---**In-game check:** answers, gave `false`: 31,271, `true`: 172.
 ---
 ---Example `XHelpers.XAbility:IgnoresStun(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -627,7 +627,7 @@ function XHelpers.XAbility.IgnoresStun(self, ability) end
 
 ---Treats non-ultimate abilities as eligible for Chakra Magic cooldown reduction.
 ---
----**In-game check:** right. Same as a spell that is no ultimate (`Ability.IsUltimate`) (12,360 of 12,360 looks, 10,131 telling).
+---**In-game check:** right. Same as a spell that is no ultimate (`Ability.IsUltimate`) (13,710 of 13,710 looks, 11,210 telling).
 ---
 ---Every spell but an ultimate is a yes.
 ---
@@ -639,7 +639,7 @@ function XHelpers.XAbility.IsChakraMagicCooldownReducable(self, ability) end
 
 ---Checks whether double-tapping converts a target selection into a position cast.
 ---
----**In-game check:** answers, gave `false`: 28,589, `true`: 1.
+---**In-game check:** answers, gave `false`: 31,442, `true`: 1.
 ---
 ---Example `XHelpers.XAbility:IsDoubleTapTargetToPosition(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -661,7 +661,7 @@ function XHelpers.XAbility.IsMorphable(self, ability, ctx) end
 
 ---Checks whether the ability permits a cooldown reset.
 ---
----**In-game check:** answers, gave `true`: 28,478, `false`: 112.
+---**In-game check:** answers, gave `true`: 31,309, `false`: 134.
 ---
 ---Example `XHelpers.XAbility:IsRefreshable(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -672,7 +672,7 @@ function XHelpers.XAbility.IsRefreshable(self, ability, ctx) end
 
 ---Checks Rubick's spell-steal eligibility, excluding items, talents and innate abilities.
 ---
----**In-game check:** answers, gave `false`: 16,191, `true`: 12,399.
+---**In-game check:** answers, gave `false`: 17,958, `true`: 13,485.
 ---
 ---Example `XHelpers.XAbility:IsStealable(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -683,7 +683,7 @@ function XHelpers.XAbility.IsStealable(self, ability, ctx) end
 
 ---Identifies talents by the ABILITY_TYPE_ATTRIBUTES ability type.
 ---
----**In-game check:** right. Same as `Ability.IsAttributes` (40,443 of 40,443 looks, 9,619 telling).
+---**In-game check:** right. Same as `Ability.IsAttributes` (44,454 of 44,454 looks, 10,539 telling).
 ---
 ---`Ability.IsAttributes` is the documented twin.
 ---
@@ -695,7 +695,7 @@ function XHelpers.XAbility.IsTalent(self, ability) end
 
 ---Checks whether a linear projectile disappears on impact.
 ---
----**In-game check:** answers, gave `false`: 28,331, `true`: 259.
+---**In-game check:** answers, gave `false`: 31,158, `true`: 285.
 ---
 ---Example `XHelpers.XAbility:LinearProjectileDestroyesOnHit(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -719,7 +719,7 @@ function XHelpers.XAbility.NormalizeCastOrder(self, order, ctx) end
 
 ---Checks whether the effect pierces Black King Bar for the selected team.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetImmunityType` says that it pierces for enemies (28,349 of 28,590 looks, 2,440 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetImmunityType` says that it pierces for enemies (31,183 of 31,443 looks, 2,698 telling).
 ---
 ---Its misses are a yes for Hand of Midas, Orb of Frost, Orb of Corrosion, Abyssal Blade, Skywrath Mage's Concussive Shot, Lifestealer's Infest, Jakiro's Liquid Fire and Undying's Bite, as far as they were written out.
 ---
@@ -755,7 +755,7 @@ function XHelpers.XAbility.RCanTargetTeamType(self, target_team, team_type) end
 
 ---Checks the ability and invisibility source names to determine whether casting breaks invisibility.
 ---
----**In-game check:** answers, gave `true`: 23,678, `false`: 112.
+---**In-game check:** answers, gave `true`: 26,531, `false`: 112.
 ---
 ---It said yes for every spell and item but for some in the three matches with an Invoker, and there in two to five looks of a hundred. Which of his spells was not written down. We guess his orbs and Invoke, which he can cast without ending his Ghost Walk. It does not go by the flag of the game files: Armlet and Radiance have IGNORE_INVISIBLE there and got a yes.
 ---
@@ -839,7 +839,7 @@ function XHelpers.XAbility.RGetBashRequirements(self, ability_name) end
 
 ---Reads charge restoration time from KeyValues with owner upgrades, facet and talents when available.
 ---
----**In-game check:** right. Same as the special value `AbilityChargeRestoreTime` of the live spell (28,590 of 28,590 looks, 513 telling).
+---**In-game check:** right. Same as the special value `AbilityChargeRestoreTime` of the live spell (31,443 of 31,443 looks, 560 telling).
 ---
 ---Example `XHelpers.XAbility:RGetChargeRestoreTime(ability_name, caster, level)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -851,9 +851,9 @@ function XHelpers.XAbility.RGetChargeRestoreTime(self, ability_name, caster, lev
 
 ---Reads the full cooldown from KeyValues for the level and available owner upgrades.
 ---
----**In-game check:** differs in some looks. Closest to the special value `AbilityCooldown` of the live spell (28,422 of 28,590 looks, 15,303 of 15,471 telling).
+---**In-game check:** differs in some looks. Closest to the special value `AbilityCooldown` of the live spell (31,267 of 31,443 looks, 16,810 of 16,986 telling).
 ---
----As `GetCooldownTime`, asked by name.
+---As `GetCooldownTime`, asked by name. It differed on six days up to 28 December, and agreed in all 362 looks of the demo game since, 215 of them telling.
 ---
 ---Example `XHelpers.XAbility:RGetCooldownTime(ability_name, caster, level)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -957,7 +957,7 @@ function XHelpers.XAbility.RGetHexRequirements(self, ability_name) end
 
 ---Looks up the immunity interaction type using the ability name and KeyValues.
 ---
----**In-game check:** right. Same as `Ability.GetImmunityType` (28,590 of 28,590 looks, 9,466 telling).
+---**In-game check:** right. Same as `Ability.GetImmunityType` (31,443 of 31,443 looks, 10,424 telling).
 ---
 ---A number of `Enum.ImmunityTypes`. By name it can not know what a hero has learned, see `GetImmunityType`.
 ---
@@ -1284,9 +1284,9 @@ function XHelpers.XAbility.RGetTrueSightRadius(self, ability_name, level, ctx) e
 
 ---Infers area target flags from the named ability's data.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetTargetFlags` (23,720 of 23,790 looks, 2,978 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetTargetFlags` (26,568 of 26,643 looks, 3,312 telling).
 ---
----As `GuessAOETargetFlags`, asked by name. Where the game says 0, it guesses. That is its job. It differed on five days up to 28 December, and agreed in all 1,862 looks of the demo game since, 323 of them telling.
+---As `GuessAOETargetFlags`, asked by name. Where the game says 0, it guesses. That is its job.
 ---
 ---Example `XHelpers.XAbility:RGuessAOETargetFlags(ability_name, kv)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1297,7 +1297,7 @@ function XHelpers.XAbility.RGuessAOETargetFlags(self, ability_name, kv) end
 
 ---Infers affected teams from the named ability's data.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetTargetTeam` (8,646 of 23,790 looks, 8,646 of 8,759 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetTargetTeam` (9,742 of 26,643 looks, 9,742 of 9,880 telling).
 ---
 ---As `GuessAOETargetTeam`, asked by name. Where the game says 0, it guesses. That is its job.
 ---
@@ -1310,7 +1310,7 @@ function XHelpers.XAbility.RGuessAOETargetTeam(self, ability_name, kv) end
 
 ---Infers the unit type mask for the named ability's area of effect.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetTargetType` (8,884 of 23,790 looks, 8,884 of 8,924 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetTargetType` (9,951 of 26,643 looks, 9,951 of 10,006 telling).
 ---
 ---As `GuessAOETargetTypes`, asked by name. Where the game says 0, it guesses. That is its job.
 ---
@@ -1367,7 +1367,7 @@ function XHelpers.XAbility.RIsAOEUnitTargetTriggersUnits(self, ability_name, lev
 
 ---Excludes named ultimates from Chakra Magic cooldown reduction.
 ---
----**In-game check:** right. Same as a spell that is no ultimate (`Ability.IsUltimate`) (12,360 of 12,360 looks, 10,131 telling).
+---**In-game check:** right. Same as a spell that is no ultimate (`Ability.IsUltimate`) (13,710 of 13,710 looks, 11,210 telling).
 ---
 ---As `IsChakraMagicCooldownReducable`, asked by name.
 ---
@@ -1391,7 +1391,7 @@ function XHelpers.XAbility.RIsDoubleTapTargetToPosition(self, ability_name, leve
 
 ---Checks the ability's KeyValues entry for innate status.
 ---
----**In-game check:** right. Same as `Ability.IsInnate` (14,970 of 14,970 looks, 1,011 telling).
+---**In-game check:** right. Same as `Ability.IsInnate` (16,320 of 16,320 looks, 1,098 telling).
 ---
 ---Example `XHelpers.XAbility:RIsInnate(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1447,7 +1447,7 @@ function XHelpers.XAbility.RIsTalent(self, ability_name) end
 
 ---Checks whether KeyValues classifies the ability as an ultimate.
 ---
----**In-game check:** right. Same as `Ability.IsUltimate` (14,970 of 14,970 looks, 2,688 telling).
+---**In-game check:** right. Same as `Ability.IsUltimate` (16,320 of 16,320 looks, 2,959 telling).
 ---
 ---Example `XHelpers.XAbility:RIsUltimate(name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1469,9 +1469,9 @@ function XHelpers.XAbility.RLinearProjectileDestroyesOnHit(self, ability_name, l
 
 ---Maps variants to a common ability or item name, such as item_tango_single to item_tango.
 ---
----**In-game check:** right with a limit. Same as the name handed in (28,506 of 28,590 looks, 28,506 of 28,590 telling).
+---**In-game check:** right with a limit. Same as the name handed in (31,349 of 31,443 looks, 31,349 of 31,443 telling).
 ---
----It turns special versions into the plain item, for example `item_great_famango` into `item_famango`, `item_tango_single` into `item_tango` and `item_dagon_2` into `item_dagon`. The spell of Lone Druid's bear, `lone_druid_savage_roar_bear`, becomes `lone_druid_savage_roar`. It differed on seven days up to 28 December, and agreed in all 1,862 looks of the demo game since.
+---It turns special versions into the plain item, for example `item_great_famango` into `item_famango`, `item_tango_single` into `item_tango` and `item_dagon_2` into `item_dagon`. The spell of Lone Druid's bear, `lone_druid_savage_roar_bear`, becomes `lone_druid_savage_roar`. It differed on seven days up to 28 December, and agreed in all 362 looks of the demo game since.
 ---
 ---Example `XHelpers.XAbility:RNormalizeName(ability_name)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1481,7 +1481,7 @@ function XHelpers.XAbility.RNormalizeName(self, ability_name) end
 
 ---Resolves a named special value by level with owner upgrades, facet and talents when available.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetLevelSpecialValueFor` (44,755 of 46,106 looks, 44,685 of 46,036 telling). Without the caster: `Ability.GetLevelSpecialValueFor` (44,298 of 46,106 looks, 44,228 of 46,036 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetLevelSpecialValueFor` (51,218 of 52,737 looks, 51,142 of 52,661 telling). Without the caster: `Ability.GetLevelSpecialValueFor` (50,687 of 52,737 looks, 50,611 of 52,661 telling).
 ---
 ---The value at a level by name. Hand the caster in, and the talents he has learned are in it. Not in it are what the spell gains with the hero's level (it gave the base value in more than nine of ten looks at such a value, and the misses that were looked at are a spell that was not learned yet), the bigger value of an item that was made from a Dormant Curio (7 for the 9.1 of a Partisan's Brand), a flat area bonus of the hero (in 14 reads of the first probe exactly the +60 of such a bonus was missing) and values that the game works out live, such as the strength of Axe's One Man Army or the damage of Techies' Mutually Assured Destruction, for which it says 0.
 ---
@@ -1497,7 +1497,7 @@ function XHelpers.XAbility.RParseSpecials(self, ability_name, special_name, cast
 
 ---Checks whether the named ability can affect units protected by Black King Bar.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetImmunityType` says that it pierces for enemies (23,590 of 23,790 looks, 1,899 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetImmunityType` says that it pierces for enemies (26,425 of 26,643 looks, 2,157 telling).
 ---
 ---As `PiercesBKB`, asked by name. Its misses are a yes too, for example for Lifestealer's Infest, Jakiro's Liquid Fire and Abyssal Blade.
 ---
@@ -1536,7 +1536,7 @@ function XHelpers.XAbility.RSpellReflectTriggerRequiresImpact(self, ability_name
 
 ---Checks whether the named ability triggers Planar Pocket redirection.
 ---
----**In-game check:** answers, gave `false`: 19,985, `true`: 3,805.
+---**In-game check:** answers, gave `false`: 22,403, `true`: 4,240.
 ---
 ---A yes for a few spells more than `RTriggersSpellReflect`. The two were not compared spell by spell.
 ---
@@ -1562,7 +1562,7 @@ function XHelpers.XAbility.RTriggersSpellBlock(self, ability_name, kv) end
 
 ---Checks whether the named ability triggers spell reflection.
 ---
----**In-game check:** answers, gave `false`: 21,088, `true`: 2,702.
+---**In-game check:** answers, gave `false`: 23,663, `true`: 2,980.
 ---
 ---Asked by name for every spell and item of the matches. It was not held against a real Lotus Orb.
 ---
@@ -1608,7 +1608,7 @@ function XHelpers.XAbility.TargetTypeFlagsToUnitTypeFlags(target_type, target_fl
 
 ---Checks whether this cast triggers Planar Pocket, accounting for exceptions and current area radius.
 ---
----**In-game check:** answers, gave `false`: 24,104, `true`: 4,486.
+---**In-game check:** answers, gave `false`: 26,528, `true`: 4,915.
 ---
 ---Example `XHelpers.XAbility:TriggersPlanarPocket(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1618,7 +1618,7 @@ function XHelpers.XAbility.TriggersPlanarPocket(self, ability) end
 
 ---Checks whether the ability's current properties trigger spell block.
 ---
----**In-game check:** answers, gave `false`: 25,127, `true`: 3,463.
+---**In-game check:** answers, gave `false`: 27,705, `true`: 3,738.
 ---
 ---Example `XHelpers.XAbility:TriggersSpellBlock(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1628,7 +1628,7 @@ function XHelpers.XAbility.TriggersSpellBlock(self, ability) end
 
 ---Checks whether the ability's current properties trigger spell reflection.
 ---
----**In-game check:** answers, gave `false`: 25,255, `true`: 3,335.
+---**In-game check:** answers, gave `false`: 27,836, `true`: 3,607.
 ---
 ---Example `XHelpers.XAbility:TriggersSpellReflect(ability)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -1638,7 +1638,7 @@ function XHelpers.XAbility.TriggersSpellReflect(self, ability) end
 
 ---Checks whether this ability's True Sight effect reveals wards.
 ---
----**In-game check:** answers, gave `false`: 28,303, `true`: 287.
+---**In-game check:** answers, gave `false`: 31,134, `true`: 309.
 ---
 ---Example `XHelpers.XAbility:TrueSightAffectsWards(ability, ctx)`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.

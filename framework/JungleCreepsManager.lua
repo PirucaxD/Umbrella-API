@@ -18,7 +18,7 @@ function JungleCreepsManager.add_creep(self, entity) end
 
 ---Finds the tracked neutral creep for an entity.
 ---
----**In-game check:** right. Same as a record exactly for the creeps of that kind (10,542 of 10,542 looks, 1,258 telling).
+---**In-game check:** right. Same as a record exactly for the creeps of that kind (11,694 of 11,694 looks, 1,407 telling).
 ---
 ---Example `JungleCreepsManager:get(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
@@ -28,7 +28,7 @@ function JungleCreepsManager.get(self, entity) end
 
 ---Computes the spawn cycle for a given game time.
 ---
----**In-game check:** right. Handed the clock's time: the same sum, which takes the time before the horn off once more: too small (2,453 of 2,453 looks, 2,111 of 2,453 telling). Handed the game time: the full minutes since the horn minus 1, so 0 at 1:00 (2,453 of 2,453 looks, 2,123 of 2,453 telling).
+---**In-game check:** right. Handed the clock's time: the same sum, which takes the time before the horn off once more: too small (2,704 of 2,704 looks, 2,348 of 2,704 telling). Handed the game time: the full minutes since the horn minus 1, so 0 at 1:00 (2,704 of 2,704 looks, 2,362 of 2,704 telling).
 ---
 ---The number of the last spawn of the camps, counted from 0. Hand it `GameRules.GetGameTime()`, it takes the time before the horn off by itself.
 ---
@@ -48,7 +48,7 @@ function JungleCreepsManager.init(self) end
 
 ---Checks whether an entity is a neutral creep.
 ---
----**In-game check:** right. Same as `NPC.IsNeutral` (10,542 of 10,542 looks, 1,258 telling).
+---**In-game check:** right. Same as `NPC.IsNeutral` (11,694 of 11,694 looks, 1,407 telling).
 ---
 ---Example `JungleCreepsManager:is_neutral_creep(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.

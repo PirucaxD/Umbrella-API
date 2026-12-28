@@ -390,7 +390,7 @@ function LIB_HEROES_DATA.helpers.get_attack_range(func_target) end
 
 ---Selects controlled combo units by ownership, search radius, and global or hero-specific settings.
 ---
----**In-game check:** answers, gave a table, with this many entries: `nil`: 2,622, `1`: 69, `4`: 65, `2`: 54, others 10.
+---**In-game check:** answers, gave a table, with this many entries: `nil`: 2,880, `4`: 79, `1`: 70, `2`: 64, others 10.
 ---
 ---Asked without parameters, it gave nil for Queen of Pain, Sniper, Grimstroke, Legion Commander, Ancient Apparition and Undying, and for Arc Warden in nearly every look. A few times, late in a match, it gave him a list of one to four units, once of six. Beastmaster got a list of one or two in about four looks of ten. It is meant for units under your control, and his animals and the Tempest Double are that. So are the heroes that join your side in a demo game: there it had up to seven entries for Lion. Which units they were was not written down.
 ---
@@ -438,7 +438,7 @@ function LIB_HEROES_DATA.helpers.get_sign(num) end
 
 ---Uses cached movement direction from forward_by_move, falling back to unit rotation.
 ---
----**In-game check:** differs in some looks. Closest to the way the unit faces (11,032 of 14,556 looks, 11,032 of 14,556 telling).
+---**In-game check:** differs in some looks. Closest to the way the unit faces (12,202 of 16,193 looks, 12,202 of 16,193 telling).
 ---
 ---It is the way a unit moved last, so it is meant to differ while the unit turns on the spot: by one degree at most in the first examples that were written out, by a right angle and more in the later ones. Now and then it raised an error inside the library ("attempt to index a nil value (local 'kp')"), so call it through `pcall`.
 ---

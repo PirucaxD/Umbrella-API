@@ -21,7 +21,7 @@ function LinearProjectilesManager.add(self, data, is_from_particle) end
 
 ---Looks up a tracked projectile by handle.
 ---
----**In-game check:** right with a limit. Same as the same entry that `get_list` holds (387 of 387 looks, 387 telling).
+---**In-game check:** right with a limit. Same as the same entry that `get_list` holds (436 of 436 looks, 436 telling).
 ---
 ---Example `LinearProjectilesManager:get_by_handle(handle)`.
 ---Parameter names are inferred from a matching debug record.
@@ -32,7 +32,7 @@ function LinearProjectilesManager.get_by_handle(self, handle) end
 
 ---Returns the tracked projectiles with a matching name.
 ---
----**In-game check:** right with a limit. Same as at least the one entry of that name in `get_list` (389 of 389 looks, 389 telling).
+---**In-game check:** right with a limit. Same as at least the one entry of that name in `get_list` (438 of 438 looks, 438 telling).
 ---
 ---Example `LinearProjectilesManager:get_by_name(projectile_name)`.
 ---Parameter names are inferred from a matching debug record.
@@ -43,7 +43,7 @@ function LinearProjectilesManager.get_by_name(self, projectile_name) end
 
 ---Lists the projectiles currently tracked by the manager.
 ---
----**In-game check:** answers, gave a table, with this many entries: `0`: 7,692, `1`: 339, `2`: 16, `11`: 11, others 83.
+---**In-game check:** answers, gave a table, with this many entries: `0`: 8,403, `1`: 386, `2`: 22, `3`: 11, others 93.
 ---
 ---Example `LinearProjectilesManager:get_list()`.
 ---@param self LinearProjectilesManager Receiver supplied automatically by the colon call syntax.

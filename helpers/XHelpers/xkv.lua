@@ -28,7 +28,7 @@ function XHelpers.xkv.FacetNameToID(self, hero_name, facet_name) end
 
 ---Looks up an ability or item in DOTAAbilities by name, returning an empty table when absent.
 ---
----**In-game check:** agrees so far, not proven. Same as at least one entry for a real name (23,790 of 23,790 looks, 23,790 telling).
+---**In-game check:** agrees so far, not proven. Same as at least one entry for a real name (26,643 of 26,643 looks, 26,643 telling).
 ---
 ---It had something for every name of the matches. What is in the record was not held against anything.
 ---
@@ -40,7 +40,7 @@ function XHelpers.xkv.GetAbilityKeyValues(self, name) end
 
 ---Copies AbilityValues, optionally splitting level values and converting numeric fields.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetLevelSpecialValueFor` for three keys (17,724 of 18,652 looks, 17,724 of 18,652 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetLevelSpecialValueFor` for three keys (19,931 of 20,957 looks, 19,931 of 20,957 telling).
 ---
 ---The base values from the framework's copy of the game files. Talents and what a spell gains with the hero's level are not in them: 30 against 32 for Crystal Maiden's Glacial Guard at the first level, 2.5 against 2.6 for Juggernaut's Bladeform. A helper spell such as Bex's `bex_shriek_stop` has no `AbilityValues`, and its cooldown was missing in the answer. For a spell that has an entry without a base value, such as one that only counts with a Shard, it ends in an error inside the library ("attempt to index a nil value (local 'str')"), so call it through `pcall`. That is worked out from the counts of three matches: 17 times the names that had answered were as many as the names without such an entry. Use instead: `Ability.GetLevelSpecialValueFor` for a live spell.
 ---
@@ -118,6 +118,8 @@ function XHelpers.xkv.GetNeutralAbilities(self) end
 ---
 ---**In-game check:** answers, for 488 units: a table.
 ---
+---The names of the unit's abilities in the order of its slots, without the empty ones. It was the list of the game's file for all 359 units in it, also for the 43 that take over from another one.
+---
 ---Example `XHelpers.xkv:GetUnitAbilities(name, include_talents)`.
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
@@ -139,9 +141,9 @@ function XHelpers.xkv.GetUnitAbilityCount(self, unit_name, exclude_empty, fast) 
 
 ---Looks up a hero or unit and merges base properties. Unknown names return an empty table.
 ---
----**In-game check:** right. The field `MovementSpeed`: `NPC.GetBaseSpeed` (4,981 of 4,981 looks, 4,981 telling).
+---**In-game check:** right. The field `MovementSpeed`: `NPC.GetBaseSpeed` (5,595 of 5,595 looks, 5,595 telling).
 ---
----Only the field `MovementSpeed` was held against the game.
+---Only the field `MovementSpeed` was held against the game, and only for heroes. The function of the same name in `KV_LIB` has wrong records for 43 units that take over from another one. Whether this one does too was not asked.
 ---
 ---Example `XHelpers.xkv:GetUnitKV(name)`.
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
@@ -202,7 +204,7 @@ function XHelpers.xkv.RGetSpecialRequirements(self, special, condition) end
 ---Resolves a numeric special value for a level and conditions. Returns zero at level zero or for a missing
 ---value.
 ---
----**In-game check:** differs in some looks. Closest to `Ability.GetLevelSpecialValueFor` (52,258 of 53,621 looks, 52,258 of 53,621 telling).
+---**In-game check:** differs in some looks. Closest to `Ability.GetLevelSpecialValueFor` (58,640 of 60,176 looks, 58,640 of 60,176 telling).
 ---
 ---It wants one entry of a spell's `AbilityValues`, not the whole table. It gives the base value, without what the spell gains with the hero's level: 30 against 32 for Crystal Maiden's Glacial Guard, 10 against 12.5 for Slark's Essence Shift. Since the probe compares with the base too, from the match of Legion Commander on, every look at such a value fits. The other looks that were written out are a talent (120 against 420 for Ancient Apparition's Chilling Touch), the bigger areas of a Rubick with his Curiosity (300 against 302), Ogre Magi's Multicast, which goes up with his strength (75 against 78), and values that the game works out live, for which it says 0: 1.667 for Axe's One Man Army, 198.5 for Techies' Mutually Assured Destruction, 4.3 for Io's Equilibrium. Use instead: `Ability.GetLevelSpecialValueFor` for a live spell.
 ---

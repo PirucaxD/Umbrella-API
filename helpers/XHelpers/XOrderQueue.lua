@@ -6,7 +6,7 @@ XHelpers.XOrderQueue = {}
 
 ---Returns a copy of all tracked order queues.
 ---
----**In-game check:** answers, gave a table, with this many entries: `0`: 7,878, `1`: 263.
+---**In-game check:** answers, gave a table, with this many entries: `0`: 8,652, `1`: 263.
 ---
 ---Example `XHelpers.XOrderQueue:GetAllQueues()`.
 ---@param self XHelpers.XOrderQueue Receiver supplied automatically by the colon call syntax.
@@ -15,7 +15,7 @@ function XHelpers.XOrderQueue.GetAllQueues(self) end
 
 ---Returns a shallow copy of the unit's queue or an empty table.
 ---
----**In-game check:** answers, gave a table, with this many entries: `0`: 7,878, `1`: 263.
+---**In-game check:** answers, gave a table, with this many entries: `0`: 8,652, `1`: 263.
 ---
 ---What you hand to `HandleOrder` goes in there: after three made-up orders in a demo game it held one entry until the end of that game. The orders of the selector and of the orb walker did not show up in it.
 ---

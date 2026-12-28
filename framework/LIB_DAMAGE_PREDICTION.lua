@@ -1007,7 +1007,7 @@ function LIB_DAMAGE_PREDICTION._zone_nearest_cotarget(self, target, cx, cy, radi
 
 ---Reports Chilling Touch state for a committed attack as known, absent or unknown.
 ---
----**In-game check:** answers, gave `"absent"`: 210, `"known"`: 3.
+---**In-game check:** answers, gave `"absent"`: 250, `"known"`: 3.
 ---
 ---It is about Chilling Touch, so it was asked for Ancient Apparition only. With `"known"` comes a table, with `"absent"` nothing.
 ---
@@ -1092,7 +1092,7 @@ function LIB_DAMAGE_PREDICTION.begin_outgoing(self, target, hp, max_hp) end
 
 ---Measures time from attack animation start to melee impact or projectile release.
 ---
----**In-game check:** differs in some looks. Closest to `NPC.GetAttackAnimPoint` / `NPC.GetAttackSpeed` (59,710 of 60,227 looks, 59,710 of 60,227 telling).
+---**In-game check:** differs in some looks. Closest to `NPC.GetAttackAnimPoint` / `NPC.GetAttackSpeed` (66,426 of 67,006 looks, 66,426 of 67,006 telling).
 ---
 ---The first result is the real time from the start of the attack to the launch. `NPC.GetAttackAnimPoint` alone is the base value, before attack speed. It goes by `calculate_attack_speed` and carries its misses, such as 0.289 against 0.318 for the Nyx Assassin named there and 0.248 against 0.272 for the Magnus. For a Winter Wyvern it knows more, 0.084 against 0.209: the quick launch of her Arctic Burn, which the documented call leaves out.
 ---
@@ -1105,7 +1105,7 @@ function LIB_DAMAGE_PREDICTION.calculate_attack_point(npc) end
 
 ---Calculates attack speed with limits and Tiny's Grow adjustment.
 ---
----**In-game check:** differs in some looks. Closest to `NPC.GetAttackSpeed` x 100 (59,774 of 60,230 looks, 59,774 of 60,230 telling).
+---**In-game check:** differs in some looks. Closest to `NPC.GetAttackSpeed` x 100 (66,490 of 67,009 looks, 66,490 of 67,009 telling).
 ---
 ---In the units of the hero panel: 100 is one attack per base attack time. It leaves out what takes a share of the whole attack speed, and that is what nearly all looks that differ have in common. With the enchantment Titanic, which costs 9 percent, a Nyx Assassin got 158.9 against 144.6 and a Magnus 201.8 against 183.6. A Hoodwink got 260.4 against 195.3, which is exactly 25 percent less, and so did a Beastmaster (263.4 against 197.55) and a Life Stealer (291.2 against 218.4). That is what an Eye of Skadi takes (`cold_attack_slow_melee` and `cold_attack_slow_ranged` are -25), and in each of these matches at least one of their enemies had one, but the slow on them was not written down. In three older looks at a heavy slow it said 20, 20 and 27.4 where `NPC.GetAttackSpeed` said 10, 35 and 35. 20 is the lowest attack speed of the game, so there it may be the better number, which is a guess. Use instead: `NPC.GetAttackSpeed(npc) * 100`.
 ---
@@ -1173,7 +1173,7 @@ function LIB_DAMAGE_PREDICTION.calculate_need_go(self, attacker_info, target_ref
 
 ---Estimates outgoing damage from a committed attack and the selected attack modifier.
 ---
----**In-game check:** differs in some looks. Closest to `NPC.GetTrueDamage` x `NPC.GetArmorDamageMultiplier` of the target (0 of 4,538 looks, 0 of 4,538 telling).
+---**In-game check:** differs in some looks. Closest to `NPC.GetTrueDamage` x `NPC.GetArmorDamageMultiplier` of the target (0 of 5,026 looks, 0 of 5,026 telling).
 ---
 ---nil in every look. `supports_outgoing_exact` said no for the six heroes we asked with, so it probably works only for heroes whose attacks the library knows in detail. That is a guess. Use instead: `LIB_DAMAGE_PREDICTION:calculate_damage`, an estimate for one attack.
 ---
@@ -1190,7 +1190,7 @@ function LIB_DAMAGE_PREDICTION.calculate_outgoing_attack(self, attacker, target,
 
 ---Previews outgoing damage for a prospective attack order.
 ---
----**In-game check:** differs in some looks. Closest to `NPC.GetTrueDamage` x `NPC.GetArmorDamageMultiplier` of the target (0 of 4,539 looks, 0 of 4,539 telling).
+---**In-game check:** differs in some looks. Closest to `NPC.GetTrueDamage` x `NPC.GetArmorDamageMultiplier` of the target (0 of 5,027 looks, 0 of 5,027 telling).
 ---
 ---nil in every look, as `calculate_outgoing_attack`. Use instead: `LIB_DAMAGE_PREDICTION:calculate_damage`, an estimate for one attack.
 ---
@@ -1207,7 +1207,7 @@ function LIB_DAMAGE_PREDICTION.calculate_outgoing_preview(self, attacker, target
 
 ---Estimates ranged impact time using animation, position and flight corrections.
 ---
----**In-game check:** differs in some looks. Closest to distance / `NPC.GetAttackProjectileSpeed` (621 of 3,611 looks, 621 of 3,611 telling).
+---**In-game check:** differs in some looks. Closest to distance / `NPC.GetAttackProjectileSpeed` (664 of 4,040 looks, 664 of 4,040 telling).
 ---
 ---Close to the distance divided by the speed, with corrections of its own in both directions: 2.115 against 2.044 seconds, 0.631 against 0.708 and 2.198 against 1.465. What they stand for is not known. In about three of a thousand looks it raised an error inside the library ("attempt to index a nil value (local 'kp')"), so call it through `pcall`.
 ---
@@ -1669,7 +1669,7 @@ function LIB_DAMAGE_PREDICTION.collect_winter_wyvern_splinter_blast(self, target
 
 ---Calculates committed attack damage using the saved target and bonuses including Jinada.
 ---
----**In-game check:** differs in some looks. Closest to 0 while your hero is not attacking (3,972 of 3,972 looks, none telling).
+---**In-game check:** differs in some looks. Closest to 0 while your hero is not attacking (4,390 of 4,390 looks, none telling).
 ---
 ---nil in every look, also while the hero was attacking that very target. Use instead: `LIB_DAMAGE_PREDICTION:calculate_damage`, an estimate for one attack.
 ---
@@ -1727,9 +1727,9 @@ function LIB_DAMAGE_PREDICTION.filter_dead_attacks(self, target) end
 
 ---Computes the turn angle from attacker facing to target position.
 ---
----**In-game check:** right with a limit. Same as `NPC.FindRotationAngle` (11,992 of 11,995 looks, 11,969 telling).
+---**In-game check:** right with a limit. Same as `NPC.FindRotationAngle` (13,401 of 13,404 looks, 13,378 telling).
 ---
----In radians, as the documented call. Three times it gave not a number (NaN), each time for a Lifestealer who had nothing to turn. Each comparison with NaN is false, so check `x == x` first. It differed only in the fourth of the six matches of 23 December, and agreed in all 9,718 looks since, 9,695 of them telling.
+---In radians, as the documented call. Three times it gave not a number (NaN), each time for a Lifestealer who had nothing to turn. Each comparison with NaN is false, so check `x == x` first. It differed only in the fourth of the six matches of 23 December, and agreed in all 11,127 looks since, 11,104 of them telling.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:find_rotation_angle(attacker_pos, attacker_forward, target_pos)`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
@@ -1741,7 +1741,7 @@ function LIB_DAMAGE_PREDICTION.find_rotation_angle(self, attacker_pos, attacker_
 
 ---Infers the likely attack target from facing and available range.
 ---
----**In-game check:** answers, gave `360`: 6,615, `1.247`: 44, `0.008`: 23, `0`: 22, others 7,814.
+---**In-game check:** answers, gave `360`: 7,290, `1.247`: 44, `0.008`: 23, `0`: 22, others 8,757.
 ---
 ---Who a unit is about to attack, by the way it faces. The first result is the angle to that unit in degrees, the second the unit. 360 and no unit means that it found nobody.
 ---
@@ -1777,9 +1777,9 @@ function LIB_DAMAGE_PREDICTION.get_bonus_damage(self, attacker, terpila, attacke
 
 ---Resolves projectile speed including modifiers such as Arctic Burn.
 ---
----**In-game check:** right with a limit. Same as `NPC.GetAttackProjectileSpeed` (23,527 of 23,588 looks, 14,543 of 14,604 telling).
+---**In-game check:** right with a limit. Same as `NPC.GetAttackProjectileSpeed` (26,075 of 26,159 looks, 16,237 of 16,321 telling).
 ---
----It knows spells that change the attack, which the documented call leaves out: 1,200 against 700 for a Winter Wyvern in her Arctic Burn. The other eight looks that differ are an Ancient Apparition late in the game, 1,550 against 1,250. For a unit without a projectile it gave nil in most looks and 0 in the others. It differed on four days up to 28 December, and agreed in all 1,339 looks of the demo game since, 616 of them telling.
+---It knows what makes the attack of a unit fly faster, and the documented call leaves that out: 1,200 against 700 for a Winter Wyvern in her Arctic Burn, and 300 more for a hero with a Witch Blade or a Parasma, which is the `projectile_speed` of these items. Every look that differs up to 28 December is one of the two: in six logs the difference began when the hero got the item. For a unit without a projectile it gave nil in most looks and 0 in the others. It differed on four days up to 28 December, and agreed in all 272 looks of the demo game since, 181 of them telling.
 ---
 ---**Correction:** The declared return is `number`. It can be nil for a unit without a projectile.
 ---
@@ -1790,7 +1790,7 @@ function LIB_DAMAGE_PREDICTION.get_proj_speed(ref) end
 
 ---Checks whether a committed attack or airborne projectile carries Impetus.
 ---
----**In-game check:** answers, gave `"absent"`: 2, `"known"`: 1.
+---**In-game check:** answers, gave `"absent"`: 25, `"known"`: 3.
 ---
 ---Heard three times in the round with Enchantress: `"absent"` and nil while no Impetus was on the way, and with one in the air `"known"`, the record of the attack and `"launched"`. The record says among other things `imp_pct`, `imp_cap`, `launch_time`, `impact` and `phase`.
 ---
@@ -1824,9 +1824,9 @@ function LIB_DAMAGE_PREDICTION.main_on_update(self) end
 
 ---Applies damage type, armor, resistance and modifier effects expected at impact.
 ---
----**In-game check:** differs in some looks. Magical damage: the damage handed in x the target's documented multiplier (10,466 of 12,001 looks, 10,466 of 12,001 telling). Physical damage: the damage handed in x the target's documented multiplier (11,177 of 11,999 looks, 11,177 of 11,999 telling). Pure damage: the damage handed in, unchanged (10,725 of 11,999 looks, 10,725 of 11,999 telling).
+---**In-game check:** differs in some looks. Magical damage: the damage handed in x the target's documented multiplier (11,781 of 13,411 looks, 11,781 of 13,411 telling). Physical damage: the damage handed in x the target's documented multiplier (12,541 of 13,409 looks, 12,541 of 13,409 telling). Pure damage: the damage handed in, unchanged (12,109 of 13,409 looks, 12,109 of 13,409 telling).
 ---
----It knows more than the documented multiplier, and the game takes its side: of the 185 hits from 24 to 27 December for which the two said different things 160 did what this function says, and nine what the multiplier alone says. In it are your own spell amplification, what takes a part off on the target (Bristleback, Enrage, Dispersion, Flesh Heap, Shadow Walk, Howling Mass and more), shields and barriers, Infused Raindrops, Track, Soulbind and the stacks of Wild Axes. Not in it are your own Partisan's Brand and a Prophet's Pendulum on the target. The nine hits were small ones on a target with Infused Raindrops: it takes 120 points off those too, although the drops only count from 75 points up. Physical damage is 0 on a unit that can not be attacked at that moment. Hand it the damage of your own hit and not 100: a block takes the same points off a small hit and a big one, and a barrier that takes 100 whole let 110 of a bigger hit through. More: docs/damage.md.
+---It knows more than the documented multiplier, and the game takes its side: of the 236 hits from 24 to 28 December for which the two said different things 208 did what this function says, and nine what the multiplier alone says. In it are your own spell amplification, what takes a part off on the target (Bristleback, Enrage, Dispersion, Flesh Heap, Shadow Walk, Howling Mass and more), shields and barriers, Infused Raindrops, Track, Soulbind and the stacks of Wild Axes. Not in it are your own Partisan's Brand and, on the target, a Prophet's Pendulum and an Aeon Disk. The nine hits were small ones on a target with Infused Raindrops: it takes 120 points off those too, although the drops only count from 75 points up. Physical damage is 0 on a unit that can not be attacked at that moment. Hand it the damage of your own hit and not 100: a block takes the same points off a small hit and a big one, and a barrier that takes 100 whole let 110 of a bigger hit through. More: docs/damage.md.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.mitigate_damage(dtype, target, attacker, raw, time_to_damage, ignore_items_minus_armor)`.
 ---@param dtype any
@@ -1895,7 +1895,7 @@ function LIB_DAMAGE_PREDICTION.particle_cp_near(self, name_sub, cp, at, window, 
 ---
 ---**In-game check:** right: health right in every look. The next attack on your own hero landed within 0.2 seconds of the named time in 15 of 17 looks (demo games).
 ---
----Good for "the next attack lands at time t". The list goes on with the two after it, and of those 19 of 34 came: it takes for granted that the attacker keeps hitting and that you stay in his reach. Your own shots at an enemy landed later than named in five of six looks, by 0.24 to 0.59 seconds. `time_to_damage` is a time on the clock of `GlobalVars.GetCurTime` and `delta` the seconds until then. Damage from procs is not in it. What it counts is up to `opts`. With `hp` and `max_hp` alone it has the attacks, and one leaves the list once its projectile is in the air. Set `ability_animations`, `ability_projectiles`, `aura_event_dots`, `modifiers`, `projectiles`, `reflect_damage` and `self_attack_cost` to `true` and it also has spells being cast, everything in the air, auras and effects that tick. Asked like that twice a second in 14 fights of 28 December, its last answer before a hit had held 524 of 691 hits: 413 of 445 from effects that tick, 35 of 41 attacks in full swing, 30 of 42 attacks in the air and 15 of 26 spells being cast. Without `hp` it raises an error as soon as one attack is found. `movement_max_units` wants a number and `player_ref` a unit: `true` in their place makes every forecast fail. It gives the same table again for the same unit, so read an answer before you ask for the next one.
+---Good for "the next attack lands at time t". The list goes on with the two after it, and of those 19 of 34 came: it takes for granted that the attacker keeps hitting and that you stay in his reach. Your own shots at an enemy landed later than named in five of six looks, by 0.24 to 0.59 seconds. `time_to_damage` is a time on the clock of `GlobalVars.GetCurTime` and `delta` the seconds until then. Damage from procs is not in it. What it counts is up to `opts`. With `hp` and `max_hp` alone it has the attacks, and one leaves the list once its projectile is in the air. Set `ability_animations`, `ability_projectiles`, `aura_event_dots`, `modifiers`, `projectiles`, `reflect_damage` and `self_attack_cost` to `true` and it also has spells being cast, everything in the air, auras and effects that tick. Asked like that twice a second in 14 fights of 28 December, its last answer before a hit had held 524 of 691 hits: 413 of 445 from effects that tick, 35 of 41 attacks in full swing, 30 of 42 attacks in the air and 15 of 26 spells being cast. Asked four times a second in eight more fights, for the own hero, a friend and an enemy, it had held 1,127 of 1,507. What a barrier takes is off the damage already. One question took about 0.3 ms with 10 to 29 hits in the answer, and two in the same update with other options did not disturb each other. Without `hp` it raises an error as soon as one attack is found. `movement_max_units` wants a number and `player_ref` a unit: `true` in their place makes every forecast fail. It gives the same table again for the same unit, so read an answer before you ask for the next one.
 ---
 ---Example `local prediction = LIB_DAMAGE_PREDICTION:predict(target, { predict_count = 1 })`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
@@ -1969,7 +1969,7 @@ function LIB_DAMAGE_PREDICTION.resolve_orb_composition(self, spec, attacker, abi
 
 ---Estimates turn time before attacking with movement, facing and position corrections.
 ---
----**In-game check:** differs in some looks. Closest to `NPC.GetTimeToFacePosition` (9,294 of 11,996 looks, 7,903 of 10,602 telling). The second result: `NPC.FindRotationAngle` in degrees, without its sign (10,236 of 10,240 looks, 10,213 of 10,214 telling).
+---**In-game check:** differs in some looks. Closest to `NPC.GetTimeToFacePosition` (10,155 of 13,405 looks, 8,642 of 11,889 telling). The second result: `NPC.FindRotationAngle` in degrees, without its sign (11,645 of 11,649 looks, 11,622 of 11,623 telling).
 ---
 ---The first result is the time to turn, the second the angle to turn in degrees: 145.586 where `find_rotation_angle` gave 2.541 in radians. The angle is right, the time changed on the evening of 24 December. Up to then it was the documented time for an angle 0.2 radians smaller, so a hundredth of a second short. Since then it comes in whole ticks of 1/30 second. For Arc Warden it was 0 up to 11 degrees, 0.033 at 31 to 47, 0.067 at 67 to 106 and 0.100 at 144 to 175. 0.133 came too, and no angle was written down with it. Three times both were not a number (NaN), each time for a Lifestealer who had nothing to turn. Each comparison with NaN is false, so check `x == x` first. Use instead: `NPC.GetTimeToFacePosition`.
 ---
@@ -2063,9 +2063,9 @@ function LIB_DAMAGE_PREDICTION.supports_outgoing_exact(self, attacker, route) en
 
 ---Detects damage return effects and provides a function to estimate reflected damage.
 ---
----**In-game check:** differs in some looks. Closest to the unit has a Blade Mail or a Chipped Vest (32,831 of 33,267 looks, 2,720 telling).
+---**In-game check:** differs in some looks. Closest to the unit has a Blade Mail or a Chipped Vest (39,594 of 40,030 looks, 3,063 telling).
 ---
----Whether the unit has something that gives damage back, not whether it is on. Seen were a Blade Mail (`modifier_item_blade_mail`), a Chipped Vest (`modifier_item_chipped_vest`), a neutral item, and Spectre's Dispersion (`modifier_spectre_dispersion`), which is every look that differs. They stand in the library's own list `LIB_DAMAGE_PREDICTION.reflect_handlers`, next to Centaur Warrunner's Return and one of the Tormentor, which did not come up. Use instead: the modifier `modifier_item_blade_mail_reflect`, when you want to know whether it is on.
+---Whether the unit has something that gives damage back, not whether it is on. Seen were a Blade Mail (`modifier_item_blade_mail`), a Chipped Vest (`modifier_item_chipped_vest`), a neutral item, and Spectre's Dispersion (`modifier_spectre_dispersion`), which is every look that differs. They stand in the library's own list `LIB_DAMAGE_PREDICTION.reflect_handlers`, next to Centaur Warrunner's Return and one of the Tormentor, which did not come up. It differed on three days up to 28 December, and agreed in all 6,763 looks since, 343 of them telling. Use instead: the modifier `modifier_item_blade_mail_reflect`, when you want to know whether it is on.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:target_have_bm(terpila)`.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
@@ -2090,7 +2090,7 @@ function LIB_DAMAGE_PREDICTION.time_to_deal_damage(self, attacker_info, target_r
 
 ---Looks up hero or unit data with inheritance and team-specific variants of Chen's zealot.
 ---
----**In-game check:** answers, gave a table, with this many entries: `50`: 4,011, `63`: 2,126, `71`: 1,215, `64`: 1,153, others 13,835.
+---**In-game check:** answers, gave a table, with this many entries: `50`: 4,476, `63`: 2,522, `71`: 1,263, `64`: 1,153, others 15,239.
 ---
 ---The library's own record of a hero, with the fields its attack forecast works with.
 ---

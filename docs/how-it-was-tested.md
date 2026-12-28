@@ -18,7 +18,7 @@ they do is easy to copy.
 | `fw_truth.lua` | The match probe. Puts the framework's answer next to the documented API's, all game long | no | any game |
 | `fw_first.lua` | Makes the framework's first calls, the ones that create an object, and reads what came back | no | demo game only |
 | `fw_solo.lua` | Asks the target selector. With its second button it lets the framework's orb walker play for ten seconds | only the second button | demo game only |
-| `fw_all.lua` | The everything probe. Asks or listens to every function no other probe had called, and brings in the heroes, creeps and items it needs for that | yes, on four of its buttons | demo game only |
+| `fw_all.lua` | The everything probe. Asks or listens to every function no other probe had called, and brings in the heroes, creeps and items it needs for that | yes, on five of its buttons | demo game only |
 
 None of them writes a file or reads private values such as account ids. The first four cast nothing and change nothing in the framework. The
 fifth does both, which is why it asks first whether this is a demo game.
@@ -69,9 +69,9 @@ more than ten more than 965. So the place is the last one anybody saw and no for
 
 It is also the first version that makes something in the game: an obstacle map, about once a minute, to see how paths go around units. The
 documented call for it is `GridNav.CreateNpcMap`, and what you make there you have to give back with `GridNav.ReleaseNpcMap`. So the probe frees
-the map in the same update, also when a call in between fails, and the tests look for a map that was left behind. In the eighteen games with that
-version it made 417 and freed 417. They showed why so many of the framework's paths had come back empty: a hero blocks the place he stands on, so
-a path to him needs a map without him.
+the map in the same update, also when a call in between fails, and the tests look for a map that was left behind. In the twenty-one games with
+that version it made 504 and freed 504. They showed why so many of the framework's paths had come back empty: a hero blocks the place he stands
+on, so a path to him needs a map without him.
 
 ## The everything probe
 
@@ -91,17 +91,18 @@ worth borrowing:
 - **The number first, the answer second.** For 356 questions the right number was written down from the values of the spell, before a log with the
   answer was read. A number you work out while the answer lies next to it proves little.
 - **The real hits as the judge.** In fourteen fights the probe asked twice a second what damage is coming at our hero, and every hit that did come was
-  held against [the last forecast before it](damage.md#what-is-coming-at-a-unit).
+  held against [the last forecast before it](damage.md#what-is-coming-at-a-unit). In eight more it asked four times a second, for our hero, for a
+  friend and for the enemy, and gave them barriers in every second one.
 
-Before it went into a game it had to pass nineteen made-up ones, with a made-up library that answers what the definitions say. That proves
-nothing about the real library, but it shows that the probe asks, writes and cleans up as it should. 1,462 of the 1,659 answered or ran. 23
-only raised errors, and for the rest the check has the reason.
+Before a version of it goes into a game it has to pass twenty made-up ones, with a made-up library that answers what the definitions say.
+That proves nothing about the real library, but it shows that the probe asks, writes and cleans up as it should. 1,462 of the 1,659 answered
+or ran. 23 only raised errors, and for the rest the check has the reason.
 
 ## The games
 
-Thirty-six games in twenty-six logs, played between 18 and 28 December 2026: twenty-five matches (thirteen with Arc Warden, three with Queen
-of Pain, one each with Nyx Assassin, Zeus, Outworld Destroyer, Sniper, Grimstroke, Legion Commander, Ancient Apparition, Undying and
-Beastmaster) and eleven demo games (Lion nine times, Bex and Arc Warden once each).
+Thirty-nine games in twenty-eight logs, played between 18 and 28 December 2026: twenty-seven matches (fourteen with Arc Warden, three with
+Queen of Pain, one each with Nyx Assassin, Zeus, Outworld Destroyer, Sniper, Grimstroke, Legion Commander, Ancient Apparition, Undying,
+Beastmaster and Viper) and twelve demo games (Lion ten times, Bex and Arc Warden once each).
 
 ## What makes a verdict
 
@@ -142,8 +143,8 @@ they prove less, so the best such a function can get is right with a limit.
 
 ## What this can not show
 
-- **Twenty-five matches are few.** A hero, an item or a state that did not come up is not tested. The demo games brought in every hero, but
-  for a moment each.
+- **Twenty-seven matches are few.** A hero, an item or a state that did not come up is not tested. The demo games brought in every hero,
+  but for a moment each.
 - **The documented API is our ruler.** Where that is wrong, we are wrong in the same way, and once we were. `NPC.GetTimeToFace` says 0 for
   every unit and every angle. `my_hero:time_to_face` said 0 as well, so the two agreed, and we explained it with a hero who looked the right
   way each time. For three days our own notes even told people to use the documented one. On 27 December the framework's function had a time

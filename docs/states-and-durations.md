@@ -127,18 +127,23 @@ something to say:
 | --- | --- | --- |
 | `hex_duration` | 40 of 40 | |
 | `tornado_duration` | 18 of 18 | |
-| `bkb_duration` | 30 of 30 | nothing, but it was Black King Bar each time |
-| `taunt_duration` | 69 of 69 | nothing. It also gives a time for Legion Commander in her own Duel, who is not taunted for the game |
-| `stun_duration` (stun and hex) | 280 of 292 | a push, a stun inside Ringmaster's box, a neutral creep's stun, Roshan's grab |
-| `invul_duration` | 59 of 64 | Naga Siren's Song of the Siren, and the flight of a Fallen Sky |
-| `control_duration` (stun, hex, taunt and root) | 428 of 467 | what `stun_duration` and `root_duration` miss |
-| `root_duration` | 128 of 153 | Bex's Cosmic Horrors, the Song of the Siren and Leech Seed |
-| `silence_duration` | 76 of 194 | nearly every silence that is a part of something else |
+| `bkb_duration` | 41 of 41 | nothing. Black King Bar 34 times, and seven times, by its 5 seconds, an Omniknight's Martyr |
+| `taunt_duration` | 91 of 91 | nothing. It also gives a time for Legion Commander in her own Duel, who is not taunted for the game |
+| `stun_duration` (stun and hex) | 307 of 336 | a push, Spirit Breaker's Greater Bash among them, a stun inside Ringmaster's box, a neutral creep's stun, Roshan's grab |
+| `invul_duration` | 73 of 78 | Naga Siren's Song of the Siren, and the flight of a Fallen Sky |
+| `control_duration` (stun, hex, taunt and root) | 476 of 528 | what `stun_duration` and `root_duration` miss |
+| `root_duration` | 133 of 158 | Bex's Cosmic Horrors, the Song of the Siren and Leech Seed |
+| `silence_duration` | 99 of 228 | nearly every silence that is a part of something else |
 
 The last line is the one to remember. In the last two matches of 24 December `silence_duration` said 0 in all 32 looks at our silenced Arc Warden, and
 every one that was written out was a hex, a fear or Ringmaster's box. On 26 December it was 0 again in all 33 looks in Legion Commander's Duel, under
-a Lion's hex and in Ringmaster's box, and right in the 16 under a silence that is nothing else. On 27 December it said 0 under a Lion's hex once more.
-`my_hero:is_silenced()` was right in all of them. So ask the record whether, and the documented call for how long.
+a Lion's hex and in Ringmaster's box, and right in the 16 under a silence that is nothing else. On 27 December it said 0 under a Lion's hex once more,
+and on 28 December for a Viper in Legion Commander's Duel. `my_hero:is_silenced()` was right in all of them. So ask the record whether, and the
+documented call for how long.
+
+Only for one state ask somebody else. `my_hero:is_invisible()` goes by the modifier that hides him. Dust of Appearance takes the state away and
+leaves the modifier, in 49 of the 50 such moments that were written out. So it went on saying yes for a Viper whom everybody could see.
+`NPC.HasState` with INVISIBLE is right.
 
 There is one kind of hold where the record is the better one. Some effects have no end of their own, because the game renews them for as long as you
 stand in a field or somebody holds you. For those the documented call says 0 seconds. The record gives the time the field has left:
@@ -151,7 +156,8 @@ stand in a field or somebody holds you. For those the documented call says 0 sec
 | Tiny's Toss | stunned, for 0 seconds | `stun_duration` 0.97 seconds |
 
 So a 0 from the documented call while the state is there does not mean "free now". It means that nobody wrote down an end. In that case take the
-record's time, and when that is 0 too, wait for the state to go. Once the record said 999, in the grapple of a Marci: that one has no end it knows.
+record's time, and when that is 0 too, wait for the state to go. For two holds the record said 999: the grapple of a Marci, and for a hero whom a
+Bex had swallowed. Those have no end it knows.
 
 ### One more trap
 
@@ -178,7 +184,7 @@ resistance, both in percent. The bonuses we have met are 15 percent from the enc
 goes by it: with Timeless a Primal Roar of 4 seconds had 4.47 left 0.17 seconds after it hit, which makes 4.6.
 
 One thing is missing. A [Ceremonial Robe](https://dotacoach.gg/en/items/ceremonial-robe) takes 10 percent status resistance from every enemy near
-its owner, and `GetStatusResistance` said 0 in all 268 looks at a hero in that aura, where the documented property says -10. So the factor misses
+its owner, and `GetStatusResistance` said 0 in all 299 looks at a hero in that aura, where the documented property says -10. So the factor misses
 it too. With the documented API you get all of it:
 
 ```lua
@@ -193,15 +199,18 @@ local function holds_for(base, caster, target)
 end
 ```
 
-No stun under a Robe came up that we could time, so for that one we only have the property's word.
+The game goes by the property. On 28 December a Death Prophet with a Robe silenced a Drow Ranger and a Mirana who stood in its aura. Her
+Silence holds for 5 seconds, and when the probe looked they had 5.33 and 5.2 seconds left, which fits 5.5.
 
 `XHelpers.XAbility:GetDisableDurationToTarget(ability, enemy)` looks up the time of the spell as well. It gives the time on this target and behind
-it the plain one, 1.92 and 1.6 for the Impale of a Lion with his To Hell and Back.
+it the plain one, 1.92 and 1.6 for the Impale of a Lion with his To Hell and Back. Look twice at Spirit Breaker: for his Greater Bash, and for
+Nether Strike, which [sets one off](https://dotacoach.gg/en/heroes/spirit-breaker), `GetDisableDuration` and `GetBashDuration` say 0.5. That is
+how long the push takes. The stun goes on for 0.9 to 1.5 seconds, which is the spell's value `duration`.
 
 ## Channels and teleports
 
-Here the framework is better than the documented call: `NPC.IsChannellingAbility` does not see a teleport. These four do. In more than 56,000
-looks two of them were wrong once each, when an Axe stood there the very moment his teleport was over:
+Here the framework is better than the documented call: `NPC.IsChannellingAbility` does not see a teleport. These four do. In about 63,000
+looks each of them was wrong once, the very moment a hero arrived who had used up his last scroll:
 
 ```lua
 local X = XHelpers.XNPC

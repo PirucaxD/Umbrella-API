@@ -1,15 +1,15 @@
 # How these functions did in real games
 
 The files of this repository say what a function is called and what it takes. This folder says what happened when somebody called it. Between 18 December
-and 28 December 2026 a few small scripts of [PirucaxD](https://github.com/PirucaxD) asked 2,147 of the 2,603 functions in 36 games, 25 matches
-and 11 demo games, and held the answers against the documented API in the same update of the game. [How it was tested](how-it-was-tested.md) tells the
+and 28 December 2026 a few small scripts of [PirucaxD](https://github.com/PirucaxD) asked 2,147 of the 2,603 functions in 39 games, 27 matches
+and 12 demo games, and held the answers against the documented API in the same update of the game. [How it was tested](how-it-was-tested.md) tells the
 whole story.
 
 ## Reading the check of a function
 
 Hover over a function in your editor and you find a paragraph like this one, from `XHelpers.XNPC.IsDisabled`:
 
-> **In-game check:** right. Same as stunned, hexed, nightmared, taunted or feared (89,266 of 89,266 looks, 6,422 telling).
+> **In-game check:** right. Same as stunned, hexed, nightmared, taunted or feared (98,902 of 98,902 looks, 7,335 telling).
 
 A **look** is one moment in which the function and the documented API were asked the same thing. The **telling** looks are the ones with something to
 report. A function that always says no agrees in all the others, so the telling ones are those that count. Often a few lines of advice follow: when
@@ -17,10 +17,10 @@ the answer can be trusted, what a 0 or a nil means, and what to use instead.
 
 | Verdict | What it means | Functions |
 | --- | --- | --- |
-| right | the same answer as the documented API, as a case with a known result, or as the values and hits of the game, every time | 715 |
-| right with a limit | right in most looks, or right under a condition that the check names | 61 |
-| differs | it disagrees too often for that. Not always a fault: some functions know more than the documented call | 153 |
-| agrees so far, not proven | it never disagreed, but too little came up that could tell | 111 |
+| right | the same answer as the documented API, as a case with a known result, or as the values and hits of the game, every time | 714 |
+| right with a limit | right in most looks, or right under a condition that the check names | 62 |
+| differs | it disagrees too often for that. Not always a fault: some functions know more than the documented call | 154 |
+| agrees so far, not proven | it never disagreed, but too little came up that could tell | 110 |
 | answers | it works, and there is nothing documented to hold the answer against | 750 |
 | runs | it does something and gives nothing back. It went through without an error | 332 |
 | raises an error | our calls ended in an error, and the check has its words | 25 |

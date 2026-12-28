@@ -21,7 +21,7 @@ function _G_FailSwitch.ClearAlert(self, id) end
 
 ---Normalizes related item and ability names to a shared settings key.
 ---
----**In-game check:** right. Same as the name handed in (23,790 of 23,790 looks, 23,790 telling).
+---**In-game check:** right. Same as the name handed in (26,643 of 26,643 looks, 26,643 telling).
 ---
 ---It is there to take a level off a name. No name with a level came up.
 ---
@@ -75,7 +75,7 @@ function _G_FailSwitch.IsAoEFailSwitchHeroesOnlyByDefault(self, ability_name) en
 
 ---Checks whether an ability or item belongs on the Refresher checklist, excluding internal entries.
 ---
----**In-game check:** answers, gave `true`: 14,889, `false`: 8,901.
+---**In-game check:** answers, gave `true`: 16,648, `false`: 9,995.
 ---
 ---Whether the spell or item is on the list the fail switch goes through before a Refresher Orb. Asked by name only.
 ---
@@ -89,7 +89,7 @@ function _G_FailSwitch.IsRefresherFailSwitchAbility(self, ability_or_name, stole
 
 ---Examines behavior flags to determine whether the ability is excluded from Refresher checks by default.
 ---
----**In-game check:** answers, gave `false`: 19,907, `true`: 3,883.
+---**In-game check:** answers, gave `false`: 22,257, `true`: 4,386.
 ---
 ---A yes means that this check skips the spell unless you say otherwise.
 ---

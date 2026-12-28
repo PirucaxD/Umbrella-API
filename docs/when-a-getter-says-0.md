@@ -3,7 +3,7 @@
 `XHelpers.XAbility:GetRadius(ability)` and its relatives know the usual names for a radius, a width, a speed or a stun time. When a spell keeps the
 value under another name they say 0. [Game data by name](game-data.md) has the way around it, and this page has the spells.
 
-These 394 spells and items have a value with such a name all the same. Read it yourself with the key: `Ability.GetLevelSpecialValueFor(ability, key)`. The name is all we went by, so a few are no miss: `leap_speed` is the speed of a hero in the air, not of a projectile.
+These 399 spells and items have a value with such a name all the same. Read it yourself with the key: `Ability.GetLevelSpecialValueFor(ability, key)`. The name is all we went by, so a few are no miss: `leap_speed` is the speed of a hero in the air, not of a projectile.
 
 | Spell or item | The key it has, and the getters that said 0 |
 | --- | --- |
@@ -94,6 +94,9 @@ These 394 spells and items have a value with such a name all the same. Read it y
 | `grimstroke_ink_creature` | `infection_search_radius`: `GetAOERadius`, `GetRadius`; `speed`: `GetLinearProjectileSpeed`, `GetTrackingProjectileSpeed` |
 | `grimstroke_soul_chain` | `chain_latch_radius`: `GetRadius` |
 | `grimstroke_spirit_walk` | `max_stun`: `GetStunDuration`; `radius`: `GetAOERadius` |
+| `gyrocopter_call_down` | `missile_delay_tooltip`: `GetImpactDelay` |
+| `gyrocopter_flak_cannon` | `radius`: `GetAOERadius` |
+| `gyrocopter_rocket_barrage` | `radius`: `GetAOERadius` |
 | `hoodwink_acorn_shot` | `bounce_delay`: `GetImpactDelay` |
 | `hoodwink_bushwhack` | `trap_radius`: `GetRadius` |
 | `hoodwink_decoy` | `decoy_detonate_radius`: `GetAOERadius`, `GetRadius`; `decoy_stun_duration`: `GetStunDuration`; `projectile_speed`: `GetLinearProjectileSpeed`, `GetTrackingProjectileSpeed` |
@@ -126,6 +129,7 @@ These 394 spells and items have a value with such a name all the same. Read it y
 | `item_disperser` | `purge_root_duration`: `GetRootDuration` |
 | `item_dust` | `radius`: `GetAOERadius` |
 | `item_essence_distiller` | `soul_radius`: `GetAOERadius`, `GetRadius` |
+| `item_fallen_sky` | `impact_radius`: `GetRadius` |
 | `item_foragers_kit` | `old_destroy_radius`: `GetAOERadius` |
 | `item_giants_ring` | `damage_radius`: `GetAOERadius`, `GetRadius` |
 | `item_glimmer_cape` | `initial_fade_delay`: `GetImpactDelay` |
@@ -206,7 +210,7 @@ These 394 spells and items have a value with such a name all the same. Read it y
 | `lone_druid_savage_roar_bear` | `radius`: `GetAOERadius` |
 | `luna_lunar_blessing` | `radius`: `GetAOERadius` |
 | `luna_lunar_orbit` | `rotating_glaives_hit_radius`: `GetAOERadius`; `rotating_glaives_speed`: `GetLinearProjectileSpeed`, `GetTrackingProjectileSpeed` |
-| `lycan_howl` | `radius`: `GetAOERadius` |
+| `lycan_howl` | `radius`: `GetAOERadius`, `GetRadius` |
 | `lycan_shapeshift` | `speed`: `GetLinearProjectileSpeed`, `GetTrackingProjectileSpeed` |
 | `lycan_summon_wolves` | `bash_chance`: `GetBashDuration` |
 | `magnataur_empower` | `cleave_ending_width`: `GetEndWidth`, `GetStartWidth` |
@@ -252,6 +256,7 @@ These 394 spells and items have a value with such a name all the same. Read it y
 | `ogre_magi_multicast` | `ability_draft_multicast_delay`: `GetImpactDelay`; `multicast_radius`: `GetAOERadius`, `GetRadius` |
 | `ogre_magi_smash` | `multicast_fireshield_aoe`: `GetAOERadius`, `GetRadius`; `projectile_speed`: `GetLinearProjectileSpeed`, `GetTrackingProjectileSpeed` |
 | `ogre_magi_unrefined_fireblast` | `multicast_delay`: `GetImpactDelay` |
+| `omniknight_degen_aura` | `radius`: `GetAOERadius` |
 | `oracle_false_promise` | `radius`: `GetAOERadius` |
 | `pangolier_fortune_favors_the_bold` | `aura_radius`: `GetAOERadius`, `GetRadius` |
 | `pangolier_gyroshell` | `hit_radius`: `GetAOERadius` |
@@ -413,9 +418,9 @@ Here the answer is no value of the spell. That can be right, because some getter
 | `GetBashDuration` | `0.500` | `spirit_breaker_nether_strike` |
 | `GetDisableDuration` | `3.500` | `death_prophet_silence` |
 | `GetDisableDuration` | `4` | `death_prophet_silence` |
+| `GetDisableDuration` | `4.500` | `death_prophet_silence`, `night_stalker_crippling_fear` |
 | `GetDisableDuration` | `5` | `death_prophet_silence` |
 | `GetDisableDuration` | `1.300` | `earthshaker_aftershock`, `earthshaker_enchant_totem` |
-| `GetDisableDuration` | `4.500` | `night_stalker_crippling_fear` |
 | `GetDisableDuration` | `5.500` | `night_stalker_crippling_fear` |
 | `GetDisableDuration` | `0.100` | `rattletrap_battery_assault` |
 | `GetDisableDuration` | `0.033` | `sniper_assassinate` |
@@ -428,6 +433,7 @@ Here the answer is no value of the spell. That can be right, because some getter
 | `GetLinearProjectileLength` | `779` | `drow_ranger_multishot` |
 | `GetLinearProjectileLength` | `1100` | `jakiro_ice_path` |
 | `GetLinearProjectileLength` | `1325` | `lion_impale` |
+| `GetLinearProjectileLength` | `1525` | `lion_impale` |
 | `GetLinearProjectileLength` | `275` | `lion_impale` |
 | `GetLinearProjectileLength` | `925` | `lion_impale` |
 | `GetLinearProjectileLength` | `2000` | `rattletrap_hookshot` |
@@ -450,8 +456,8 @@ Here the answer is no value of the spell. That can be right, because some getter
 | `GetRadius` | `400` | `templar_assassin_trap` |
 | `GetSilenceDuration` | `3.500` | `death_prophet_silence` |
 | `GetSilenceDuration` | `4` | `death_prophet_silence` |
+| `GetSilenceDuration` | `4.500` | `death_prophet_silence`, `night_stalker_crippling_fear` |
 | `GetSilenceDuration` | `5` | `death_prophet_silence` |
-| `GetSilenceDuration` | `4.500` | `night_stalker_crippling_fear` |
 | `GetSilenceDuration` | `5.500` | `night_stalker_crippling_fear` |
 | `GetSilenceDuration` | not a number (NaN) | `templar_assassin_trap`, `templar_assassin_trap_teleport` |
 | `GetStunDuration` | `1.300` | `earthshaker_aftershock`, `earthshaker_enchant_totem` |

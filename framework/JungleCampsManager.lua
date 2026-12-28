@@ -31,7 +31,7 @@ function JungleCampsManager.dormancy_change_handler(self, entity, dormancy_type)
 
 ---Looks up a camp by index.
 ---
----**In-game check:** right with a limit. Same as the same group that the lookup by its creep gives (858 of 858 looks, 858 telling).
+---**In-game check:** right with a limit. Same as the same group that the lookup by its creep gives (993 of 993 looks, 993 telling).
 ---
 ---The index is the one `LaneGroup:index` gives for a camp.
 ---
@@ -44,7 +44,7 @@ function JungleCampsManager.get_by_index(self, arg2) end
 
 ---Finds the camp containing a particular creep.
 ---
----**In-game check:** differs in some looks. Closest to a group for every creep in sight (858 of 1,058 looks, 858 of 1,058 telling). Where it stands: a place at most 900 away from the creep it was found by (264 of 273 looks, 264 of 273 telling).
+---**In-game check:** differs in some looks. Closest to a group for every creep in sight (993 of 1,207 looks, 993 of 1,207 telling). Where it stands: a place at most 900 away from the creep it was found by (264 of 273 looks, 264 of 273 telling).
 ---
 ---Hand it the unit itself. The record of the same creep from `JungleCreepsManager` found nothing. For about every fifth creep in sight it had no camp. Written out were Froglets, Tadpoles, trolls (`neutral_dark_troll`, `neutral_forest_troll_berserker`), `neutral_centaur_outrunner`, `neutral_centaur_khan`, `neutral_prowler_acolyte`, `neutral_polar_furbolg_ursa_warrior` and `neutral_eimermole_foreman`.
 ---

@@ -20,4 +20,9 @@ function G_cursor_caster_condition_functions.magnataur_reverse_polarity(...) end
 ---A name seen in the game. We never called it, so what it takes and gives is not known.
 ---@param ... any
 ---@return any
+function G_cursor_caster_condition_functions.mirana_leap(...) end
+
+---A name seen in the game. We never called it, so what it takes and gives is not known.
+---@param ... any
+---@return any
 function G_cursor_caster_condition_functions.zuus_heavenly_jump(...) end

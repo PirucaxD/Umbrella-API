@@ -61,7 +61,7 @@ function XHelpers.XPlayer.GetOrderNPCs(self, order, as_ht) end
 
 ---Reads respawnTime from team data. XEntity.IsAlive treats −1 as alive.
 ---
----**In-game check:** right. Same as `respawnTime` of `Player.GetTeamData` (6,460 of 6,460 looks, 6,447 telling).
+---**In-game check:** right. Same as `respawnTime` of `Player.GetTeamData` (7,233 of 7,233 looks, 7,216 telling).
 ---
 ---The seconds left, and -1 while the hero lives. It is not what `Hero.GetRespawnTime` says.
 ---

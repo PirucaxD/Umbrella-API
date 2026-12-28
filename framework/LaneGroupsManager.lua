@@ -64,7 +64,7 @@ function LaneGroupsManager.dbg(self) end
 
 ---Finds the group containing a creep.
 ---
----**In-game check:** right with a limit. Same as a group for every creep in sight (2,388 of 2,388 looks, 2,388 telling). Where it stands: a place at most 900 away from the creep it was found by (2,388 of 2,388 looks, 2,154 telling).
+---**In-game check:** right with a limit. Same as a group for every creep in sight (2,700 of 2,700 looks, 2,700 telling). Where it stands: a place at most 900 away from the creep it was found by (2,700 of 2,700 looks, 2,436 telling).
 ---
 ---Hand it the unit itself. The record of the same creep from `LaneCreepsManager` found nothing.
 ---
@@ -77,9 +77,9 @@ function LaneGroupsManager.get_group_by_creep(self, arg2) end
 
 ---Retrieves a tracked group by index.
 ---
----**In-game check:** differs in some looks. Closest to the same group that the lookup by its creep gives (2,262 of 2,388 looks, 2,262 of 2,388 telling).
+---**In-game check:** differs in some looks. Closest to the same group that the lookup by its creep gives (2,555 of 2,700 looks, 2,555 of 2,700 telling).
 ---
----The index is the one `LaneGroup:index` gives. In about one look in twenty it found nothing or another group, one as often as the other.
+---The index is the one `LaneGroup:index` gives. In about one look in twenty it found nothing or another group, one as often as the other. It differed on five days up to 28 December, and agreed in all 18 looks of the demo game since.
 ---
 ---Example `LaneGroupsManager:get_group_by_index(index)`.
 ---Parameter names are inferred from a matching debug record.

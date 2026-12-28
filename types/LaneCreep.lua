@@ -71,7 +71,7 @@ function LaneCreep.get_dormant_time(self) end
 
 ---Estimates the gold bounty for this unit.
 ---
----**In-game check:** differs in some looks. Closest to the middle of `NPC.GetGoldBountyMin` and `NPC.GetGoldBountyMax` (8,739 of 9,284 looks, 8,739 of 9,284 telling).
+---**In-game check:** differs in some looks. Closest to the middle of `NPC.GetGoldBountyMin` and `NPC.GetGoldBountyMax` (9,679 of 10,280 looks, 9,679 of 10,280 telling).
 ---
 ---The middle of the lowest and the highest bounty. For a flagbearer about 50 more, which is his extra gold, and once 33 more for an upgraded one.
 ---
@@ -83,7 +83,7 @@ function LaneCreep.get_gold_bounty(self) end
 
 ---Reads the last known health value.
 ---
----**In-game check:** right. Same as `Entity.GetHealth` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** right. Same as `Entity.GetHealth` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Example `creep:get_health()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_health`.
@@ -93,7 +93,7 @@ function LaneCreep.get_health(self) end
 
 ---Retrieves the entity index.
 ---
----**In-game check:** right. Same as `Entity.GetIndex` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** right. Same as `Entity.GetIndex` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Example `creep:get_index()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_index`.
@@ -103,7 +103,7 @@ function LaneCreep.get_index(self) end
 
 ---Returns its current movement speed.
 ---
----**In-game check:** right. Same as `NPC.GetMoveSpeed` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** right. Same as `NPC.GetMoveSpeed` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Example `creep:get_movespeed()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_movespeed`.
@@ -113,7 +113,7 @@ function LaneCreep.get_movespeed(self) end
 
 ---Reads its base movement speed.
 ---
----**In-game check:** right. Same as `NPC.GetBaseSpeed` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** right. Same as `NPC.GetBaseSpeed` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Example `creep:get_movespeed_base()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_movespeed_base`.
@@ -123,7 +123,7 @@ function LaneCreep.get_movespeed_base(self) end
 
 ---Identifies the creep's team.
 ---
----**In-game check:** right. Same as `Entity.GetTeamNum` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** right. Same as `Entity.GetTeamNum` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Example `creep:get_team()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_team`.
@@ -133,7 +133,7 @@ function LaneCreep.get_team(self) end
 
 ---Tests whether the unit is still alive.
 ---
----**In-game check:** agrees so far, not proven. Same as `Entity.IsAlive` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** agrees so far, not proven. Same as `Entity.IsAlive` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Every creep it was asked about lived.
 ---
@@ -146,7 +146,7 @@ function LaneCreep.is_alive(self) end
 
 ---Tests membership of the local team.
 ---
----**In-game check:** right. Same as on the local hero's team (9,284 of 9,284 looks, 5,513 telling).
+---**In-game check:** right. Same as on the local hero's team (10,280 of 10,280 looks, 6,064 telling).
 ---
 ---Example `creep:is_ally()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_ally`.
@@ -156,7 +156,7 @@ function LaneCreep.is_ally(self) end
 
 ---Checks whether the entity is dormant.
 ---
----**In-game check:** right. Same as `Entity.IsDormant` (9,284 of 9,284 looks, 44 telling).
+---**In-game check:** right. Same as `Entity.IsDormant` (10,280 of 10,280 looks, 47 telling).
 ---
 ---Example `creep:is_dormant()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_dormant`.
@@ -166,7 +166,7 @@ function LaneCreep.is_dormant(self) end
 
 ---Tests membership of the opposing team.
 ---
----**In-game check:** right. Same as not on the local hero's team (9,284 of 9,284 looks, 3,771 telling).
+---**In-game check:** right. Same as not on the local hero's team (10,280 of 10,280 looks, 4,216 telling).
 ---
 ---Example `creep:is_enemy()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_enemy`.
@@ -176,7 +176,7 @@ function LaneCreep.is_enemy(self) end
 
 ---Identifies a flagbearer creep.
 ---
----**In-game check:** right. Same as a unit whose name holds `flagbearer` (9,284 of 9,284 looks, 545 telling).
+---**In-game check:** right. Same as a unit whose name holds `flagbearer` (10,280 of 10,280 looks, 601 telling).
 ---
 ---Example `creep:is_flagbearer()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_flagbearer`.
@@ -186,7 +186,7 @@ function LaneCreep.is_flagbearer(self) end
 
 ---Checks whether this creep attacks at range.
 ---
----**In-game check:** right. Same as `NPC.IsRanged` (9,284 of 9,284 looks, 5,404 telling).
+---**In-game check:** right. Same as `NPC.IsRanged` (10,280 of 10,280 looks, 6,035 telling).
 ---
 ---Example `creep:is_ranged()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_ranged`.
@@ -196,7 +196,7 @@ function LaneCreep.is_ranged(self) end
 
 ---Checks whether the unit is running.
 ---
----**In-game check:** right. Same as `NPC.IsRunning` (9,284 of 9,284 looks, 2,395 telling).
+---**In-game check:** right. Same as `NPC.IsRunning` (10,280 of 10,280 looks, 2,600 telling).
 ---
 ---Example `creep:is_running()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_running`.
@@ -206,7 +206,7 @@ function LaneCreep.is_running(self) end
 
 ---Compares its team with that of another unit.
 ---
----**In-game check:** right. Same as the creep is on the team of the hero you hand in (7,725 of 7,725 looks, 4,644 telling).
+---**In-game check:** right. Same as the creep is on the team of the hero you hand in (8,721 of 8,721 looks, 5,195 telling).
 ---
 ---Asked about your own hero.
 ---
@@ -220,7 +220,7 @@ function LaneCreep.is_same_team(self, other) end
 
 ---Identifies a siege creep.
 ---
----**In-game check:** right. Same as a unit whose name holds `siege` (9,284 of 9,284 looks, 1,044 telling).
+---**In-game check:** right. Same as a unit whose name holds `siege` (10,280 of 10,280 looks, 1,184 telling).
 ---
 ---Example `creep:is_siege()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_siege`.
@@ -230,7 +230,7 @@ function LaneCreep.is_siege(self) end
 
 ---Checks the wave prediction flag for this creep.
 ---
----**In-game check:** answers, gave `false`: 8,844, `true`: 440.
+---**In-game check:** answers, gave `false`: 9,806, `true`: 474.
 ---
 ---Example `creep:is_w2s()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_w2s`.
@@ -240,7 +240,7 @@ function LaneCreep.is_w2s(self) end
 
 ---Checks whether the recorded position is a prediction.
 ---
----**In-game check:** answers, gave `false`: 8,844, `true`: 440.
+---**In-game check:** answers, gave `false`: 9,806, `true`: 474.
 ---
 ---Example `creep:is_w2s_predicted()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_w2s_predicted`.
@@ -271,7 +271,7 @@ function LaneCreep.new(self, creep_ref) end
 
 ---Returns its observed or predicted world position.
 ---
----**In-game check:** right. Same as `Entity.GetAbsOrigin` (9,284 of 9,284 looks, 9,284 telling).
+---**In-game check:** right. Same as `Entity.GetAbsOrigin` (10,280 of 10,280 looks, 10,280 telling).
 ---
 ---Example `creep:position()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.position`.

@@ -6,9 +6,9 @@ XHelpers.XEntity = {}
 
 ---Checks a real hero's owner respawn timer when available, otherwise calls Entity.IsAlive.
 ---
----**In-game check:** right with a limit. Same as `Entity.IsAlive` (89,126 of 89,132 looks, 89,126 of 89,132 telling).
+---**In-game check:** right with a limit. Same as `Entity.IsAlive` (98,749 of 98,755 looks, 98,749 of 98,755 telling).
 ---
----Six times it said no for a living hero: Snapfire, Void Spirit, Axe, Nature's Prophet and twice Bristleback. What was on them then was not written down. It differed on three days up to 27 December, and agreed in all 15,671 looks since.
+---Six times it said no for a living hero: Snapfire, Void Spirit, Axe, Nature's Prophet and twice Bristleback. What was on them then was not written down. It differed on three days up to 27 December, and agreed in all 25,294 looks since.
 ---
 ---Example `XHelpers.XEntity:IsAlive(entity)`.
 ---@param self XHelpers.XEntity Receiver supplied automatically by the colon call syntax.

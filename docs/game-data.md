@@ -21,15 +21,18 @@ generator of ours makes from that export, patch 7.42a:
 Of the five spell values that differ, four are a fault of our generator, not of the framework, and the fifth is the subject of the next part.
 The 127 others are all the list of talents, where the framework adds one entry that the files hold elsewhere.
 
-That says the functions read well. Whether the export is right, only the game can say. In our games up to 28 December we read 45,353 values from
-live spells and items, and 44,290 were what the export has. The other 1,063 readings are 535 different values, and for 531 of them the file itself
+That says the functions read well. Whether the export is right, only the game can say. In our games up to 28 December we read 50,526 values from
+live spells and items, and 49,362 were what the export has. The other 1,164 readings are 558 different values, and for 554 of them the file itself
 names what changes it: a talent, Scepter or Shard, a bonus to areas, a Dormant Curio, the level of the hero, or that the game works the number out
 while it runs. Three more belong to a spell that stood [above its highest level](#a-spell-can-stand-above-its-highest-level). The last one we read
 just as Undying learned the second level of Soul Rip: the level still said 1, and the values were those of level 2. So the copy is good.
 
+The first table has one blind spot: for 43 units the framework's record is wrong, and our tables had the same fault, so the two agreed. That has [a
+part of its own](#some-units-take-over-from-another-one).
+
 The Dormant Curio took us a while. 64 neutral items have the mark `apply_curio_bonus` next to a value. Fourteen heroes who had owned a Dormant
 Curio held such an item at level 2, and it gave 30 percent more than the file says, 52 bonus damage instead of 40 for Gunpowder Gauntlets, 9.1
-percent more spell damage instead of 7 for a Partisan's Brand. At level 1 all 321 readings were as in the file.
+percent more spell damage instead of 7 for a Partisan's Brand. At level 1 all 362 readings were as in the file.
 
 The table was made before the [two new builds of the framework](when-the-framework-changes.md) came on 24 December. The values stayed: on 26
 December 4,793 of the 4,796 values in the 430 spells the probe read by name were equal. What did change is the form, and the example further down
@@ -55,6 +58,54 @@ base value, for example one that only counts with a Shard. In the file these are
 is worked out, not read: the probe counted 17 times how many names had answered, and each time it was the number of names without such an
 entry. Take `KV_LIB`.
 
+## Some units take over from another one
+
+A unit in the game's file does not have to name everything itself. This is all that stands there for the second ward of Shadow Shaman:
+
+```
+"include_keys_from"  "npc_dota_shadow_shaman_ward_1"
+"AttackDamageMin"    "85"
+"AttackDamageMax"    "85"
+```
+
+The rest it has from the first ward: 4 health, a ranged attack, and it does not move. `KV_LIB:GetUnitKV` hands you the name in
+`include_keys_from`, but it does not follow it. It fills every gap from the base unit, so its record of the second ward says 150 health, no attack
+and speed 300. It is the same for 43 units:
+
+- Shadow Shaman's wards 2 and 3, Lycan's wolves 2 to 6 and his three lane wolves, Visage's familiars 2 and 3, Tinker's turrets 2 to 4
+- Brewmaster's Earth, Storm and Fire spirits 2 to 4 and his Void spirits 2 and 3
+- four of the Eidolons, warriors and archers 2 and 3 of the Necronomicon, `npc_dota_dire_ofrenda`, and eight units of a minigame (`npc_dota_shmup_`)
+
+In their records 865 of 2,788 values are the base unit's where the game has another one, and 219 more are missing. The records of the other 316
+units have what the file says, in all 21,455 values. Heroes, spells and items do not use this key.
+
+So what do you ask?
+
+1. **A unit that is in the match:** the documented calls, such as `Entity.GetMaxHealth(unit)` and `NPC.GetAttackRange(unit)`.
+2. **How a unit attacks and moves and which abilities it has, by name:** `XHelpers.XNPC:RGetAttackCapability(name)`,
+   `XHelpers.XNPC:RGetMovementCapability(name)` and `XHelpers.xkv:GetUnitAbilities(name)`. They follow the key. All three said what the file says for
+   all 359 units.
+3. **Everything else by name:** follow the key yourself.
+
+```lua
+local units = XHelpers.xkv:GetKV("npc_units").DOTAUnits      -- every unit with what it names itself
+
+local function unit_value(name, key)
+    local record = units[name]
+    while record and not record[key] do
+        record = units[record.include_keys_from]
+    end
+    return (record or units.npc_dota_units_base)[key]
+end
+
+local health = tonumber(unit_value("npc_dota_shadow_shaman_ward_2", "StatusHealth"))      -- 4
+```
+
+The loop goes on until a record has the key, because it can take more than one step: the first lane wolf of Lycan takes over from his fourth wolf, and
+that one from his first. We ran the function over all 359 units with the file in place of `GetKV`. What it said about the way of attacking and of
+moving was what the two readers above had said in the game. In the game itself we have not run it. There we only heard the library ask for
+`npc_units`, and the table it got had 360 entries, as many as the file.
+
 ## Some values grow with the hero
 
 Many innate spells get better with every level of the hero, while the spell itself stays at level 1. In the files the growth stands next to
@@ -72,8 +123,8 @@ The live spell adds it for you:
 live = value + hero_levelup * (hero_level // levelup_interval)      -- without an interval in the file it is 1
 ```
 
-So Madness has 28 at the first level and 140 at the fifteenth, and both numbers came up in our matches. The rule held for 304 of 308 readings
-of 96 such values in the logs. The other four are a Slardar and a Night Stalker with a Scepter, which puts a bonus of its own on top
+So Madness has 28 at the first level and 140 at the fifteenth, and both numbers came up in our matches. The rule held for 348 of 352 readings
+of 98 such values in the logs. The other four are a Slardar and a Night Stalker with a Scepter, which puts a bonus of its own on top
 (`special_bonus_scepter`, next to the others in the file). (The probe writes the levels of the heroes down once a minute. In more than half of
 the readings that settles the level, in the others the rule fits a level between the two notes.) In the files of patch 7.42a 130 values of 92
 spells have this growth, cooldowns among them: Monkey King's Mischief goes from 24 seconds down to 12 at level 25.

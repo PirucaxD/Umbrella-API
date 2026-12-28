@@ -13,10 +13,10 @@ What is not there:
 | Missing | What to do |
 | --- | --- |
 | `load`, `loadstring`, `loadfile`, `dofile` | no code from text or files. `require` works |
-| `rawget`, `rawset` | read the field normally, or go through `pairs` |
+| `rawget`, `rawset`, `rawequal` | read the field normally, or go through `pairs`, and compare with `==` |
 | `coroutine` | keep the state in a table and go on in the next update |
 
-`getmetatable`, `setmetatable`, `debug`, `io`, `os`, `package`, `utf8` and `collectgarbage` are there.
+`getmetatable`, `setmetatable`, `select`, `tonumber`, `debug`, `io`, `os`, `package`, `utf8` and `collectgarbage` are there.
 
 `table` has nineteen additions that begin with a capital letter: `All`, `Any`, `Copy`, `CopyShallow`, `Diff`, `Filter`, `Find`, `IsEmpty`,
 `Keys`, `KvSwap`, `Length`, `Map`, `Merge`, `MergeHm`, `RemoveElement`, `Reverse`, `Sorted`, `Sum`, `Values`. `math` still has `atan2` and

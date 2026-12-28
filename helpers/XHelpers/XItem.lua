@@ -16,9 +16,9 @@ function XHelpers.XItem.GetKeybinds(self, item) end
 
 ---Finds an item's slot by reference in the owner's inventory cache.
 ---
----**In-game check:** differs in some looks. Closest to the slot of `NPC.GetItemByIndex`, counted from 0 (13,588 of 13,620 looks, 11,973 of 12,005 telling).
+---**In-game check:** differs in some looks. Closest to the slot of `NPC.GetItemByIndex`, counted from 0 (15,088 of 15,123 looks, 13,282 of 13,317 telling).
 ---
----Counted from 0, as `NPC.GetItemByIndex` does. In two or three of a thousand looks it was wrong, and the name says why: it remembers. Mostly it gave nil for an item that was there, and a few times a slot in which something else lay by then, such as 7 for a Dust in slot 1. Three items that a Lion had just got in a demo game were all nil. It differed on six days up to 28 December, and agreed in all 263 looks of the demo game since, 239 of them telling. Use instead: `NPC.GetItemByIndex` for each slot.
+---Counted from 0, as `NPC.GetItemByIndex` does. In two or three of a thousand looks it was wrong, and the name says why: it remembers. Mostly it gave nil for an item that was there, and a few times a slot in which something else lay by then, such as 7 for a Dust in slot 1. Three items that a Lion had just got in a demo game were all nil. It differed on six days up to 28 December, and agreed in all 131 looks of the demo game since, 107 of them telling. Use instead: `NPC.GetItemByIndex` for each slot.
 ---
 ---Example `XHelpers.XItem:GetSlotCached(item, owner)`.
 ---@param self XHelpers.XItem Receiver supplied automatically by the colon call syntax.
@@ -37,7 +37,7 @@ function XHelpers.XItem.Init(self) end
 
 ---Reads ItemCost by item name and returns zero if it cannot be converted to a number.
 ---
----**In-game check:** differs in some looks. Closest to `Item.GetCost` (12,792 of 13,620 looks, 9,774 of 10,602 telling).
+---**In-game check:** differs in some looks. Closest to `Item.GetCost` (14,216 of 15,123 looks, 10,866 of 11,773 telling).
 ---
 ---The price of one piece. `Item.GetCost` goes by what is left in the stack: 100 against 500 for five town portal scrolls, 90 against 60 for two of three tangos. The same goes for wards: 50 against 100 for sentries.
 ---
@@ -172,7 +172,7 @@ function XHelpers.XItem.RIsUpgrades(self, item_name) end
 
 ---Returns a copy of the item list sorted by category and within-category rules.
 ---
----**In-game check:** right. Same as as many entries as you hand in (1,671 of 1,671 looks, 1,671 telling). Same as every name you hand in (1,670 of 1,670 looks, 1,670 telling).
+---**In-game check:** right. Same as as many entries as you hand in (1,947 of 1,947 looks, 1,947 telling). Same as every name you hand in (1,946 of 1,946 looks, 1,946 telling).
 ---
 ---Hand it a list of item names, and you get the same names back in another order. In the lists that were written out boots come first, then wards, then Iron Branches and what is used up, then the other small parts, and last what is built from them, such as a Magic Wand. It does not take item handles: with more than one of them it stops inside the library ("attempt to index a userdata value (local 'name')").
 ---

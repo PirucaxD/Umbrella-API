@@ -42,7 +42,7 @@ function Roshan.get_angle(self) end
 
 ---Identifies the current map region or pit.
 ---
----**In-game check:** answers, gave `0`: 5,934, `1`: 2,207.
+---**In-game check:** answers, gave `0`: 6,448, `1`: 2,467.
 ---
 ---0 and 1 in the games.
 ---
@@ -54,7 +54,7 @@ function Roshan.get_current_location(self) end
 
 ---Reads the recorded time of death.
 ---
----**In-game check:** answers, gave `-1`: 7,391, `3105.400`: 75, `2805.900`: 69, `2314.533`: 65, others 541.
+---**In-game check:** answers, gave `-1`: 7,989, `2549.767`: 79, `3105.400`: 75, `2805.900`: 69, others 703.
 ---
 ----1 while he lives, then the time of his death.
 ---
@@ -65,7 +65,7 @@ function Roshan.get_die_time(self) end
 
 ---Returns Roshan's entity when available.
 ---
----**In-game check:** answers, gave `nil`: 5,130, an object: 3,011.
+---**In-game check:** answers, gave `nil`: 5,601, an object: 3,314.
 ---
 ---Example `Roshan:get_entity()`.
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
@@ -74,9 +74,9 @@ function Roshan.get_entity(self) end
 
 ---Reads the last known health value.
 ---
----**In-game check:** differs in some looks. Closest to `Entity.GetRoshanHealth` (7,372 of 8,141 looks, 7,372 of 8,141 telling).
+---**In-game check:** differs in some looks. Closest to `Entity.GetRoshanHealth` (8,108 of 8,915 looks, 7,970 of 8,777 telling).
 ---
----0 while Roshan is dead: it differs in as many looks as `Roshan:is_alive` said no. `Entity.GetRoshanHealth` went on with 12 to 12,110 in such looks, so this one is the safer number. It differed on seven days up to 28 December, and agreed in all 135 looks of the demo game since.
+---0 while Roshan is dead: it differs in as many looks as `Roshan:is_alive` said no. `Entity.GetRoshanHealth` went on with 12 to 12,110 in such looks, so this one is the safer number. It differed on seven days up to 28 December, and agreed in all 37 looks of the demo game since.
 ---
 ---Example `Roshan:get_hp()`.
 ---Parameter names are inferred from a matching debug record.
@@ -96,7 +96,7 @@ function Roshan.get_position(self) end
 
 ---Estimates incoming damage per second from the health log.
 ---
----**In-game check:** answers, gave `0`: 8,067, `525`: 2, `604`: 1, `532.500`: 1, others 64.
+---**In-game check:** answers, gave `0`: 8,816, `525`: 2, `604`: 1, `532.500`: 1, others 85.
 ---
 ---Example `Roshan:get_roshan_dps()`.
 ---Parameter names are inferred from a matching debug record.
@@ -106,7 +106,7 @@ function Roshan.get_roshan_dps(self) end
 
 ---Reads the tracked state of Roshan.
 ---
----**In-game check:** answers, gave `0`: 7,731, `1`: 353, `2`: 56, `3`: 1.
+---**In-game check:** answers, gave `0`: 8,444, `1`: 396, `2`: 74, `3`: 1.
 ---
 ---0 at rest. 1 came as often as `is_moving` said yes in every game, and 2 about as often as `is_under_attack` did. 3 came in a single look, in a demo game.
 ---
@@ -146,7 +146,7 @@ function Roshan.init(self) end
 
 ---Checks whether Roshan is believed to be alive.
 ---
----**In-game check:** answers, gave `true`: 7,391, `false`: 750.
+---**In-game check:** answers, gave `true`: 7,989, `false`: 926.
 ---
 ---Example `Roshan:is_alive()`.
 ---Parameter names are inferred from a matching debug record.
@@ -156,7 +156,7 @@ function Roshan.is_alive(self) end
 
 ---Checks whether Roshan is moving.
 ---
----**In-game check:** answers, gave `false`: 7,788, `true`: 353.
+---**In-game check:** answers, gave `false`: 8,519, `true`: 396.
 ---
 ---Example `Roshan:is_moving()`.
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
@@ -165,7 +165,7 @@ function Roshan.is_moving(self) end
 
 ---Detects recent damage to Roshan.
 ---
----**In-game check:** answers, gave `false`: 8,083, `true`: 58.
+---**In-game check:** answers, gave `false`: 8,838, `true`: 77.
 ---
 ---Example `Roshan:is_under_attack()`.
 ---Parameter names are inferred from a matching debug record.
@@ -175,7 +175,7 @@ function Roshan.is_under_attack(self) end
 
 ---Checks whether Roshan is visible to the team.
 ---
----**In-game check:** answers, gave `false`: 7,942, `true`: 199.
+---**In-game check:** answers, gave `false`: 8,696, `true`: 219.
 ---
 ---Example `Roshan:is_visible()`.
 ---@param self Roshan Receiver supplied automatically by the colon call syntax.
