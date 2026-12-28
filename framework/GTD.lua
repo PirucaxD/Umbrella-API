@@ -9,6 +9,8 @@ GTD = {}
 ---Builds damage adjustments from source and target modifiers, including amplification and resistance
 ---changes.
 ---
+---**In-game check:** answers, gave `nil`.
+---
 ---Example `GTD.build_manual_mods(caster_data, ent, abilities, damage_type_key)`.
 ---@param caster_data __HeroData Cached data for the caster.
 ---@param ent userdata Entity under consideration.
@@ -18,6 +20,10 @@ GTD = {}
 function GTD.build_manual_mods(caster_data, ent, abilities, damage_type_key) end
 
 ---Totals periodic damage within the time limit using per-second, per-tick, instance, or custom formulas.
+---
+---**In-game check:** answers, gave `0`: 1,436, `600`: 11, `200`: 8, `75`: 8, others 7.
+---
+---All ticks of a damage over time together, as raw damage: before the resistance of the target and without the first hit. For Shadow Strike 100, 200, 300 and 400 at the levels 1 to 4, and 600 once its ticks came every 2 instead of 3 seconds. For a Blood Grenade 75, the 15 a second of its bleeding for 5 seconds. It does not know every such spell: 0 for Shrapnel, Ink Swell, Phantom's Embrace, Flux, Cold Feet, Ice Vortex and Ice Blast, which do hurt over time. 0 for Scream of Pain, Sonic Wave and Blink too, which do not.
 ---
 ---Example `GTD.compute_dot_total(caster_data, name, ent, ability, instant_damage, dot_cap)`.
 ---@param caster_data __HeroData Cached data for the caster.
@@ -31,6 +37,8 @@ function GTD.compute_dot_total(caster_data, name, ent, ability, instant_damage, 
 
 ---Delegates bonus damage calculation to the underlying get_bonus_damage method.
 ---
+---**In-game check:** answers, gave `0`.
+---
 ---Example `GTD.get_bonus_damage(a, t, d, ttd)`.
 ---@param a any
 ---@param t any
@@ -40,6 +48,10 @@ function GTD.compute_dot_total(caster_data, name, ent, ability, instant_damage, 
 function GTD.get_bonus_damage(a, t, d, ttd) end
 
 ---Estimates final damage for one item or ability, including damage type, target state, and other effects.
+---
+---**In-game check:** answers: within 1 point of the real damage on 1,463 of the 1,829 own hits up to 28 December that could tell (nine heroes, fourteen spells and one item; of Shadow Strike only the first hit and of Ice Blast only the explosion).
+---
+---Call it as `GTD.get_true_damage(my_hero, enemy, "lion_impale", ability)`, and call it before you cast. What the number stands for depends on the spell: one tick for Flux, Shrapnel and Ink Swell, the first hit without the ticks for Shadow Strike, the whole wave for Sonic Wave, the spell and one attack for Assassinate and Chilling Touch, the hit and 80 points more for Undying's Decay. What changes a hit is in it already: the resistance, your spell amplification, the kills of Finger of Death, Track, shields, blocks and the 120 points of Infused Raindrops. (It takes those off small hits too, although the drops only count from 75 points up.) Not in it are your own Partisan's Brand, and on the target a Prophet's Pendulum, Templar Assassin's Refraction and Abaddon's Borrowed Time. A 0 can mean a shield that takes all of it, a spell it has no number for (most items), or Flux on a target with somebody near. It can be infinite, when Ice Blast shatters the target, and below 0, when a block takes more than the hit has. Spell by spell: docs/damage.md.
 ---
 ---Example `GTD.get_true_damage(caster_data, ent, name, ability, list, abilities, is_overall, ks_work_style_is_combo, dot_mode_full)`.
 ---@param caster_data __HeroData Cached data for the caster.
@@ -57,6 +69,10 @@ function GTD.get_true_damage(caster_data, ent, name, ability, list, abilities, i
 ---Returns total damage and a breakdown by name for a list of abilities and items, optionally including
 ---Phylactery.
 ---
+---**In-game check:** answers: the total equals the sum of its own breakdown in 40 of 40 looks.
+---
+---The list holds ability names in order, `abilities` maps each name to its ability or its record. A set instead of a list gives 0. It gave 195.6 for Impale and 600.0 for Finger of Death, and the real hits were 196 and 600.
+---
 ---Example `GTD.get_true_damage_from_list(caster_data, ent, list, abilities, include_phylactery, dot_mode_full)`.
 ---@param caster_data __HeroData Cached data for the caster.
 ---@param ent userdata Entity under consideration.
@@ -70,6 +86,10 @@ function GTD.get_true_damage_from_list(caster_data, ent, list, abilities, includ
 
 ---Finds the longest applicable damage-over-time effect in the supplied list.
 ---
+---**In-game check:** differs in some looks. Closest to how long the damage goes on for the spells it knows, and 0 for all others (124 of 140 looks, 22 of 50 telling).
+---
+---13 seconds for Shadow Strike, 10 for Shrapnel, 6 for Flux and 5 for Phantom's Embrace. All of these fit the spells. For Ink Swell it said 2.5, and its ticks go on for 3 seconds. For Cold Feet, Ice Vortex, Ice Blast and Blood Grenade, which do hurt over time, it said 0. The misses in the table are ours: the probe only knew the value named `duration`, which Phantom's Embrace and Ink Swell do not have (`latch_duration`, `max_threshold_duration`).
+---
 ---Example `GTD.list_max_dot_duration(caster_data, list, dot_cap)`.
 ---@param caster_data __HeroData Cached data for the caster.
 ---@param list table
@@ -79,6 +99,10 @@ function GTD.list_max_dot_duration(caster_data, list, dot_cap) end
 
 ---Checks whether debuff immunity blocks pure damage from a spell that cannot pierce it.
 ---
+---**In-game check:** right. Same as the target is immune, the damage is pure and the spell does not pierce (30,490 of 30,490 looks, 4 telling).
+---
+---It is about pure damage only. It said yes in four looks of 21 December, each time for a pure spell that does not pierce, on an immune hero, and no for spells of any other kind on one.
+---
 ---Example `GTD.nulled_by_immunity(ability, ent)`.
 ---@param ability userdata Ability handle.
 ---@param ent userdata Entity under consideration.
@@ -86,6 +110,10 @@ function GTD.list_max_dot_duration(caster_data, list, dot_cap) end
 function GTD.nulled_by_immunity(ability, ent) end
 
 ---Selects the physical, magical, or pure damage formula and applies target adjustments.
+---
+---**In-game check:** differs in some looks. Closest to what is left of the 100 points we handed in: 100 x the target's magic multiplier x your own spell amplification (815 of 915 looks, 815 of 915 telling).
+---
+---You hand it a number of your own, and it gives what is left of it on that target: `GTD.predict_damage(my_hero, enemy, ability, 100, name, { name }, { [name] = ability })`. Your own spell amplification is in it: 71.3 where the multiplier alone makes 62.0, for a hero with 15 percent more. It takes off a shield and the block of Pudge's Flesh Heap as well, and it knows what makes a target take more. The looks that differ are those: a Pudge with 8, 14, 20 or 26 points less, targets under a shield, 5 percent more under the aura of a Black Drake, 6 or 10 percent more under Bounty Hunter's Track, and 4 to 25 percent more with the stacks of your own Wild Axes on the target. The list and the table of abilities belong to the call, as `GTD.get_true_damage_from_list` wants them. Without them it stops inside the library for every spell with a damage type ("attempt to get length of a nil value (local 'list')"), which is where our older errors come from. What has no damage type, such as Blink, gives the number back as it was. It differed on four days up to 27 December, and agreed in all 19 looks of the demo games since.
 ---
 ---Example `GTD.predict_damage(caster_data, ent, ability, damage, name, list, abilities, force_damage_type, is_overall, ks_work_style_is_combo)`.
 ---@param caster_data __HeroData Cached data for the caster.
@@ -103,6 +131,10 @@ function GTD.predict_damage(caster_data, ent, ability, damage, name, list, abili
 
 ---Reads a numeric AbilityValues field from KeyValues at the ability's current level.
 ---
+---**In-game check:** answers, gave `0`: 1,011, `375`: 58, `300`: 45, `1200`: 12, others 13.
+---
+---The number at the ability's level from the framework's own copy of the game data, so a talent is not in it.
+---
 ---Example `GTD.resolve_kv_field(ability, name, key)`.
 ---@param ability userdata Ability handle.
 ---@param name string Lookup name.
@@ -111,6 +143,10 @@ function GTD.predict_damage(caster_data, ent, ability, damage, name, list, abili
 function GTD.resolve_kv_field(ability, name, key) end
 
 ---Estimates time to impact for a single cast, including turning and projectile travel.
+---
+---**In-game check:** answers: 0.22 s for Impale at 616 units, which is its flight at 2,800 a second and not its cast point of 0.30 s.
+---
+---The time to turn and the flight of the spell, by our reading. In the four looks whose distance was written down, 541 to 627 units, the flight fits within a thousandth of a second. All other spells of the hero gave the same smaller number, 0 to 0.1, which is the turn alone. The cast point is in none of them, so add it yourself.
 ---
 ---Example `GTD.single_cast_time(caster_data, name, ent, ability)`.
 ---@param caster_data __HeroData Cached data for the caster.
@@ -121,6 +157,10 @@ function GTD.resolve_kv_field(ability, name, key) end
 function GTD.single_cast_time(caster_data, name, ent, ability) end
 
 ---Estimates the duration of a sequence from cast types and available items and abilities.
+---
+---**In-game check:** answers: 0.35 to 0.72 s for seven spells whose cast points add up to 1.10 s.
+---
+---Too short for a combo, so do not time one with it. In all 16 looks in which we have both it was the number `single_cast_time` gave for the one spell that flies, Impale, and 0.39 or 0.40 seconds more. That is one cast point of 0.30 and an input delay of 0.10, where the list has four spells with a cast point.
 ---
 ---Example `GTD.total_cast_time(caster_data, ent, list, stop_name, ks_work_style_is_combo)`.
 ---@param caster_data __HeroData Cached data for the caster.

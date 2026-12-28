@@ -6,6 +6,8 @@ local LaneCreep = {}
 
 ---Determines which lane the unit belongs to.
 ---
+---**In-game check:** answers, gave `2`.
+---
 ---Example `creep:__get_lane()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_lane`.
 ---Parameter names are inferred from a matching debug record.
@@ -15,6 +17,8 @@ function LaneCreep.__get_lane(self) end
 
 ---Returns the bounds of its section of the lane.
 ---
+---**In-game check:** answers, gave a list of 6.
+---
 ---Example `creep:__get_lane_bounds()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_lane_bounds`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -22,6 +26,8 @@ function LaneCreep.__get_lane(self) end
 function LaneCreep.__get_lane_bounds(self) end
 
 ---Builds the route along the lane.
+---
+---**In-game check:** answers, gave a list of 10.
 ---
 ---Example `creep:__get_lane_path()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_lane_path`.
@@ -32,6 +38,8 @@ function LaneCreep.__get_lane_path(self) end
 
 ---Determines the wave spawn time.
 ---
+---**In-game check:** answers, gave `3.817`.
+---
 ---Example `creep:__get_spawn_time()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__get_spawn_time`.
 ---Parameter names are inferred from a matching debug record.
@@ -40,6 +48,8 @@ function LaneCreep.__get_lane_path(self) end
 function LaneCreep.__get_spawn_time(self) end
 
 ---Initializes a lane creep record.
+---
+---**In-game check:** runs: our calls and the library's own went through without an error.
 ---
 ---Example `creep:__init__(creep_ref)`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.__init__`.
@@ -50,6 +60,8 @@ function LaneCreep.__init__(self, creep_ref) end
 
 ---Computes how long the creep has been dormant.
 ---
+---**In-game check:** answers, gave `155.067`.
+---
 ---Example `creep:get_dormant_time()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_dormant_time`.
 ---Parameter names are inferred from a matching debug record.
@@ -59,6 +71,10 @@ function LaneCreep.get_dormant_time(self) end
 
 ---Estimates the gold bounty for this unit.
 ---
+---**In-game check:** differs in some looks. Closest to the middle of `NPC.GetGoldBountyMin` and `NPC.GetGoldBountyMax` (8,739 of 9,284 looks, 8,739 of 9,284 telling).
+---
+---The middle of the lowest and the highest bounty. For a flagbearer about 50 more, which is his extra gold, and once 33 more for an upgraded one.
+---
 ---Example `creep:get_gold_bounty()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_gold_bounty`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -66,6 +82,8 @@ function LaneCreep.get_dormant_time(self) end
 function LaneCreep.get_gold_bounty(self) end
 
 ---Reads the last known health value.
+---
+---**In-game check:** right. Same as `Entity.GetHealth` (9,284 of 9,284 looks, 9,284 telling).
 ---
 ---Example `creep:get_health()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_health`.
@@ -75,6 +93,8 @@ function LaneCreep.get_health(self) end
 
 ---Retrieves the entity index.
 ---
+---**In-game check:** right. Same as `Entity.GetIndex` (9,284 of 9,284 looks, 9,284 telling).
+---
 ---Example `creep:get_index()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_index`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -82,6 +102,8 @@ function LaneCreep.get_health(self) end
 function LaneCreep.get_index(self) end
 
 ---Returns its current movement speed.
+---
+---**In-game check:** right. Same as `NPC.GetMoveSpeed` (9,284 of 9,284 looks, 9,284 telling).
 ---
 ---Example `creep:get_movespeed()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_movespeed`.
@@ -91,6 +113,8 @@ function LaneCreep.get_movespeed(self) end
 
 ---Reads its base movement speed.
 ---
+---**In-game check:** right. Same as `NPC.GetBaseSpeed` (9,284 of 9,284 looks, 9,284 telling).
+---
 ---Example `creep:get_movespeed_base()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_movespeed_base`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -99,6 +123,8 @@ function LaneCreep.get_movespeed_base(self) end
 
 ---Identifies the creep's team.
 ---
+---**In-game check:** right. Same as `Entity.GetTeamNum` (9,284 of 9,284 looks, 9,284 telling).
+---
 ---Example `creep:get_team()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.get_team`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -106,6 +132,10 @@ function LaneCreep.get_movespeed_base(self) end
 function LaneCreep.get_team(self) end
 
 ---Tests whether the unit is still alive.
+---
+---**In-game check:** agrees so far, not proven. Same as `Entity.IsAlive` (9,284 of 9,284 looks, 9,284 telling).
+---
+---Every creep it was asked about lived.
 ---
 ---Example `creep:is_alive()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_alive`.
@@ -116,6 +146,8 @@ function LaneCreep.is_alive(self) end
 
 ---Tests membership of the local team.
 ---
+---**In-game check:** right. Same as on the local hero's team (9,284 of 9,284 looks, 5,513 telling).
+---
 ---Example `creep:is_ally()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_ally`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -123,6 +155,8 @@ function LaneCreep.is_alive(self) end
 function LaneCreep.is_ally(self) end
 
 ---Checks whether the entity is dormant.
+---
+---**In-game check:** right. Same as `Entity.IsDormant` (9,284 of 9,284 looks, 44 telling).
 ---
 ---Example `creep:is_dormant()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_dormant`.
@@ -132,6 +166,8 @@ function LaneCreep.is_dormant(self) end
 
 ---Tests membership of the opposing team.
 ---
+---**In-game check:** right. Same as not on the local hero's team (9,284 of 9,284 looks, 3,771 telling).
+---
 ---Example `creep:is_enemy()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_enemy`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -139,6 +175,8 @@ function LaneCreep.is_dormant(self) end
 function LaneCreep.is_enemy(self) end
 
 ---Identifies a flagbearer creep.
+---
+---**In-game check:** right. Same as a unit whose name holds `flagbearer` (9,284 of 9,284 looks, 545 telling).
 ---
 ---Example `creep:is_flagbearer()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_flagbearer`.
@@ -148,6 +186,8 @@ function LaneCreep.is_flagbearer(self) end
 
 ---Checks whether this creep attacks at range.
 ---
+---**In-game check:** right. Same as `NPC.IsRanged` (9,284 of 9,284 looks, 5,404 telling).
+---
 ---Example `creep:is_ranged()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_ranged`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -156,6 +196,8 @@ function LaneCreep.is_ranged(self) end
 
 ---Checks whether the unit is running.
 ---
+---**In-game check:** right. Same as `NPC.IsRunning` (9,284 of 9,284 looks, 2,395 telling).
+---
 ---Example `creep:is_running()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_running`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -163,6 +205,10 @@ function LaneCreep.is_ranged(self) end
 function LaneCreep.is_running(self) end
 
 ---Compares its team with that of another unit.
+---
+---**In-game check:** right. Same as the creep is on the team of the hero you hand in (7,725 of 7,725 looks, 4,644 telling).
+---
+---Asked about your own hero.
 ---
 ---Example `creep:is_same_team(other)`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_same_team`.
@@ -174,6 +220,8 @@ function LaneCreep.is_same_team(self, other) end
 
 ---Identifies a siege creep.
 ---
+---**In-game check:** right. Same as a unit whose name holds `siege` (9,284 of 9,284 looks, 1,044 telling).
+---
 ---Example `creep:is_siege()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_siege`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -182,6 +230,8 @@ function LaneCreep.is_siege(self) end
 
 ---Checks the wave prediction flag for this creep.
 ---
+---**In-game check:** answers, gave `false`: 8,844, `true`: 440.
+---
 ---Example `creep:is_w2s()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_w2s`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -189,6 +239,8 @@ function LaneCreep.is_siege(self) end
 function LaneCreep.is_w2s(self) end
 
 ---Checks whether the recorded position is a prediction.
+---
+---**In-game check:** answers, gave `false`: 8,844, `true`: 440.
 ---
 ---Example `creep:is_w2s_predicted()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.is_w2s_predicted`.
@@ -199,12 +251,16 @@ function LaneCreep.is_w2s_predicted(self) end
 
 ---Records the death of the unit.
 ---
+---**In-game check:** runs: our calls and the library's own went through without an error.
+---
 ---Example `creep:mark_as_dead()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.mark_as_dead`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
 function LaneCreep.mark_as_dead(self) end
 
 ---Creates a lane creep record.
+---
+---**In-game check:** answers, gave a table with `creation_time`, `index_`, `lane`, `lane_bounds`, `lane_path`, `marked_dead`, `ref`, `spawn_time` and more.
 ---
 ---Example `creep:new(creep_ref)`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.new`.
@@ -215,6 +271,8 @@ function LaneCreep.new(self, creep_ref) end
 
 ---Returns its observed or predicted world position.
 ---
+---**In-game check:** right. Same as `Entity.GetAbsOrigin` (9,284 of 9,284 looks, 9,284 telling).
+---
 ---Example `creep:position()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.position`.
 ---@param self LaneCreep Receiver supplied automatically by the colon call syntax.
@@ -222,6 +280,8 @@ function LaneCreep.new(self, creep_ref) end
 function LaneCreep.position(self) end
 
 ---Restores the tracking state for a respawn.
+---
+---**In-game check:** answers, gave nothing.
 ---
 ---Example `creep:respawn()`.
 ---Observed as `LaneCreepsManager.list_enemy[1].<metatable>.respawn`.

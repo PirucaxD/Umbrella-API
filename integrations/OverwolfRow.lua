@@ -6,6 +6,8 @@ local OverwolfRow = {}
 
 ---Returns the color used to identify a player in a statistics row.
 ---
+---**In-game check:** answers, gave a color.
+---
 ---Example `instance.GetPlayerColor()`.
 ---Observed as `Overwolf.MainWindow.Rows.Players[10].GetPlayerColor`.
 ---@return any

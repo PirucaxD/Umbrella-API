@@ -6,6 +6,8 @@ local ItemSlotLookup = {}
 
 ---Resolves an item slot that is absent from the table.
 ---
+---**In-game check:** answers, gave `nil`.
+---
 ---Example `local slot = XHelpers.XItem.ItemSlot[k]`.
 ---Observed as `XHelpers.XItem.ItemSlot.<metatable>.__index`.
 ---@param t any

@@ -2,6 +2,8 @@
 
 ---Measures the angle between two vectors, optionally preserving its sign.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.angle_between(vec1, vec2)`.
 ---@param vec1 Vector
 ---@param vec2 Vector
@@ -11,6 +13,8 @@ function math.angle_between(vec1, vec2, need_sign) end
 
 ---Computes the angle in radians from the signed coordinates.
 ---
+---**In-game check:** right: `(1, -1)` gave 2.356.
+---
 ---Example `math.atan2(y, x)`.
 ---@param y number
 ---@param x number
@@ -18,6 +22,8 @@ function math.angle_between(vec1, vec2, need_sign) end
 function math.atan2(y, x) end
 
 ---Clamps a number to the supplied interval.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.clamp(value, min, max)`.
 ---@param value number
@@ -27,6 +33,8 @@ function math.atan2(y, x) end
 function math.clamp(value, min, max) end
 
 ---Finds the intersection of two lines specified by pairs of points.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.get_lines_intersect(a1, a2, b1, b2)`.
 ---@param a1 any
@@ -38,6 +46,8 @@ function math.get_lines_intersect(a1, a2, b1, b2) end
 
 ---Projects a point onto the line or segment between two endpoints.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.get_vector_projection(vec, v_start, v_end, extend)`.
 ---@param vec Vector
 ---@param v_start Vector
@@ -47,6 +57,8 @@ function math.get_lines_intersect(a1, a2, b1, b2) end
 function math.get_vector_projection(vec, v_start, v_end, extend) end
 
 ---Checks whether a line intersects a circle.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.is_circle_intersected_by_line(circle_center, circle_radius, line_start, line_end)`.
 ---@param circle_center Vector
@@ -58,12 +70,16 @@ function math.is_circle_intersected_by_line(circle_center, circle_radius, line_s
 
 ---Tests whether a number is finite.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.isfinite(x)`.
 ---@param x number
 ---@return boolean
 function math.isfinite(x) end
 
 ---Tests for positive or negative infinity.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.isinf(x)`.
 ---@param x number
@@ -72,12 +88,16 @@ function math.isinf(x) end
 
 ---Tests for a NaN value.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.isnan(x)`.
 ---@param x number
 ---@return boolean
 function math.isnan(x) end
 
 ---Interpolates linearly between two values.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.lerp(a, b, t)`.
 ---@param a number
@@ -88,6 +108,8 @@ function math.lerp(a, b, t) end
 
 ---Limits a value to the specified range.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.lib_clamp(value, min, max)`.
 ---@param value number
 ---@param min number
@@ -97,6 +119,8 @@ function math.lib_clamp(value, min, max) end
 
 ---Rounds to the nearest multiple of a step.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.lib_round(what, step)`.
 ---@param what number
 ---@param step number
@@ -104,6 +128,8 @@ function math.lib_clamp(value, min, max) end
 function math.lib_round(what, step) end
 
 ---Normalizes an angle, optionally retaining its sign.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.normalize_angle(angle)`.
 ---@param angle number
@@ -113,6 +139,8 @@ function math.normalize_angle(angle, need_sign) end
 
 ---Raises the base to the given power.
 ---
+---**In-game check:** right: `(2, 10)` gave `1024`.
+---
 ---Example `math.pow(base, exponent)`.
 ---@param base number
 ---@param exponent number
@@ -120,6 +148,8 @@ function math.normalize_angle(angle, need_sign) end
 function math.pow(base, exponent) end
 
 ---Checks two rectangles for overlap.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.rectangles_intersect(rect1, rect2)`.
 ---@param rect1 table
@@ -129,6 +159,8 @@ function math.rectangles_intersect(rect1, rect2) end
 
 ---Rounds a number to a requested number of decimal places.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.round(value)`.
 ---@param value number
 ---@param number_of_digits? number
@@ -137,6 +169,8 @@ function math.round(value, number_of_digits) end
 
 ---Expresses a value as a percentage of the maximum.
 ---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
+---
 ---Example `math.to_percent(value, max_value)`.
 ---@param value number
 ---@param max_value number
@@ -144,6 +178,8 @@ function math.round(value, number_of_digits) end
 function math.to_percent(value, max_value) end
 
 ---Computes the mean of two values with separate weights.
+---
+---**In-game check:** not found in the game: its table is there and this name is not in it.
 ---
 ---Example `math.weighted_average(a, b, weight_a, weight_b)`.
 ---@param a number

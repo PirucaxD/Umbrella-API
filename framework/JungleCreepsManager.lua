@@ -9,12 +9,16 @@ JungleCreepsManager = {}
 
 ---Registers a neutral creep by entity.
 ---
+---**In-game check:** runs: our calls and the library's own went through without an error.
+---
 ---Example `JungleCreepsManager:add_creep(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
 ---@param entity userdata Entity handle.
 function JungleCreepsManager.add_creep(self, entity) end
 
 ---Finds the tracked neutral creep for an entity.
+---
+---**In-game check:** right. Same as a record exactly for the creeps of that kind (10,542 of 10,542 looks, 1,258 telling).
 ---
 ---Example `JungleCreepsManager:get(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
@@ -24,6 +28,10 @@ function JungleCreepsManager.get(self, entity) end
 
 ---Computes the spawn cycle for a given game time.
 ---
+---**In-game check:** right. Handed the clock's time: the same sum, which takes the time before the horn off once more: too small (2,453 of 2,453 looks, 2,111 of 2,453 telling). Handed the game time: the full minutes since the horn minus 1, so 0 at 1:00 (2,453 of 2,453 looks, 2,123 of 2,453 telling).
+---
+---The number of the last spawn of the camps, counted from 0. Hand it `GameRules.GetGameTime()`, it takes the time before the horn off by itself.
+---
 ---Example `JungleCreepsManager:get_spawn_number(time)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
 ---@param time number Time value used in the calculation.
@@ -32,11 +40,15 @@ function JungleCreepsManager.get_spawn_number(self, time) end
 
 ---Initializes the neutral creep registry.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `JungleCreepsManager:init()`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
 function JungleCreepsManager.init(self) end
 
 ---Checks whether an entity is a neutral creep.
+---
+---**In-game check:** right. Same as `NPC.IsNeutral` (10,542 of 10,542 looks, 1,258 telling).
 ---
 ---Example `JungleCreepsManager:is_neutral_creep(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
@@ -46,6 +58,8 @@ function JungleCreepsManager.is_neutral_creep(self, entity) end
 
 ---Marks a tracked neutral creep as dead.
 ---
+---**In-game check:** runs: our calls and the library's own went through without an error.
+---
 ---Example `JungleCreepsManager:mark_as_dead(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
 ---@param entity userdata Entity handle.
@@ -53,12 +67,16 @@ function JungleCreepsManager.mark_as_dead(self, entity) end
 
 ---Drops a neutral creep from the registry.
 ---
+---**In-game check:** runs: our calls and the library's own went through without an error.
+---
 ---Example `JungleCreepsManager:remove_creep(entity)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.
 ---@param entity userdata Entity handle.
 function JungleCreepsManager.remove_creep(self, entity) end
 
 ---Reads the stack count from the associated modifier.
+---
+---**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `JungleCreepsManager:update_creep_stacked_count(entity, modifier)`.
 ---@param self JungleCreepsManager Receiver supplied automatically by the colon call syntax.

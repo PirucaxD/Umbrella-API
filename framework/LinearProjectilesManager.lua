@@ -7,6 +7,10 @@ LinearProjectilesManager = {}
 
 ---Records a projectile in the lookup tables.
 ---
+---**In-game check:** answers, gave nothing.
+---
+---It read `handle`, `name`, `source`, `origin`, `velocity`, `fowRadius` and `distance` from `data`.
+---
 ---Example `LinearProjectilesManager:add(data, is_from_particle)`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self LinearProjectilesManager Receiver supplied automatically by the colon call syntax.
@@ -17,6 +21,8 @@ function LinearProjectilesManager.add(self, data, is_from_particle) end
 
 ---Looks up a tracked projectile by handle.
 ---
+---**In-game check:** right with a limit. Same as the same entry that `get_list` holds (387 of 387 looks, 387 telling).
+---
 ---Example `LinearProjectilesManager:get_by_handle(handle)`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self LinearProjectilesManager Receiver supplied automatically by the colon call syntax.
@@ -25,6 +31,8 @@ function LinearProjectilesManager.add(self, data, is_from_particle) end
 function LinearProjectilesManager.get_by_handle(self, handle) end
 
 ---Returns the tracked projectiles with a matching name.
+---
+---**In-game check:** right with a limit. Same as at least the one entry of that name in `get_list` (389 of 389 looks, 389 telling).
 ---
 ---Example `LinearProjectilesManager:get_by_name(projectile_name)`.
 ---Parameter names are inferred from a matching debug record.
@@ -35,6 +43,8 @@ function LinearProjectilesManager.get_by_name(self, projectile_name) end
 
 ---Lists the projectiles currently tracked by the manager.
 ---
+---**In-game check:** answers, gave a table, with this many entries: `0`: 7,692, `1`: 339, `2`: 16, `11`: 11, others 83.
+---
 ---Example `LinearProjectilesManager:get_list()`.
 ---@param self LinearProjectilesManager Receiver supplied automatically by the colon call syntax.
 ---@return table|nil
@@ -42,12 +52,18 @@ function LinearProjectilesManager.get_list(self) end
 
 ---Initializes the projectile indexes and event handlers.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `LinearProjectilesManager:init()`.
 ---Parameter names are inferred from a matching debug record.
 ---@param self LinearProjectilesManager Receiver supplied automatically by the colon call syntax.
 function LinearProjectilesManager.init(self) end
 
 ---Removes a projectile from tracking and lookup tables.
+---
+---**In-game check:** runs: our calls and the library's own went through without an error.
+---
+---It read `handle`, `name`, `source`, `origin`, `velocity`, `fowRadius` and `distance` from `data`.
 ---
 ---Example `LinearProjectilesManager:remove(data)`.
 ---Parameter names are inferred from a matching debug record.
@@ -61,6 +77,10 @@ LinearProjectilesManager.fake_on_particle = {}
 
 ---Reconstructs projectile tracking data from the dawnbreaker_celestial_hammer_projectile particle event.
 ---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
+---
 ---Example `LinearProjectilesManager.fake_on_particle.dawnbreaker_celestial_hammer_projectile(data)`.
 ---Parameter names are inferred from a matching debug record.
 ---@param data table Input data for this handler.
@@ -68,6 +88,10 @@ LinearProjectilesManager.fake_on_particle = {}
 function LinearProjectilesManager.fake_on_particle.dawnbreaker_celestial_hammer_projectile(data) end
 
 ---Reconstructs projectile tracking data from the earthshaker_totem_leap_blur particle event.
+---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
 ---
 ---Example `LinearProjectilesManager.fake_on_particle.earthshaker_totem_leap_blur(data)`.
 ---Parameter names are inferred from a matching debug record.
@@ -77,12 +101,20 @@ function LinearProjectilesManager.fake_on_particle.earthshaker_totem_leap_blur(d
 
 ---Reconstructs projectile tracking data from the hoodwink_bushwhack_projectile particle event.
 ---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
+---
 ---Example `LinearProjectilesManager.fake_on_particle.hoodwink_bushwhack_projectile(particle)`.
 ---@param particle table
 ---@return any
 function LinearProjectilesManager.fake_on_particle.hoodwink_bushwhack_projectile(particle) end
 
 ---Reconstructs projectile tracking data from the largo_frogstomp_projectile particle event.
+---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
 ---
 ---Example `LinearProjectilesManager.fake_on_particle.largo_frogstomp_projectile(data)`.
 ---Parameter names are inferred from a matching debug record.
@@ -92,12 +124,20 @@ function LinearProjectilesManager.fake_on_particle.largo_frogstomp_projectile(da
 
 ---Reconstructs projectile tracking data from the phoenix_fire_spirit_launch particle event.
 ---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
+---
 ---Example `LinearProjectilesManager.fake_on_particle.phoenix_fire_spirit_launch(particle)`.
 ---@param particle table
 ---@return any
 function LinearProjectilesManager.fake_on_particle.phoenix_fire_spirit_launch(particle) end
 
 ---Reconstructs projectile tracking data from the techies_blast_off_trail particle event.
+---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
 ---
 ---Example `LinearProjectilesManager.fake_on_particle.techies_blast_off_trail(data)`.
 ---Parameter names are inferred from a matching debug record.

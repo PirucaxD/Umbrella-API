@@ -12,6 +12,8 @@ LIB_DAMAGE_PREDICTION.target_proj_by_ability.huskar_life_break = {}
 
 ---Calculates Life Break magical damage from a percentage of target health.
 ---
+---**In-game check:** right: health of the target x `health_damage`, less what the target's magic resistance takes, by the values in the game (`1592.475`, `1592.475`).
+---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_by_ability.huskar_life_break.custom_damage(nil, attacker, target, ability, arg5, arg6)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -28,6 +30,8 @@ function LIB_DAMAGE_PREDICTION.target_proj_by_ability.huskar_life_break.custom_d
 LIB_DAMAGE_PREDICTION.target_proj_by_ability.luna_moon_glaive = {}
 
 ---Reduces Moon Glaives physical damage for each recorded bounce.
+---
+---**In-game check:** answers, gave `71.706`, `71.706`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_by_ability.luna_moon_glaive.custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---@param dp LIB_DAMAGE_PREDICTION

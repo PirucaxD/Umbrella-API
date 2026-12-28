@@ -6,6 +6,8 @@ local __XRenderTarget = {}
 
 ---Reads or replaces the tint applied when displaying the render target.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:Color(color)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 ---@param color Color Drawing color.
@@ -13,6 +15,8 @@ local __XRenderTarget = {}
 function __XRenderTarget.Color(self, color) end
 
 ---Configures the render target and obtains a handle by ID and dimensions through Render.FindOrCreateRT.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `buffer:constructor(id, render_callback, size, position, color, scale, uv_min, uv_max)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
@@ -28,11 +32,15 @@ function __XRenderTarget.constructor(self, id, render_callback, size, position, 
 
 ---Ends a draw sequence and resets __multi_count to zero.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:EndMultiRender()`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 function __XRenderTarget.EndMultiRender(self) end
 
 ---Checks whether the surface is waiting for a refresh.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `buffer:IsMarkedDirty()`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
@@ -41,11 +49,15 @@ function __XRenderTarget.IsMarkedDirty(self) end
 
 ---Requests a refresh at the next pre_render call.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:MarkDirty()`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 function __XRenderTarget.MarkDirty(self) end
 
 ---Reads or updates screen position using a Vec2 or separate coordinates.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `buffer:Position(x, y)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
@@ -56,6 +68,8 @@ function __XRenderTarget.Position(self, x, y) end
 
 ---Forwards a pending refresh to Render.MarkDirtyRT and clears the local flag.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:pre_render()`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 function __XRenderTarget.pre_render(self) end
@@ -63,11 +77,15 @@ function __XRenderTarget.pre_render(self) end
 ---Prepares the surface and calls Render.RenderRT with the current callback, position, color, scale and UV
 ---bounds.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:Render()`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 function __XRenderTarget.Render(self) end
 
 ---Reads or replaces the draw callback.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `buffer:RenderCallback(render_callback)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
@@ -77,11 +95,15 @@ function __XRenderTarget.RenderCallback(self, render_callback) end
 
 ---Increments the sequence counter and displays the surface with the multi-render callback.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:RenderMulti()`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 function __XRenderTarget.RenderMulti(self) end
 
 ---Reads or changes the display scale.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `buffer:Scale(scale)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
@@ -92,6 +114,8 @@ function __XRenderTarget.Scale(self, scale) end
 ---Reads or updates dimensions using a Vec2 or separate coordinates. Resizes the resource when dimensions
 ---change.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:Size(x, y)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 ---@param x number X component.
@@ -101,6 +125,8 @@ function __XRenderTarget.Size(self, x, y) end
 
 ---Reads or updates the upper texture coordinate bound.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `buffer:UvMax(x, y)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.
 ---@param x number X component.
@@ -109,6 +135,8 @@ function __XRenderTarget.Size(self, x, y) end
 function __XRenderTarget.UvMax(self, x, y) end
 
 ---Reads or updates the lower texture coordinate bound.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `buffer:UvMin(x, y)`.
 ---@param self __XRenderTarget Receiver supplied automatically by the colon call syntax.

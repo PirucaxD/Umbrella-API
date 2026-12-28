@@ -6,6 +6,8 @@ G_cursor_caster_condition_functions = {}
 
 ---Checks the cursor-controller condition for Echo Slash.
 ---
+---**In-game check:** answers, gave `true`.
+---
 ---Example `G_cursor_caster_condition_functions.kez_echo_slash()`.
 ---@return boolean
 function G_cursor_caster_condition_functions.kez_echo_slash() end

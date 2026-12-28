@@ -18,6 +18,8 @@ DANGEROUSES_LIB = {}
 
 ---Predicts movement using heading, speed, and latency. Uses the current position when stationary or turning.
 ---
+---**In-game check:** answers, gave `vec(-5992,3087,128)`: 6, `vec(4161,-5155,128)`: 3, `vec(4048,-5251,128)`: 3, `vec(5889,-4138,128)`: 3, others 5.
+---
 ---Example `DANGEROUSES_LIB.predict_dodge_pos(npc)`.
 ---@param npc userdata Unit handle.
 ---@return Vector

@@ -16,12 +16,16 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return = {}
 
 ---Checks the event type against the list of attacks that trigger Centaur's Retaliate.
 ---
+---**In-game check:** differs: `false` for each of the 15 kinds of hits in `LIB_DAMAGE_PREDICTION.attack_types`, plain attacks among them.
+---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return.accept(kind)`.
 ---@param kind any
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return.accept(kind) end
 
 ---Requires the monitored hero to be the attacker for Retaliate.
+---
+---**In-game check:** right: it said `true`, as it should.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return.attacker_filter(entry_attacker, me)`.
 ---@param entry_attacker any
@@ -30,6 +34,8 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return.accept(k
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return.attacker_filter(entry_attacker, me) end
 
 ---Computes Retaliate damage from the base value and owner strength.
+---
+---**In-game check:** right: `return_damage` + strength x `return_damage_str` %, by the values in the game (`103.345`, `"physical"`).
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_centaur_return.reflect(mod, damage, ctx, kind)`.
 ---@param mod userdata Active modifier.
@@ -46,12 +52,16 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail = {}
 
 ---Checks whether an attack type triggers passive Blade Mail reflection.
 ---
+---**In-game check:** differs: `false` for each of the 15 kinds of hits in `LIB_DAMAGE_PREDICTION.attack_types`, plain attacks among them, and for the words `attack` and `ability`.
+---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail.accept(kind)`.
 ---@param kind any
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail.accept(kind) end
 
 ---Requires the monitored hero to be the attacker for passive Blade Mail.
+---
+---**In-game check:** right: it said `true`, as it should.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail.attacker_filter(entry_attacker, me)`.
 ---@param entry_attacker any
@@ -60,6 +70,8 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail.accept(
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail.attacker_filter(entry_attacker, me) end
 
 ---Combines constant and percentage components of passive Blade Mail reflection.
+---
+---**In-game check:** right: `passive_reflection_constant` + 100 x `passive_reflection_pct` %, by the values in the game (`25`, `"physical"`).
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail.reflect(mod, damage, ctx, kind)`.
 ---@param mod userdata Active modifier.
@@ -76,12 +88,16 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect = {}
 
 ---Accepts every event type for active Blade Mail reflection.
 ---
+---**In-game check:** right: it said `true`, as it should.
+---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect.accept(nil)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect.accept(_) end
 
 ---Checks that the monitored hero caused the damage for active Blade Mail.
+---
+---**In-game check:** right: it said `true`, as it should.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect.attacker_filter(entry_attacker, me)`.
 ---@param entry_attacker any
@@ -90,6 +106,10 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect.attacker_filter(entry_attacker, me) end
 
 ---Calculates active Blade Mail return damage including the passive modifier.
+---
+---**In-game check:** right: 100 x `active_reflection_pct` %, with the passive part, by the values in the game (`85`, `"same_as_source"`).
+---
+---It read `victim` from `ctx`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_blade_mail_reflect.reflect(mod, damage, ctx, kind)`.
 ---@param mod userdata Active modifier.
@@ -106,12 +126,16 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest = {}
 
 ---Accepts every event type for Chipped Vest.
 ---
+---**In-game check:** right: it said `true`, as it should.
+---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.accept(nil)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.accept(_) end
 
 ---Matches the source of a Chipped Vest trigger to the monitored hero.
+---
+---**In-game check:** right: it said `true`, as it should.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.attacker_filter(entry_attacker, me)`.
 ---@param entry_attacker any
@@ -120,6 +144,8 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.accep
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.attacker_filter(entry_attacker, me) end
 
 ---Returns fixed physical Chipped Vest damage from damage_return_hero.
+---
+---**In-game check:** right: `damage_return_hero`, by the values in the game (`40`, `"physical"`).
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.reflect(mod, damage, ctx, kind)`.
 ---@param mod userdata Active modifier.
@@ -136,12 +162,16 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect = {}
 
 ---Accepts any damage type for miniboss reflection.
 ---
+---**In-game check:** not called: only the library calls it, and it did not while we listened.
+---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.accept(nil)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.accept(_) end
 
 ---Matches the attacker to the monitored hero for miniboss reflection.
+---
+---**In-game check:** not called: only the library calls it, and it did not while we listened.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.attacker_filter(entry_attacker, me)`.
 ---@param entry_attacker any
@@ -150,6 +180,8 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.accept
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.attacker_filter(entry_attacker, me) end
 
 ---Converts a percentage of incoming damage into pure miniboss reflection damage.
+---
+---**In-game check:** not called: only the library calls it, and it did not while we listened.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.reflect(mod, damage, ctx, kind)`.
 ---@param mod userdata Active modifier.
@@ -166,12 +198,16 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion = {}
 
 ---Accepts all damage event types for Dispersion.
 ---
+---**In-game check:** right: it said `true`, as it should.
+---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion.accept(nil)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion.accept(_) end
 
 ---Allows Dispersion to affect units other than the direct damage source.
+---
+---**In-game check:** right: it said `true`, as it should.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion.attacker_filter(nil, arg2)`.
 ---@param _ any Unused argument retained for positional compatibility.
@@ -180,6 +216,10 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion.acce
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion.attacker_filter(_, arg2) end
 
 ---Scales Dispersion damage with distance from Spectre.
+---
+---**In-game check:** answers, gave `4.5`, `"physical"` for 100 points of damage, a quarter of `damage_reflection_pct` (18).
+---
+---The `ctx` we made up had no places in it, so this says nothing of the distance. The spell gives back the full share within `min_radius` (350) and less up to `max_radius` (700). It read `attacker_pos`, `victim_pos` and `victim` from `ctx`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_spectre_dispersion.reflect(mod, damage, ctx, kind)`.
 ---@param mod userdata Active modifier.

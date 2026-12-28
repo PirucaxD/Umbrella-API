@@ -6,6 +6,8 @@ local __CHeroTogglePanel = {}
 
 ---Delegates to is_enabled when the panel is called as a function with a unit.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel(npc)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
@@ -13,6 +15,8 @@ local __CHeroTogglePanel = {}
 function __CHeroTogglePanel.__call(self, npc) end
 
 ---Restores panel position and configures size, header, roster, selection mode and action handler.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `panel:__init__(name, render_state_func, size_func_ref, ability_name_to_state, override_header_icon, override_header_text, disable_local_hero)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
@@ -31,17 +35,23 @@ function __CHeroTogglePanel.__init__(self, name, render_state_func, size_func_re
 
 ---Clears excess selections in single-choice mode, refreshes the active list and requests a redraw.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:_enforce_single_select()`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 function __CHeroTogglePanel._enforce_single_select(self) end
 
 ---Rebuilds the selected target list and resolves summon entries to live entities.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:_refresh_enabled_heroes()`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 function __CHeroTogglePanel._refresh_enabled_heroes(self) end
 
 ---Finds the panel entry representing a summoned unit and returns its reference.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `panel:_resolve_summon_entity(npc)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
@@ -51,12 +61,16 @@ function __CHeroTogglePanel._resolve_summon_entity(self, npc) end
 
 ---Synchronizes the roster with current heroes and summons, accounting for teams and illusion filters.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:_sync_roster()`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 ---@return any
 function __CHeroTogglePanel._sync_roster(self) end
 
 ---Toggles an entry, rebuilds the active target list and requests a redraw.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `panel:_toggle(entry)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
@@ -65,12 +79,16 @@ function __CHeroTogglePanel._toggle(self, entry) end
 
 ---Returns the current list of selected heroes and eligible summons.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:get_enabled_heroes()`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 ---@return any
 function __CHeroTogglePanel.get_enabled_heroes(self) end
 
 ---Checks a unit’s selection state, including local hero exclusion and summon lookup.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `panel:is_enabled(npc)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
@@ -81,6 +99,8 @@ function __CHeroTogglePanel.is_enabled(self, npc) end
 ---Tries selected targets until an action succeeds. A positive numeric result sets a delay. Raises an error
 ---if cast_action is missing.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:iterate(ctx)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 ---@param ctx table Context supplied by the caller.
@@ -89,6 +109,8 @@ function __CHeroTogglePanel.iterate(self, ctx) end
 
 ---Tests whether a change in display state or entry count requires a redraw.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:need_update_rt()`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 ---@return boolean
@@ -96,11 +118,15 @@ function __CHeroTogglePanel.need_update_rt(self) end
 
 ---Periodically checks the linked ability, synchronizes entries and marks the surface for redraw.
 ---
+---**In-game check:** not found in the game: we found no object of its class to look at.
+---
 ---Example `panel:on_update()`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
 function __CHeroTogglePanel.on_update(self) end
 
 ---Computes panel layout and appearance. Supports layout calculation without drawing.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `panel:render(is_no_draw)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.
@@ -109,6 +135,8 @@ function __CHeroTogglePanel.on_update(self) end
 function __CHeroTogglePanel.render(self, is_no_draw) end
 
 ---Runs the action on one target when the delay expires. A positive numeric result sets the next delay.
+---
+---**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `panel:try_cast(target, ctx)`.
 ---@param self __CHeroTogglePanel Receiver supplied automatically by the colon call syntax.

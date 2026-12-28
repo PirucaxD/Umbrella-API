@@ -58,11 +58,15 @@ LIB_HEROES_DATA = {}
 
 ---Adds a function to the hero variable refresh list.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `LIB_HEROES_DATA.add_func_to_reload_variables(func)`.
 ---@param func function Function to invoke.
 function LIB_HEROES_DATA.add_func_to_reload_variables(func) end
 
 ---Checks the active cast phase and recent cast marker, clearing expired markers.
+---
+---**In-game check:** right: `false` before `mark_cast_in_flight` and `true` after it.
 ---
 ---Example `LIB_HEROES_DATA.cast_is_in_flight(ability)`.
 ---@param ability userdata Ability handle.
@@ -70,6 +74,8 @@ function LIB_HEROES_DATA.add_func_to_reload_variables(func) end
 function LIB_HEROES_DATA.cast_is_in_flight(ability) end
 
 ---Records the local hero's combo request and shares it with other heroes when multi-hero control is active.
+---
+---**In-game check:** answers, gave `false`.
 ---
 ---Example `LIB_HEROES_DATA.combo_key_state(hero_name, pressed)`.
 ---@param hero_name string Internal hero name.
@@ -79,6 +85,10 @@ function LIB_HEROES_DATA.combo_key_state(hero_name, pressed) end
 
 ---Returns the allied or enemy fountain record or position. A non-nil third argument requests the full list.
 ---
+---**In-game check:** right. Your own: the place of that fountain (663 of 663 looks, 663 telling). The enemy's: the place of that fountain (344 of 663 looks, 344 of 663 telling).
+---
+---**Not there since 24 December.** `fountain(true, true)` gives the place of your own fountain, `fountain(false, true)` that of the enemy's, and `fountain(true)` a record with two fields. The looks that differ are a mistake of ours: before version 1.5 the probe took an experience fountain on the map for the enemy's building. It differed only in three of the six matches of 23 December, and agreed in all 688 looks since.
+---
 ---Example `LIB_HEROES_DATA.fountain(need_my)`.
 ---@param need_my boolean
 ---@param need_only_pos? boolean
@@ -87,6 +97,12 @@ function LIB_HEROES_DATA.combo_key_state(hero_name, pressed) end
 function LIB_HEROES_DATA.fountain(need_my, need_only_pos, need_list) end
 
 ---Builds script-specific hero data, timers, caches, and targeting helpers. Returns 11 values.
+---
+---**In-game check:** right: all 11 results came back with the declared kinds, each time a probe called it.
+---
+---Result 1 is the record of your own hero (`my_hero`). Result 2 is a table of 16 hero fields and has no `ref`. Result 3 is a helper table made for your script. On 22 December it had 138 entries, against 127 in the shared `LIB_HEROES_DATA.helpers`. On 27 December it was down to 13: `get_combo_units`, `override_my_data` and eleven names that are in no shared table, ten of them missing in the definitions.
+---
+---**Correction:** The first result is declared as a plain table. It is the hero record, the same object as `LIB_HEROES_DATA.my_hero`. The second one is declared as a hero record. It holds 16 of its fields, but no `ref`.
 ---
 ---Example `local hero_lib, my_data, helpers = LIB_HEROES_DATA.get(items, linkbreakers, ui_items, ui, hero_name)`.
 ---@param items_system_list? table
@@ -109,12 +125,20 @@ function LIB_HEROES_DATA.get(items_system_list, linkbreaker_list, ui_items, hero
 
 ---Finds a controllable hero by internal name among the local hero and controlled units.
 ---
+---**In-game check:** right. Same as the local hero (`Heroes.GetLocal`) (8,141 of 8,141 looks, 8,141 telling).
+---
+---Asked with the name of the hero that was played, such as `npc_dota_hero_sniper`. The short name (`bex`) gave nil.
+---
 ---Example `LIB_HEROES_DATA.get_controlled_hero(hero_name)`.
 ---@param hero_name string Internal hero name.
 ---@return userdata|nil
 function LIB_HEROES_DATA.get_controlled_hero(hero_name) end
 
 ---Builds a hero-specific collection of geometry, damage, movement, and effect duration helpers.
+---
+---**In-game check:** differs. Closest to a new table on each call, with two entries.
+---
+---It does not bring the helpers back. By its description it makes a set of them for your hero. On 27 December it gave a table with `get_combo_units` and `override_my_data`, twice, and behind its index it had `get_target_movement_forward`, `last_rotation_time` and `predict_pos`: the same few that are left in `LIB_HEROES_DATA.helpers`. Nobody had called it before 24 December, so what it gave then is not known. Use instead: a documented call for each helper: without the helpers.
 ---
 ---**Correction:** The declared return is the table `LIB_HEROES_DATA.helpers`. Since 24 December, when that table lost nearly all of its functions, it is another one with two entries.
 ---
@@ -124,6 +148,10 @@ function LIB_HEROES_DATA.get_helpers() end
 
 ---Selects a target using range, mode, and filters. Uses hero-specific settings when ts_override is enabled.
 ---The second result contains additional selection data.
+---
+---**In-game check:** right: the enemy hero nearest to the cursor, as `Input.GetNearestHeroToCursor`, in 18 of 18 looks on 22 and 37 of 37 on 27 December.
+---
+---Hand the last answer back as `current_target` and it keeps it, in all 57 looks of these two days, also with the mouse on another enemy. It gives nobody when the nearest one is outside the Search Range of the player's menu, counted from the cursor: with 800 there the farthest it took stood at 791 and the nearest it left out at 805. Pass `true` as `ignore_ts_move` when you only want an answer. Without it the hero walks to the cursor while nobody can be selected. `ignore_list` works as a plain list of units, not as a set. `includes` restricted nothing in either shape. The first parameter is a hero record (`my_hero`).
 ---
 ---**Correction:** The text does not say that the call can move the hero. It does, unless `ignore_ts_move` is `true`.
 ---
@@ -141,12 +169,20 @@ function LIB_HEROES_DATA.get_target(my_data, team_relation, current_target, incl
 
 ---Wraps an ability, resolving string names through my_hero.ability_by_name.
 ---
+---**In-game check:** answers.
+---
+---Gives an ability record, from a spell or from its name. Every call worked, eight with a spell and one with a name each time, and so did all 23 methods we called on the records. By its description it takes an item too, but the hero carried none in the demo games. The seven methods that cast, toggle or set up were left alone.
+---
 ---Example `LIB_HEROES_DATA.init_ability(ref)`.
 ---@param ref userdata|string
 ---@return __AbilityData
 function LIB_HEROES_DATA.init_ability(ref) end
 
 ---Returns a cached hero structure or creates one with the shared metatable.
+---
+---**In-game check:** answers.
+---
+---For your own hero it gives `my_hero`, which the library keeps fresh. For an enemy it gives a snapshot: health still read 1900 while the hero had 1476 and then 857, and in another game the place was up to 372 units behind. Call `init_hero(enemy)` again right before each read.
 ---
 ---Example `local data = LIB_HEROES_DATA.init_hero(hero)`.
 ---@param ref userdata
@@ -155,11 +191,15 @@ function LIB_HEROES_DATA.init_hero(ref) end
 
 ---Rebuilds item indexes by slot and name, accounting for Blink, Dagon, and other variants.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `LIB_HEROES_DATA.inventory_update(ent)`.
 ---@param ent userdata Entity under consideration.
 function LIB_HEROES_DATA.inventory_update(ent) end
 
 ---Returns the local hero's internal name when available.
+---
+---**In-game check:** right. Same as `NPC.GetUnitName` (8,141 of 8,141 looks, 8,141 telling).
 ---
 ---Example `LIB_HEROES_DATA.local_hero_name()`.
 ---@return string|nil
@@ -167,17 +207,25 @@ function LIB_HEROES_DATA.local_hero_name() end
 
 ---Stores the current game time so cast_is_in_flight can recognize a recent cast.
 ---
+---**In-game check:** runs: our calls and the library's own went through without an error.
+---
 ---Example `LIB_HEROES_DATA.mark_cast_in_flight(ability)`.
 ---@param ability userdata Ability handle.
 function LIB_HEROES_DATA.mark_cast_in_flight(ability) end
 
 ---Checks multi-hero control and resets the toggle when unit selection is incompatible.
 ---
+---**In-game check:** answers, gave `false`.
+---
 ---Example `LIB_HEROES_DATA.multibox_enabled()`.
 ---@return boolean
 function LIB_HEROES_DATA.multibox_enabled() end
 
 ---Delegates to orbwalk to alternate attacks and movement.
+---
+---**In-game check:** answers.
+---
+---Call it on every update while you want to attack: `orb_walker(me, target, settings, true, 3)`. It gives attack and move orders to your hero. All 299 calls of 22 December and all 897 of 27 December worked, and the attacks came every 0.866 to 0.933 seconds where `NPC.GetSecondsPerAttack` said 0.866. `settings` can be an empty table that you keep between the calls. The function writes into it what the player has set on the menu page "Hit & Run": `enabled`, `need_attack`, `move_style`, `cant_attack`, `distance`, `distance_min_diff`, `kiting`, and `maximal_distance`, which has no line there. `distance` is Keep Distance, a share of your attack range with your own hull. With 75 Lion stepped back to 468 of 624 units between the attacks and lost none, and with 50 he came as close as 334. What each number stands for is on the page target, lock and orb walker.
 ---
 ---Example `LIB_HEROES_DATA.orb_walker(unit, target, settings, only_main_unit, timer_ticks)`.
 ---@param unit userdata
@@ -189,12 +237,18 @@ function LIB_HEROES_DATA.orb_walker(unit, target, settings, only_main_unit, time
 
 ---Selects script-bound hero data or falls back to local hero data.
 ---
+---**In-game check:** answers: a table: 22 entries for `npc_dota_hero_bex`, 16 for the short name `bex`.
+---
+---The hero fields a script works with, such as `ability_by_name`, `max_mana`, `maxhp` and `selected_units`. Only the table for the full name has a `ref`, as `my_hero` does. The other one looks like the second result of `LIB_HEROES_DATA.get()`.
+---
 ---Example `LIB_HEROES_DATA.script_hero_data(hero_name)`.
 ---@param hero_name string Internal hero name.
 ---@return table
 function LIB_HEROES_DATA.script_hero_data(hero_name) end
 
 ---Checks whether the script applies to the local hero or an eligible ally under multi-hero control.
+---
+---**In-game check:** answers: yes for `npc_dota_hero_bex` while Bex was played, and no for the short name `bex`.
 ---
 ---Example `LIB_HEROES_DATA.script_is_relevant(hero_name)`.
 ---@param hero_name string Internal hero name.

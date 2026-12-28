@@ -6,12 +6,16 @@ local __RenderTarget = {}
 
 ---Calculates the position, checks for updates and displays the surface. Debug mode adds a status border.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `buffer:draw(dbg)`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.
 ---@param dbg any
 function __RenderTarget.draw(self, dbg) end
 
 ---Creates a render target, installs draw and refresh callbacks and subscribes to menu theme changes.
+---
+---**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `buffer:init(id, w, h, draw_fn, position_fn, need_update_fn)`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.
@@ -25,11 +29,15 @@ function __RenderTarget.init(self, id, w, h, draw_fn, position_fn, need_update_f
 
 ---Marks the surface for redraw.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `buffer:mark_dirty()`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.
 function __RenderTarget.mark_dirty(self) end
 
 ---Updates surface dimensions and forwards the new size to the resize function.
+---
+---**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `buffer:resize(new_w, new_h)`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.
@@ -39,6 +47,8 @@ function __RenderTarget.resize(self, new_w, new_h) end
 
 ---Replaces the function that draws the surface contents.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `buffer:set_draw_fn(fn)`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.
 ---@param fn function Callback function.
@@ -46,12 +56,16 @@ function __RenderTarget.set_draw_fn(self, fn) end
 
 ---Installs a function that decides whether the surface needs refreshing at its current position.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `buffer:set_need_update_rt_fn(fn)`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.
 ---@param fn function Callback function.
 function __RenderTarget.set_need_update_rt_fn(self, fn) end
 
 ---Installs a function that calculates the screen position of the surface.
+---
+---**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `buffer:set_position_fn(fn)`.
 ---@param self __RenderTarget Receiver supplied automatically by the colon call syntax.

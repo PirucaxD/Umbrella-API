@@ -6,6 +6,10 @@ LIB_HEROES_DATA.unique_attack_range_func = {}
 
 ---Accounts for the range bonus when Chilling Touch is available and autocast is on.
 ---
+---**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
+---
+---**Not there since 24 December.**
+---
 ---Example `LIB_HEROES_DATA.unique_attack_range_func.npc_dota_hero_ancient_apparition(func_target)`.
 ---@param func_target any
 ---@return number

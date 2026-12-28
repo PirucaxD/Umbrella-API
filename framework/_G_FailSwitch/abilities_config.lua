@@ -16,6 +16,8 @@ _G_FailSwitch.abilities_config.aoe.winter_wyvern_winters_curse = {}
 
 ---Shows the Winter's Curse enemy count and duration thresholds only for the selected criteria.
 ---
+---**In-game check:** runs: our calls went through without an error.
+---
 ---Example `_G_FailSwitch.abilities_config.aoe.winter_wyvern_winters_curse:consider_callback(widget)`.
 ---@param self _G_FailSwitch.abilities_config.aoe.winter_wyvern_winters_curse Receiver supplied automatically by the colon call syntax.
 ---@param widget any
