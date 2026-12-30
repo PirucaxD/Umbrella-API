@@ -6,16 +6,13 @@ XHelpers.XMiniMap = {}
 
 ---Reads dota_hud_extra_large_minimap, defaulting to zero.
 ---
----**In-game check:** right: the value of the player's setting.
----
 ---Example `XHelpers.XMiniMap:GetExtraLargeMinimapValue()`.
+---Verified in game.
 ---@param self XHelpers.XMiniMap Receiver supplied automatically by the colon call syntax.
 ---@return integer
 function XHelpers.XMiniMap.GetExtraLargeMinimapValue(self) end
 
 ---Maps the minimap size setting to the standard height of 244, 280 or 420.
----
----**In-game check:** answers, gave `244`.
 ---
 ---Example `XHelpers.XMiniMap:GetVanillaMinimapHeight(extra_large_minimap)`.
 ---@param self XHelpers.XMiniMap Receiver supplied automatically by the colon call syntax.

@@ -1,0 +1,27 @@
+---@meta
+
+---One hit of a forecast, listed in DamageForecast.attacks.
+---@class DamageEvent
+---@field type integer Value of LIB_DAMAGE_PREDICTION.attack_types.
+---@field damage number Minimum damage after resistance.
+---@field max_damage number Maximum damage after resistance.
+---@field delta_damage number Difference between both.
+---@field time_to_damage number Impact time on the clock of GlobalVars.GetCurTime.
+---@field delta? number Seconds until the impact.
+---@field attacker? userdata Source of the attack.
+---@field dmg_type? integer|string Value of Enum.DamageTypes, or physical for attacks on several units.
+---@field hp? number Health left without further expected attacks.
+---@field risk_hp? number Health left with further expected attacks.
+---@field loss_min? integer Minimum health loss.
+---@field loss_max? integer Maximum health loss.
+---@field start_time? number Start time of the attack.
+---@field anim_time? number End time of the attack animation.
+---@field is_tower boolean Whether a tower attacks.
+---@field is_risk boolean
+---@field is_control_by_player? any Player who controls the attacker.
+---@field proj_handle? integer Projectile of an attack in flight.
+---@field threat_name? string Internal ability name.
+---@field threat_cast? table Cast record with name, caster, ability, cast_point, start_time and final_time.
+---@field abil_name? string Internal ability name.
+---@field mod_info? table Modifier record with mod, mod_name, mod_abil, attacker, create_time and die_time.
+local DamageEvent = {}

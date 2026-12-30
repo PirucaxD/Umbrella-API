@@ -25,9 +25,8 @@ LIB_RENDER = {}
 
 ---Links an item to an interface toggle and requests an inventory slot rescan.
 ---
----**In-game check:** right: the item stood in the list afterwards.
----
 ---Example `LIB_RENDER.add_item_to_inventory_bind_change(item_name, text_on, text_off, element_to_toggle)`.
+---Verified in game.
 ---@param item_name string Internal item name.
 ---@param text_on any
 ---@param text_off any
@@ -35,8 +34,6 @@ LIB_RENDER = {}
 function LIB_RENDER.add_item_to_inventory_bind_change(item_name, text_on, text_off, element_to_toggle) end
 
 ---Blurs a region of the interface.
----
----**In-game check:** runs: our calls and the library's own went through without an error.
 ---
 ---Example `LIB_RENDER.blur(pos_1, pos_2, strength, round, alpha, flags)`.
 ---@param pos_1 Vec2
@@ -48,8 +45,6 @@ function LIB_RENDER.add_item_to_inventory_bind_change(item_name, text_on, text_o
 function LIB_RENDER.blur(pos_1, pos_2, strength, round, alpha, flags) end
 
 ---Creates a clickable area with press, release, and disable handlers.
----
----**In-game check:** answers, gave a table with `block_dota_input`, `func`, `id_x`, `key_code`, `last_curtime`, `last_usage_time`, `on_frame_enabled`, `pos_1` and more.
 ---
 ---Example `LIB_RENDER.button_hitbox(pos_1, pos_2, def_value, key_code, func, enable_dota_input, dont_block_other, custom_func_call_logic, on_frame_enabled)`.
 ---@param pos_1 Vec2
@@ -66,9 +61,8 @@ function LIB_RENDER.button_hitbox(pos_1, pos_2, def_value, key_code, func, enabl
 
 ---Advances or reverses a keyed animation and clamps its value to the specified range.
 ---
----**In-game check:** right: a number from 0 to 1.
----
 ---Example `LIB_RENDER.calculate_value(var_name, state, mult, min, max, force_anim_value)`.
+---Verified in game.
 ---@param var_name string
 ---@param state any
 ---@param mult any
@@ -79,8 +73,6 @@ function LIB_RENDER.button_hitbox(pos_1, pos_2, def_value, key_code, func, enabl
 function LIB_RENDER.calculate_value(var_name, state, mult, min, max, force_anim_value) end
 
 ---Moves a stored animation value toward its target, including from outside new bounds.
----
----**In-game check:** answers, gave `1`.
 ---
 ---Example `LIB_RENDER.calculate_value_no_clamp(var_name, state, mult, min, max)`.
 ---@param var_name string
@@ -93,8 +85,6 @@ function LIB_RENDER.calculate_value_no_clamp(var_name, state, mult, min, max) en
 
 ---Displays a centered notification via Render.CenteredNotification.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.centered_notification(text, duration)`.
 ---@param text string Text to display or process.
 ---@param duration number Effect duration.
@@ -102,16 +92,12 @@ function LIB_RENDER.centered_notification(text, duration) end
 
 ---Prints a local chat notification using the theme's primary color.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.chat_notification(text, color)`.
 ---@param text string Text to display or process.
 ---@param color Color Drawing color.
 function LIB_RENDER.chat_notification(text, color) end
 
 ---Draws a circle outline.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.circle(pos, radius, color, thickness, start_deg, fill_range, round_corners, segments)`.
 ---@param pos Vec2
@@ -124,9 +110,15 @@ function LIB_RENDER.chat_notification(text, color) end
 ---@param segments any
 function LIB_RENDER.circle(pos, radius, color, thickness, start_deg, fill_range, round_corners, segments) end
 
----Clips subsequent drawing to a rectangle until pop_clip is called.
+---Observed in the game, not documented yet.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
+---Example `LIB_RENDER.circle_in_world(...)`.
+---Only the name was recovered.
+---@param ... any
+---@return any
+function LIB_RENDER.circle_in_world(...) end
+
+---Clips subsequent drawing to a rectangle until pop_clip is called.
 ---
 ---Example `LIB_RENDER.clip(pos_1, pos_2, intersect)`.
 ---@param pos_1 Vec2
@@ -136,22 +128,16 @@ function LIB_RENDER.clip(pos_1, pos_2, intersect) end
 
 ---Copies vector coordinates into a new vector, defaulting z to zero.
 ---
----**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
----
----**Not there since 24 December.**
----
 ---Example `LIB_RENDER.clone(vector)`.
+---Removed from the game on 24 December 2026.
 ---@param vector any
 ---@return any
 function LIB_RENDER.clone(vector) end
 
 ---Copies a color, scaling selected RGBA channels or replacing them directly when the final flag is set.
 ---
----**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
----
----**Not there since 24 December.**
----
 ---Example `LIB_RENDER.clone_c(orig_color, a, r, g, b, disable_mult)`.
+---Removed from the game on 24 December 2026.
 ---@param orig_color any
 ---@param a any Alpha component.
 ---@param r any Red component.
@@ -162,8 +148,6 @@ function LIB_RENDER.clone(vector) end
 function LIB_RENDER.clone_c(orig_color, a, r, g, b, disable_mult) end
 
 ---Creates a draggable area and tracks the active element, initial offset, and button events.
----
----**In-game check:** answers, gave a table with `block_dota_input`, `edit_pos`, `func`, `id_x`, `is_active`, `key_code`, `on_frame_enabled`, `pos_1` and more.
 ---
 ---Example `LIB_RENDER.drag_hitbox(pos_1, size, func, key_code, enable_dota_input, dont_edit_pos, on_frame_enabled)`.
 ---@param pos_1 Vec2
@@ -177,8 +161,6 @@ function LIB_RENDER.clone_c(orig_color, a, r, g, b, disable_mult) end
 function LIB_RENDER.drag_hitbox(pos_1, size, func, key_code, enable_dota_input, dont_edit_pos, on_frame_enabled) end
 
 ---Projects a position above the hero's health bar and draws a scaled indicator.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.draw_hero_indicator(ind_name, ent, render_state, out_state, image, text, scale_func, x_percent, y_percent)`.
 ---@param ind_name string
@@ -194,16 +176,13 @@ function LIB_RENDER.draw_hero_indicator(ind_name, ent, render_state, out_state, 
 
 ---Plays the selected sound at the specified volume, skipping NONE.
 ---
----**In-game check:** our calls raised an error: LIB_RENDER.emit_sound: cant find path for: sounds/ui/ui_general_button_click.vsnd.
----
 ---Example `LIB_RENDER.emit_sound(sound, volume)`.
+---Raises an error for a sound path it cannot find.
 ---@param sound any
 ---@param volume any
 function LIB_RENDER.emit_sound(sound, volume) end
 
 ---Draws a filled circle.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.filled_circle(pos, radius, color, start_deg, fill_range, segments)`.
 ---@param pos Vec2
@@ -216,8 +195,6 @@ function LIB_RENDER.filled_circle(pos, radius, color, start_deg, fill_range, seg
 
 ---Draws a filled rectangle.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
----
 ---Example `LIB_RENDER.filled_rect(pos_1, pos_2, color, round, flags)`.
 ---@param pos_1 Vec2
 ---@param pos_2 Vec2
@@ -228,16 +205,12 @@ function LIB_RENDER.filled_rect(pos_1, pos_2, color, round, flags) end
 
 ---Draws a filled triangle. The original symbol uses the spelling triagle.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.filled_triagle(points, color)`.
 ---@param points table
 ---@param color Color Drawing color.
 function LIB_RENDER.filled_triagle(points, color) end
 
 ---Selects or creates a font with the requested size, weight, and flags.
----
----**In-game check:** answers, gave `22`.
 ---
 ---Example `LIB_RENDER.font(name, fontflag, weight)`.
 ---@param name string Lookup name.
@@ -248,9 +221,8 @@ function LIB_RENDER.font(name, fontflag, weight) end
 
 ---Resolves ability or item icon paths, including recipes, square icons, and name variants.
 ---
----**In-game check:** right: the path of the spell's icon, `panorama/images/spellicons/lion_impale_png.vtex_c`.
----
 ---Example `LIB_RENDER.get_ability_icon_path(ability_name, ignore_texture_name, ignore_square_image_for_items)`.
+---Verified in game.
 ---@param ability_name string Internal ability name.
 ---@param ignore_texture_name? string
 ---@param ignore_square_image_for_items? boolean
@@ -259,17 +231,14 @@ function LIB_RENDER.get_ability_icon_path(ability_name, ignore_texture_name, ign
 
 ---Builds a Panorama path for a hero portrait or compact icon.
 ---
----**In-game check:** right: the path of the hero's icon, `panorama/images/heroes/icons/npc_dota_hero_lion_png.vtex_c`.
----
 ---Example `LIB_RENDER.get_hero_icon_path(hero_name, get_big_image)`.
+---Verified in game.
 ---@param hero_name string Internal hero name.
 ---@param get_big_image? any
 ---@return string
 function LIB_RENDER.get_hero_icon_path(hero_name, get_big_image) end
 
 ---Interpolates opacity according to the cursor's distance from the center of the element.
----
----**In-game check:** answers, gave `0.005`.
 ---
 ---Example `LIB_RENDER.get_opacity_modulator(l_top_position, image_size, opacity, hover_opacity, hover_radius)`.
 ---@param l_top_position any
@@ -282,16 +251,20 @@ function LIB_RENDER.get_opacity_modulator(l_top_position, image_size, opacity, h
 
 ---Looks up the player's color by index, falling back to Color(255).
 ---
----**In-game check:** answers, gave a color.
----
 ---Example `LIB_RENDER.get_player_color(player_slot)`.
 ---@param player_slot any
 ---@return Color
 function LIB_RENDER.get_player_color(player_slot) end
 
----Draws a rectangular glow.
+---Observed in the game, not documented yet.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
+---Example `LIB_RENDER.get_unit_icon_path(...)`.
+---Only the name was recovered.
+---@param ... any
+---@return any
+function LIB_RENDER.get_unit_icon_path(...) end
+
+---Draws a rectangular glow.
 ---
 ---Example `LIB_RENDER.glow(pos_1, pos_2, color, thickness, round, flags, offset)`.
 ---@param pos_1 Vec2
@@ -305,8 +278,6 @@ function LIB_RENDER.glow(pos_1, pos_2, color, thickness, round, flags, offset) e
 
 ---Draws a circular glow.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
----
 ---Example `LIB_RENDER.glow_circle(pos, radius, color, thickness, segments, flags, offset)`.
 ---@param pos Vec2
 ---@param radius number Radius around the center point.
@@ -318,8 +289,6 @@ function LIB_RENDER.glow(pos_1, pos_2, color, thickness, round, flags, offset) e
 function LIB_RENDER.glow_circle(pos, radius, color, thickness, segments, flags, offset) end
 
 ---Fills a rectangular region with a gradient.
----
----**In-game check:** runs: our calls and the library's own went through without an error.
 ---
 ---Example `LIB_RENDER.gradient(pos_1, pos_2, lup_color, rup_color, ldown_color, rdown_color, round, flags)`.
 ---@param pos_1 Vec2
@@ -334,8 +303,6 @@ function LIB_RENDER.gradient(pos_1, pos_2, lup_color, rup_color, ldown_color, rd
 
 ---Draws a circle with a gradient fill.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.gradient_circle(pos, radius, outline_color, inline_color, start_deg, fill_range)`.
 ---@param pos Vec2
 ---@param radius number Radius around the center point.
@@ -347,16 +314,12 @@ function LIB_RENDER.gradient_circle(pos, radius, outline_color, inline_color, st
 
 ---Sends a client-side event to display a HUD error message.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.hud_error(message, reason)`.
 ---@param message string
 ---@param reason any
 function LIB_RENDER.hud_error(message, reason) end
 
 ---Loads and draws an image using the supplied size and screen coordinates.
----
----**In-game check:** answers, gave nothing.
 ---
 ---Example `LIB_RENDER.image(path, pos, size, centered, color, round, corner_flags, cut_min, cut_max, gray_scale, clip_overflow)`.
 ---@param path any
@@ -375,8 +338,6 @@ function LIB_RENDER.image(path, pos, size, centered, color, round, corner_flags,
 
 ---Returns image dimensions from an object or path, loading the resource if needed.
 ---
----**In-game check:** answers, gave a point on the screen.
----
 ---Example `LIB_RENDER.image_size(image_or_path, dont_cache)`.
 ---@param image_or_path any
 ---@param dont_cache? boolean
@@ -385,9 +346,8 @@ function LIB_RENDER.image_size(image_or_path, dont_cache) end
 
 ---Checks bounds using two coordinate vectors.
 ---
----**In-game check:** right: `true` with the cursor inside the box and `false` with it outside.
----
 ---Example `LIB_RENDER.in_bounds(pos_1, pos_2)`.
+---Verified in game.
 ---@param pos_1 Vec2
 ---@param pos_2 Vec2
 ---@return boolean
@@ -395,9 +355,8 @@ function LIB_RENDER.in_bounds(pos_1, pos_2) end
 
 ---Checks bounds using four individual coordinates.
 ---
----**In-game check:** right: `true` with the cursor inside the box and `false` with it outside.
----
 ---Example `LIB_RENDER.in_bounds_coordinates(x1, y1, x2, y2)`.
+---Verified in game.
 ---@param x1 any
 ---@param y1 any
 ---@param x2 any
@@ -407,18 +366,23 @@ function LIB_RENDER.in_bounds_coordinates(x1, y1, x2, y2) end
 
 ---Matches tracked items to inventory slots and updates Panorama status indicators.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.inventory_slot_update(ent, is_local_hud)`.
 ---@param ent userdata Entity under consideration.
 ---@param is_local_hud boolean
 function LIB_RENDER.inventory_slot_update(ent, is_local_hud) end
 
+---Checks whether the HUD represents the local hero, accounting for Arc Warden's selected double.
+---
+---Example `LIB_RENDER.is_local_hero_hud(include_tempest_double)`.
+---Moved from `LIB_HEROES_DATA.helpers` on 24 December 2026.
+---@param include_tempest_double boolean
+---@return boolean
+function LIB_RENDER.is_local_hero_hud(include_tempest_double) end
+
 ---Tests whether a point or rectangle intersects the screen, optionally using a centered origin.
 ---
----**In-game check:** right: `true` for a box on the screen and `false` for one outside.
----
 ---Example `LIB_RENDER.is_visible(position, size, is_centered)`.
+---Verified in game.
 ---@param position any
 ---@param size any
 ---@param is_centered? boolean
@@ -426,8 +390,6 @@ function LIB_RENDER.inventory_slot_update(ent, is_local_hud) end
 function LIB_RENDER.is_visible(position, size, is_centered) end
 
 ---Draws a straight line segment.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.line(pos_1, pos_2, color, thickness)`.
 ---@param pos_1 Vec2
@@ -437,8 +399,6 @@ function LIB_RENDER.is_visible(position, size, is_centered) end
 function LIB_RENDER.line(pos_1, pos_2, color, thickness) end
 
 ---Draws a line with an arrowhead derived from the normalized direction.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.line_arrowed(start, end_, line_color, arrow_color, arrows_count, arrow_size, line_thickness, arrow_thickness)`.
 ---@param start any
@@ -453,16 +413,12 @@ function LIB_RENDER.line_arrowed(start, end_, line_color, arrow_color, arrows_co
 
 ---Loads and returns an image resource for drawing.
 ---
----**In-game check:** answers, gave `442`.
----
 ---Example `LIB_RENDER.load_image(path)`.
 ---@param path any
 ---@return number
 function LIB_RENDER.load_image(path) end
 
 ---Registers a localization token on first use and caches its translation.
----
----**In-game check:** answers, gave `"#DOTA_Tooltip_ability_lion_impale"`.
 ---
 ---Example `LIB_RENDER.localizer(token)`.
 ---@param token string
@@ -471,9 +427,8 @@ function LIB_RENDER.localizer(token) end
 
 ---Clamps a number to the supplied bounds.
 ---
----**In-game check:** right: `(5, 1, 3)` gave `3`.
----
 ---Example `LIB_RENDER.math_clamp(value, min, max)`.
+---Verified in game.
 ---@param value any
 ---@param min number
 ---@param max number
@@ -481,8 +436,6 @@ function LIB_RENDER.localizer(token) end
 function LIB_RENDER.math_clamp(value, min, max) end
 
 ---Draws the outline of a rectangle.
----
----**In-game check:** runs: our calls and the library's own went through without an error.
 ---
 ---Example `LIB_RENDER.outline_rect(pos_1, pos_2, color, round, flags, thickness)`.
 ---@param pos_1 Vec2
@@ -495,8 +448,6 @@ function LIB_RENDER.outline_rect(pos_1, pos_2, color, round, flags, thickness) e
 
 ---Creates a colored particle effect at a world-space cast position.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.particle_position_cast(position, color)`.
 ---@param position any
 ---@param color Color Drawing color.
@@ -504,22 +455,16 @@ function LIB_RENDER.particle_position_cast(position, color) end
 
 ---Removes the most recent clipping region.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
----
 ---Example `LIB_RENDER.pop_clip()`.
 function LIB_RENDER.pop_clip() end
 
 ---Unlinks an item from its inventory slot indicator.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.remove_inventory_slot(item_name)`.
 ---@param item_name string Internal item name.
 function LIB_RENDER.remove_inventory_slot(item_name) end
 
 ---Registers an ability indicator and prepares its render target, checking for duplicate names.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.render_skill_indicator(name, ui_table, ui_table_args, abil_name, render_state_fn, nil, arg7, arg8, arg9, lmb_func, rmb_func)`.
 ---@param name string Lookup name.
@@ -538,14 +483,10 @@ function LIB_RENDER.render_skill_indicator(name, ui_table, ui_table_args, abil_n
 ---Invalidates position caches and runs refresh handlers. Marks each indicator dirty at most once per server
 ---tick.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
----
 ---Example `LIB_RENDER.set_need_update_ind()`.
 function LIB_RENDER.set_need_update_ind() end
 
 ---Registers a function for the next indicator refreshes.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.set_need_update_ind_add(callback)`.
 ---@param callback function Callback function.
@@ -553,17 +494,11 @@ function LIB_RENDER.set_need_update_ind_add(callback) end
 
 ---Displays a side notification through the Notification service.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It read `id`, `duration`, `timer`, `precise_timer`, `hero`, `secondary_image`, `secondary_text`, `active`, `position` and `sound` from `data`.
----
 ---Example `LIB_RENDER.side_notification(data)`.
 ---@param data table Input data for this handler.
 function LIB_RENDER.side_notification(data) end
 
 ---Draws a numeric indicator above a health bar, switching colors according to activity.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.simple_int_ind(cur_num, max_num, ent, custom_color)`.
 ---@param cur_num any
@@ -573,8 +508,6 @@ function LIB_RENDER.side_notification(data) end
 function LIB_RENDER.simple_int_ind(cur_num, max_num, ent, custom_color) end
 
 ---Draws an ability icon with remaining cooldown, animation, and opacity.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `LIB_RENDER.skill_cooldown_icon(ability_, position, size, opacity, hover_opacity, hover_radius, override_cooldown)`.
 ---@param ability_ any
@@ -587,8 +520,6 @@ function LIB_RENDER.simple_int_ind(cur_num, max_num, ent, custom_color) end
 function LIB_RENDER.skill_cooldown_icon(ability_, position, size, opacity, hover_opacity, hover_radius, override_cooldown) end
 
 ---Draws text using font, size, alignment, and shadow settings.
----
----**In-game check:** runs: our calls and the library's own went through without an error.
 ---
 ---Example `LIB_RENDER.text(font_name, size, pos, text, color)`.
 ---@param font_name string
@@ -603,9 +534,8 @@ function LIB_RENDER.text(font_name, size, pos, text, color, center_array, shadow
 
 ---Measures a string in the selected or default font.
 ---
----**In-game check:** right: the same as `Render.TextSize`.
----
 ---Example `LIB_RENDER.text_size(font_handle, size, text, dont_cache)`.
+---Verified in game.
 ---@param font_handle any
 ---@param size any
 ---@param text string Text to display or process.
@@ -615,8 +545,6 @@ function LIB_RENDER.text_size(font_handle, size, text, dont_cache) end
 
 ---Looks up a theme entry, supplying a fallback color if needed.
 ---
----**In-game check:** answers, gave a color.
----
 ---Example `LIB_RENDER.theme(key, in_place)`.
 ---@param key any
 ---@param in_place? any
@@ -625,8 +553,6 @@ function LIB_RENDER.theme(key, in_place) end
 
 ---Draws a triangle outline. The original symbol uses the spelling triagle.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.triagle(points, color)`.
 ---@param points table
 ---@param color Color Drawing color.
@@ -634,9 +560,8 @@ function LIB_RENDER.triagle(points, color) end
 
 ---Projects world coordinates onto the screen.
 ---
----**In-game check:** right: the same as `Render.WorldToScreen`.
----
 ---Example `LIB_RENDER.world_to_screen(...)`.
+---Verified in game.
 ---@param ... any
 ---@return any
 function LIB_RENDER.world_to_screen(...) end
@@ -647,36 +572,32 @@ LIB_RENDER.easings = {}
 
 ---Applies cubic acceleration followed by symmetric deceleration.
 ---
----**In-game check:** right: `(0.25)` gave `0.062`.
----
 ---Example `LIB_RENDER.easings.in_out_cubic(value)`.
+---Verified in game.
 ---@param value any
 ---@return number
 function LIB_RENDER.easings.in_out_cubic(value) end
 
 ---Applies a fourth-degree ease-in and ease-out curve.
 ---
----**In-game check:** right: `(0.25)` gave `0.031`.
----
 ---Example `LIB_RENDER.easings.in_out_quart(value)`.
+---Verified in game.
 ---@param value any
 ---@return number
 function LIB_RENDER.easings.in_out_quart(value) end
 
 ---Raises animation progress to the fourth power for a gradual start.
 ---
----**In-game check:** right: `(0.5)` gave `0.062`.
----
 ---Example `LIB_RENDER.easings.in_quart(value)`.
+---Verified in game.
 ---@param value any
 ---@return number
 function LIB_RENDER.easings.in_quart(value) end
 
 ---Applies a fourth-degree curve that slows toward the end.
 ---
----**In-game check:** right: `(0.5)` gave `0.938`.
----
 ---Example `LIB_RENDER.easings.out_quart(value)`.
+---Verified in game.
 ---@param value any
 ---@return number
 function LIB_RENDER.easings.out_quart(value) end
@@ -704,8 +625,6 @@ LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle = {}
 ---Refreshes the value, visibility, and availability of the control for Armlet toggle from the widget and
 ---linked settings.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle:_callback_func(callback_ref)`.
 ---@param self LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle Receiver supplied automatically by the colon call syntax.
 ---@param callback_ref function Change handler.
@@ -713,15 +632,11 @@ function LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle._cal
 
 ---Always returns false for Armlet toggle visibility in this snapshot.
 ---
----**In-game check:** answers, gave `false`.
----
 ---Example `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle._vis_condition()`.
 ---@return boolean
 function LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle._vis_condition() end
 
 ---Invokes the change handler for Armlet toggle with the supplied argument.
----
----**In-game check:** answers, gave nothing.
 ---
 ---Example `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.update(ref)`.
 ---@param ref any
@@ -735,8 +650,6 @@ LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle = {}
 ---Refreshes the value, visibility, and availability of the control for Dust toggle from the widget and
 ---linked settings.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle:_callback_func(callback_ref)`.
 ---@param self LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle Receiver supplied automatically by the colon call syntax.
 ---@param callback_ref function Change handler.
@@ -744,22 +657,7 @@ function LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle._callb
 
 ---Invokes the change handler for Dust toggle with the supplied argument.
 ---
----**In-game check:** answers, gave nothing.
----
 ---Example `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.update(ref)`.
 ---@param ref any
 ---@return any
 function LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.update(ref) end
-
----A name seen in the game. We never called it, so what it takes and gives is not known.
----@param ... any
----@return any
-function LIB_RENDER.circle_in_world(...) end
-
----A name seen in the game. We never called it, so what it takes and gives is not known.
----@param ... any
----@return any
-function LIB_RENDER.get_unit_icon_path(...) end
-
----It stood in `LIB_HEROES_DATA.helpers` before. We have not called it at its new place.
-LIB_RENDER.is_local_hero_hud = LIB_HEROES_DATA.helpers.is_local_hero_hud

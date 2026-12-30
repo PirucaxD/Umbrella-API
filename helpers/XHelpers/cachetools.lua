@@ -6,8 +6,6 @@ XHelpers.cachetools = {}
 
 ---Creates an LRU cache that evicts the least recently used entries.
 ---
----**In-game check:** answers, gave an empty table.
----
 ---Example `XHelpers.cachetools:lru(max_size)`.
 ---@param self XHelpers.cachetools Receiver supplied automatically by the colon call syntax.
 ---@param max_size any

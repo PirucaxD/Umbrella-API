@@ -6,8 +6,6 @@ Overwolf.DonutTooltip = {}
 
 ---Creates a scaled tooltip containing a donut chart.
 ---
----**In-game check:** answers, gave a table.
----
 ---Example `Overwolf.DonutTooltip:Create(player_info, pos, minW)`.
 ---@param self Overwolf.DonutTooltip Receiver supplied automatically by the colon call syntax.
 ---@param player_info table
@@ -17,8 +15,6 @@ Overwolf.DonutTooltip = {}
 function Overwolf.DonutTooltip.Create(self, player_info, pos, minW) end
 
 ---Draws the distribution of matches across the player's most played heroes, with icons and labels.
----
----**In-game check:** runs: our calls went through without an error.
 ---
 ---Example `Overwolf.DonutTooltip:draw()`.
 ---@param self Overwolf.DonutTooltip Receiver supplied automatically by the colon call syntax.

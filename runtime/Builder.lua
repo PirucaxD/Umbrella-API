@@ -30,8 +30,6 @@ local Builder = {}
 ---Builds closures and links shared cells within one snapshot. Raises on missing references or conflicting
 ---values. Does not call the recovered handlers.
 ---
----**In-game check:** not found in the game: we found no object of its class to look at.
----
 ---Example `Builder.bind(modules, options)`.
 ---@param modules RecoveredModule[] Factory modules from a single snapshot.
 ---@param options BindingOptions Explicitly supplied cells, imports and external closures.
@@ -40,8 +38,6 @@ function Builder.bind(modules, options) end
 
 ---Wraps a captured value in a shared table. A cell containing nil is distinct from a missing cell.
 ---
----**In-game check:** not found in the game: we found no object of its class to look at.
----
 ---Example `local cell = Builder.cell(nil)`.
 ---@param value any Initial cell value, which may be nil.
 ---@return RecoveredCell cell
@@ -49,8 +45,6 @@ function Builder.cell(value) end
 
 ---Checks module records and lists required cells, imports, external closures and factories without
 ---instances.
----
----**In-game check:** not found in the game: we found no object of its class to look at.
 ---
 ---Example `local needs = Builder.requirements(modules)`.
 ---@param modules RecoveredModule[] Factory modules from the same snapshot.

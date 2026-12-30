@@ -6,8 +6,6 @@ local ProjectilesByName = {}
 
 ---Handles a missing name in the projectile index.
 ---
----**In-game check:** answers, gave an empty table.
----
 ---Example `local item = LinearProjectilesManager.projectiles_by_name[k]`.
 ---Observed as `LinearProjectilesManager.projectiles_by_name.<metatable>.__index`.
 ---Parameter names are inferred from a matching debug record.

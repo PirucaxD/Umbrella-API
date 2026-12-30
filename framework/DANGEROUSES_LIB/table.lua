@@ -43,9 +43,8 @@ DANGEROUSES_LIB.table.earthshaker_enchant_totem = {}
 
 ---Returns the learned Aftershock stun duration or 0 when unavailable.
 ---
----**In-game check:** right: the stun of Aftershock, by the values in the game (`1.3`).
----
 ---Example `DANGEROUSES_LIB.table.earthshaker_enchant_totem.disable_duration_calc(ability)`.
+---Verified in game.
 ---@param ability userdata Ability handle.
 ---@return number
 function DANGEROUSES_LIB.table.earthshaker_enchant_totem.disable_duration_calc(ability) end
@@ -56,9 +55,8 @@ DANGEROUSES_LIB.table.frogmen_tendrils_of_the_deep = {}
 
 ---Reads Tendrils of the Deep disable time from duration.
 ---
----**In-game check:** right: `duration`, by the values in the game (`1.2`).
----
 ---Example `DANGEROUSES_LIB.table.frogmen_tendrils_of_the_deep.disable_duration_calc(ability)`.
+---Verified in game.
 ---@param ability userdata Ability handle.
 ---@return number
 function DANGEROUSES_LIB.table.frogmen_tendrils_of_the_deep.disable_duration_calc(ability) end
@@ -99,9 +97,8 @@ DANGEROUSES_LIB.table.abyssal_underlord_firestorm.damage = {}
 
 ---Adds wave damage to burn damage based on the target's maximum health.
 ---
----**In-game check:** right: `wave_damage` + `burn_damage` % of the target's most health, by the values in the game (`180`).
----
 ---Example `DANGEROUSES_LIB.table.abyssal_underlord_firestorm.damage.calc(nil, target, ability)`.
+---Verified in game.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
@@ -114,9 +111,8 @@ DANGEROUSES_LIB.table.bristleback_hairball.damage = {}
 
 ---Delegates Hairball damage to the calculation for the owner's Quill Spray.
 ---
----**In-game check:** right: the damage of Quill Spray, by the values in the game (`102`).
----
 ---Example `DANGEROUSES_LIB.table.bristleback_hairball.damage.calc(caster, target)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@return any
@@ -128,9 +124,8 @@ DANGEROUSES_LIB.table.bristleback_quill_spray.damage = {}
 
 ---Combines base quill damage, accumulated stacks, and the maximum damage cap.
 ---
----**In-game check:** right: `quill_base_damage` + stacks x `quill_stack_damage`, at most `max_damage`, and `amp_pct` % more by Prickly, by the values in the game (`102`).
----
 ---Example `DANGEROUSES_LIB.table.bristleback_quill_spray.damage.calc(caster, target, quill_ability)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@param quill_ability any
@@ -143,8 +138,6 @@ DANGEROUSES_LIB.table.earthshaker_echo_slam.damage = {}
 
 ---Always returns 0 in this snapshot. This function provides no actual Echo Slam damage estimate.
 ---
----**In-game check:** agrees so far, not proven: it said `0`, and by the definitions it always does.
----
 ---Example `DANGEROUSES_LIB.table.earthshaker_echo_slam.damage.calc()`.
 ---@return number
 function DANGEROUSES_LIB.table.earthshaker_echo_slam.damage.calc() end
@@ -155,9 +148,8 @@ DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage = {}
 
 ---Uses the greater of 950 and distance_scepter as the fallback leap range.
 ---
----**In-game check:** right: the greater of 950 and `distance_scepter`, by the values in the game (`950`).
----
 ---Example `DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.axis_fallback_max(nil, ability)`.
+---Verified in game.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param ability userdata Ability handle.
 ---@return number
@@ -165,9 +157,8 @@ function DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.axis_fallback_ma
 
 ---Counts Aftershock damage if learned and the target is within range.
 ---
----**In-game check:** right: `aftershock_damage` in range, else 0, by the values in the game (`140`).
----
 ---Example `DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.calc(caster, target)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@return number
@@ -175,9 +166,8 @@ function DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.calc(caster, tar
 
 ---Builds Aftershock magic damage entries for the affected area and Enchant Totem landing delay.
 ---
----**In-game check:** right: `aftershock_damage`, by the values in the game (one row with `140`).
----
 ---Example `DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.multi(caster, target, ability)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
@@ -186,9 +176,8 @@ function DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.multi(caster, ta
 
 ---Estimates maximum leap delay from scepter_leap_duration. Returns 0 for a visible hero without Scepter.
 ---
----**In-game check:** right: `scepter_leap_duration`, or 0 without Scepter, by the values in the game (`0.8`).
----
 ---Example `DANGEROUSES_LIB.table.earthshaker_enchant_totem.damage.multi_max_offset(caster, ability)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param ability userdata Ability handle.
 ---@return number
@@ -200,9 +189,8 @@ DANGEROUSES_LIB.table.hoodwink_hunters_boomerang.damage = {}
 
 ---Adjusts boomerang damage for Hunter's Mark and its spell_amp coefficient.
 ---
----**In-game check:** right: `damage`, with `spell_amp` for the mark, by the values in the game (`230`).
----
 ---Example `DANGEROUSES_LIB.table.hoodwink_hunters_boomerang.damage.calc(_caster, target, ability)`.
+---Verified in game.
 ---@param _caster any
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
@@ -215,9 +203,8 @@ DANGEROUSES_LIB.table.kez_echo_slash.damage = {}
 
 ---Adds a fraction of Kez's attack damage to bonus Echo Slash hero damage.
 ---
----**In-game check:** right: `echo_base_damage` + attack x `katana_echo_damage` %, by the values in the game (`234.25`).
----
 ---Example `DANGEROUSES_LIB.table.kez_echo_slash.damage.calc(caster, target, ability)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
@@ -231,8 +218,6 @@ DANGEROUSES_LIB.table.marci_bodyguard.damage = {}
 ---Checks whether to include a Bodyguard-triggered Unleash pulse, requiring Scepter and active Unleash for a
 ---visible Marci.
 ---
----**In-game check:** agrees so far, not proven: it said `0`, and that can be so here. The rule is: `pulse_damage` of Unleash, or 0 without Scepter and Unleash.
----
 ---Example `DANGEROUSES_LIB.table.marci_bodyguard.damage.calc(caster)`.
 ---@param caster userdata Unit that uses the ability.
 ---@return number
@@ -240,9 +225,8 @@ function DANGEROUSES_LIB.table.marci_bodyguard.damage.calc(caster) end
 
 ---Extends Bodyguard reach by the Unleash pulse radius plus 100 units.
 ---
----**In-game check:** right: cast range or own reach + `pulse_radius` of Unleash + 100, by the values in the game (`1500`).
----
 ---Example `DANGEROUSES_LIB.table.marci_bodyguard.damage.gate_reach(caster)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@return number
 function DANGEROUSES_LIB.table.marci_bodyguard.damage.gate_reach(caster) end
@@ -254,8 +238,6 @@ DANGEROUSES_LIB.table.marci_special_delivery.damage = {}
 ---Checks whether to include a Special Delivery Unleash pulse, requiring Scepter and active Unleash for a
 ---visible Marci.
 ---
----**In-game check:** agrees so far, not proven: it said `0`, and that can be so here. The rule is: `pulse_damage` of Unleash, or 0 without Scepter and Unleash.
----
 ---Example `DANGEROUSES_LIB.table.marci_special_delivery.damage.calc(caster)`.
 ---@param caster userdata Unit that uses the ability.
 ---@return number
@@ -263,9 +245,8 @@ function DANGEROUSES_LIB.table.marci_special_delivery.damage.calc(caster) end
 
 ---Extends Special Delivery reach by the Unleash pulse radius plus 100 units.
 ---
----**In-game check:** right: cast range or own reach + `pulse_radius` of Unleash + 100, by the values in the game (`900`).
----
 ---Example `DANGEROUSES_LIB.table.marci_special_delivery.damage.gate_reach(caster)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@return number
 function DANGEROUSES_LIB.table.marci_special_delivery.damage.gate_reach(caster) end
@@ -276,9 +257,8 @@ DANGEROUSES_LIB.table.tinker_deploy_turrets.damage = {}
 
 ---Reads turret deployment damage from drop_damage, defaulting to 0.
 ---
----**In-game check:** right: `drop_damage`, by the values in the game (`160`).
----
 ---Example `DANGEROUSES_LIB.table.tinker_deploy_turrets.damage.calc(nil, arg2, ability)`.
+---Verified in game.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
@@ -291,9 +271,8 @@ DANGEROUSES_LIB.table.void_spirit_astral_step.damage = {}
 
 ---Uses Void Spirit's attack damage for the strike component of Astral Step.
 ---
----**In-game check:** right: one attack (`193`).
----
 ---Example `DANGEROUSES_LIB.table.void_spirit_astral_step.damage.calc(caster, nil, arg3)`.
+---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.

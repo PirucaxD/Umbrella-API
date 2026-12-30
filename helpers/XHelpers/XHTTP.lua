@@ -6,8 +6,6 @@ XHelpers.XHTTP = {}
 
 ---Selects a saved API URL, defaulting to the first URL or an empty string for unknown APIs.
 ---
----**In-game check:** not called: left alone on purpose, because it asks the web.
----
 ---Example `XHelpers.XHTTP:GetAPIUrl(name)`.
 ---@param self XHelpers.XHTTP Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
@@ -16,15 +14,11 @@ function XHelpers.XHTTP.GetAPIUrl(self, name) end
 
 ---Initializes db.x.modules.http.APIs to store selected API endpoints.
 ---
----**In-game check:** not called: left alone on purpose, because it asks the web.
----
 ---Example `XHelpers.XHTTP:Init()`.
 ---@param self XHelpers.XHTTP Receiver supplied automatically by the colon call syntax.
 function XHelpers.XHTTP.Init(self) end
 
 ---Forwards an HTTP request to HTTP.Request and supplies a default callback when omitted.
----
----**In-game check:** not called: left alone on purpose, because it asks the web.
 ---
 ---Example `XHelpers.XHTTP:Request(method, url, data, callback, param)`.
 ---@param self XHelpers.XHTTP Receiver supplied automatically by the colon call syntax.
@@ -38,8 +32,6 @@ function XHelpers.XHTTP.Request(self, method, url, data, callback, param) end
 
 ---Forwards a named API request to the HTTP module's internal handler.
 ---
----**In-game check:** not called: left alone on purpose, because it asks the web.
----
 ---Example `XHelpers.XHTTP:RequestAPI(name, method, path, data, callback, param)`.
 ---@param self XHelpers.XHTTP Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
@@ -52,8 +44,6 @@ function XHelpers.XHTTP.Request(self, method, url, data, callback, param) end
 function XHelpers.XHTTP.RequestAPI(self, name, method, path, data, callback, param) end
 
 ---Starts a request only when its key is free. Releases the key before calling the response handler.
----
----**In-game check:** not called: left alone on purpose, because it asks the web.
 ---
 ---Example `XHelpers.XHTTP:RequestSingleton(method, url, id, data, callback, param)`.
 ---@param self XHelpers.XHTTP Receiver supplied automatically by the colon call syntax.

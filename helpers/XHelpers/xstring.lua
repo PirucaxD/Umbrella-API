@@ -6,27 +6,24 @@ XHelpers.xstring = {}
 
 ---Replaces periods with underscores for storage keys.
 ---
----**In-game check:** right: `("a.b.c")` gave `"a_b_c"`.
----
 ---Example `XHelpers.xstring.db_escape(str)`.
+---Verified in game.
 ---@param str string Input string.
 ---@return any
 function XHelpers.xstring.db_escape(str) end
 
 ---Hashes string bytes using DJB2 with a starting value of 5381.
 ---
----**In-game check:** not found in the game: its table is there and this name is not in it.
----
 ---Example `XHelpers.xstring.djb2_hash(str)`.
+---Not found in the game.
 ---@param str string Input string.
 ---@return number
 function XHelpers.xstring.djb2_hash(str) end
 
 ---Appends whole repetitions of the fill string to reach the requested length without truncation.
 ---
----**In-game check:** right: `("ab", "x", 5)` gave `"abxxx"`.
----
 ---Example `XHelpers.xstring.fill(str, char, length)`.
+---Verified in game.
 ---@param str string Input string.
 ---@param char any
 ---@param length any
@@ -35,26 +32,23 @@ function XHelpers.xstring.fill(str, char, length) end
 
 ---Deprecated wrapper for string.fromhex. Logs a warning and decodes a hexadecimal string.
 ---
----**In-game check:** not found in the game: its table is there and this name is not in it.
----
 ---Example `XHelpers.xstring.fromhex(str)`.
+---Not found in the game.
 ---@param str string Input string.
 ---@return any
 function XHelpers.xstring.fromhex(str) end
 
 ---Deprecated wrapper for string.tohex. Logs a warning and encodes bytes as hexadecimal.
 ---
----**In-game check:** not found in the game: its table is there and this name is not in it.
----
 ---Example `XHelpers.xstring.tohex(str)`.
+---Not found in the game.
 ---@param str string Input string.
 ---@return any
 function XHelpers.xstring.tohex(str) end
 
 ---Fills a version 4 UUID template with random hexadecimal digits using math.random.
 ---
----**In-game check:** right: a UUID of version 4, another one each time.
----
 ---Example `XHelpers.xstring.uuid4()`.
+---Verified in game.
 ---@return any
 function XHelpers.xstring.uuid4() end

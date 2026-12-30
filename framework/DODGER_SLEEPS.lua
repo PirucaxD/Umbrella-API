@@ -11,9 +11,8 @@ DODGER_SLEEPS = {}
 
 ---Checks whether the unit is occupied with destroying a mine.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `DODGER_SLEEPS.is_destroying_mine(npc)`.
+---Not available to a user script.
 ---@param npc userdata Unit handle.
 ---@return boolean
 function DODGER_SLEEPS.is_destroying_mine(npc) end

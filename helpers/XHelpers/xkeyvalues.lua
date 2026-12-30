@@ -6,9 +6,8 @@ XHelpers.xkeyvalues = {}
 
 ---Forwards both arguments to the internal KeyValues loader.
 ---
----**In-game check:** right: a text of ours came back as a tree with its names.
----
 ---Example `XHelpers.xkeyvalues:Load(text, filename)`.
+---Verified in game.
 ---@param self XHelpers.xkeyvalues Receiver supplied automatically by the colon call syntax.
 ---@param text string Text to display or process.
 ---@param filename string

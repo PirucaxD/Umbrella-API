@@ -6,8 +6,6 @@ LIB_DAMAGE_PREDICTION.multi_attack_units = {}
 
 ---Returns Jakiro's predefined extra attack configuration.
 ---
----**In-game check:** answers, gave a list of 1 for `jakiro_dual_breath`.
----
 ---Example `LIB_DAMAGE_PREDICTION.multi_attack_units:npc_dota_hero_jakiro(attacker, target)`.
 ---@param self LIB_DAMAGE_PREDICTION.multi_attack_units Receiver supplied automatically by the colon call syntax.
 ---@param attacker userdata Source of the attack.
@@ -16,8 +14,6 @@ LIB_DAMAGE_PREDICTION.multi_attack_units = {}
 function LIB_DAMAGE_PREDICTION.multi_attack_units.npc_dota_hero_jakiro(self, attacker, target) end
 
 ---Determines Weaver's extra attacks from Geminate Attack delay, bonus and count.
----
----**In-game check:** answers, gave a list of 1 for `weaver_geminate_attack`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.multi_attack_units:npc_dota_hero_weaver(attacker, target, future_offset)`.
 ---@param self LIB_DAMAGE_PREDICTION.multi_attack_units Receiver supplied automatically by the colon call syntax.

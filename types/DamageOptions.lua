@@ -5,20 +5,20 @@
 ---@field hp? number Initial health used in the prediction.
 ---@field max_hp? number Target’s maximum health.
 ---@field predict_count? integer Limit on the number of predicted attacks.
----@field ability_animations? boolean Count the spells that are being cast. Off without it, like the six below.
----@field ability_projectiles? boolean Count the projectiles of spells.
----@field aura_event_dots? boolean Count auras, and what single spells do over time.
----@field modifiers? boolean Count the effects on the target that tick.
----@field projectiles? boolean Count the attacks that are in the air.
----@field reflect_damage? boolean Count what comes back from a reflected hit.
----@field self_attack_cost? boolean Count what an attack costs the attacker himself.
----@field movement_max_units? number The library reads it. It changed nothing we could see, and `true` makes the forecast fail.
----@field player_ref? userdata The library reads it. It changed nothing we could see, and `true` makes the forecast fail.
----@field cleave? any The library reads it. It changed nothing we could see.
----@field heals? any The library reads it. It changed nothing we could see.
----@field horizon? any The library reads it. It changed nothing we could see.
----@field movement? any The library reads it. It changed nothing we could see.
----@field movement_scan_heroes? any The library reads it. It changed nothing we could see.
----@field need_risk? any The library reads it. It changed nothing we could see.
----@field projectile_filter? any The library reads it. It changed nothing we could see.
+---@field ability_animations? boolean Include spells being cast.
+---@field ability_projectiles? boolean Include spell projectiles.
+---@field aura_event_dots? boolean Include auras and damage over time from abilities.
+---@field modifiers? boolean Include damage over time from modifiers.
+---@field projectiles? boolean Include attack projectiles.
+---@field reflect_damage? boolean Include reflected damage.
+---@field self_attack_cost? boolean Include the health cost of own attacks.
+---@field movement_max_units? number Read by the library, effect unknown.
+---@field player_ref? userdata Read by the library, effect unknown.
+---@field cleave? any Read by the library, effect unknown.
+---@field heals? any Read by the library, effect unknown.
+---@field horizon? any Read by the library, effect unknown.
+---@field movement? any Read by the library, effect unknown.
+---@field movement_scan_heroes? any Read by the library, effect unknown.
+---@field need_risk? any Read by the library, effect unknown.
+---@field projectile_filter? any Read by the library, effect unknown.
 local DamageOptions = {}

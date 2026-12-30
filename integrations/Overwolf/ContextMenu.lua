@@ -6,8 +6,6 @@ Overwolf.ContextMenu = {}
 
 ---Builds a context menu from rows, measuring the menu and positioning its pointer.
 ---
----**In-game check:** answers, gave a table with `buttonMargin`, `buttonPadding`, `lineH`, `lines`, `margin`, `minW`, `noTriangle`, `pos` and more.
----
 ---Example `Overwolf.ContextMenu:Create(lines, pos, minW, marginW, marginH, noTriangle, bg, outline, buttonBg, buttonOutline)`.
 ---@param self Overwolf.ContextMenu Receiver supplied automatically by the colon call syntax.
 ---@param lines any

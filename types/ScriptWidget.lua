@@ -6,10 +6,6 @@ local ScriptWidget = {}
 
 ---Reads the widget's current value when called like a function.
 ---
----**In-game check:** answers, gave the value that is set, 11 times: 2 for the style of the target selector, 800 for its range, a list for the extra units.
----
----`widget()` is how a script reads what the player has set in the menu.
----
 ---Example `widget(value)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].<metatable>.__call`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -19,8 +15,6 @@ function ScriptWidget.__call(self, value) end
 
 ---Handles a change and invokes the registered callback.
 ---
----**In-game check:** runs: our calls went through without an error.
----
 ---Example `widget:_callback_func(callback_ref)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[3]._callback_func`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -29,16 +23,13 @@ function ScriptWidget._callback_func(self, callback_ref) end
 
 ---Tests the current visibility predicate.
 ---
----**In-game check:** not found in the game: its table is there and this name is not in it.
----
 ---Example `widget._vis_condition()`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[5]._vis_condition`.
+---Not found in the game.
 ---@return any
 function ScriptWidget._vis_condition() end
 
 ---Adds a hotkey binding.
----
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
 ---
 ---Example `widget:bind(name, def_value, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.bind`.
@@ -51,8 +42,6 @@ function ScriptWidget._vis_condition() end
 function ScriptWidget.bind(self, name, def_value, icon, tooltip) end
 
 ---Adds a button linked to a click handler.
----
----**In-game check:** answers, gave a table with `_btn_callback`, `ref`, `tab_array`.
 ---
 ---Example `widget:button(name, func, icon, tooltip, alt_style, size)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.button`.
@@ -68,8 +57,6 @@ function ScriptWidget.button(self, name, func, icon, tooltip, alt_style, size) e
 
 ---Adds a color and opacity picker.
 ---
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
----
 ---Example `widget:colorpicker(name, color, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.colorpicker`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -81,8 +68,6 @@ function ScriptWidget.button(self, name, func, icon, tooltip, alt_style, size) e
 function ScriptWidget.colorpicker(self, name, color, icon, tooltip) end
 
 ---Adds a single-choice drop-down menu.
----
----**In-game check:** answers, gave a table with `ref`, `tab_array`.
 ---
 ---Example `widget:combo(name, array, def_value, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.combo`.
@@ -97,18 +82,15 @@ function ScriptWidget.combo(self, name, array, def_value, icon, tooltip) end
 
 ---Sets whether the widget accepts input.
 ---
----**In-game check:** right: the widget was off after `disable(true)` and on again after `disable(false)`.
----
 ---Example `widget:disable(state)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.disable`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param state any
 ---@return any
 function ScriptWidget.disable(self, state) end
 
 ---Sets or evaluates the condition that disables the widget.
----
----**In-game check:** answers, gave a table with `_dis_condition`, `_value`, `gear_icon`, `gear_is_small`, `gear_name`, `ref`, `tab_array`.
 ---
 ---Example `widget:disable_condition(func, set_on)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.disable_condition`.
@@ -120,27 +102,23 @@ function ScriptWidget.disable_condition(self, func, set_on) end
 
 ---Tests whether the bound key is held down.
 ---
----**In-game check:** right: `false` while the key was not held.
----
 ---Example `widget:down()`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].down`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@return any
 function ScriptWidget.down(self) end
 
 ---Detects one press of the bound key.
 ---
----**In-game check:** right: `false` while the key was not held.
----
 ---Example `widget:down_once()`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].down_once`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@return any
 function ScriptWidget.down_once(self) end
 
 ---Restricts dragging within a selection list.
----
----**In-game check:** not called: it is in the game, and we left it alone because it changes a widget.
 ---
 ---Example `widget:drag_restrict(state)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].drag_restrict`.
@@ -150,8 +128,6 @@ function ScriptWidget.down_once(self) end
 function ScriptWidget.drag_restrict(self, state) end
 
 ---Sets the icon beside the widget.
----
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
 ---
 ---Example `widget:icon(icon, offset)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.icon`.
@@ -163,8 +139,6 @@ function ScriptWidget.icon(self, icon, offset) end
 
 ---Sets the image associated with the widget.
 ---
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
----
 ---Example `widget:image(image, offset)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.image`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -174,8 +148,6 @@ function ScriptWidget.icon(self, icon, offset) end
 function ScriptWidget.image(self, image, offset) end
 
 ---Creates a text entry field.
----
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
 ---
 ---Example `widget:input(name, def_value, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.input`.
@@ -189,8 +161,6 @@ function ScriptWidget.input(self, name, def_value, icon, tooltip) end
 
 ---Adds a text label.
 ---
----**In-game check:** answers, gave a table with `ref`, `tab_array`.
----
 ---Example `widget:label(name, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.label`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -202,8 +172,6 @@ function ScriptWidget.label(self, name, icon, tooltip) end
 
 ---Links the disabled state to another control.
 ---
----**In-game check:** answers, gave a table with `_value`, `link_dis_ui`, `ref`, `tab_array`.
----
 ---Example `widget:link_to_ui_disable_condition(ui_table)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.link_to_ui_disable_condition`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -212,8 +180,6 @@ function ScriptWidget.label(self, name, icon, tooltip) end
 function ScriptWidget.link_to_ui_disable_condition(self, ui_table) end
 
 ---Links visibility to another control.
----
----**In-game check:** answers, gave a table with `_value`, `link_dis_ui`, `link_vis_ui`, `ref`, `tab_array`.
 ---
 ---Example `widget:link_to_ui_visible_condition(ui_table)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.link_to_ui_visible_condition`.
@@ -224,8 +190,6 @@ function ScriptWidget.link_to_ui_visible_condition(self, ui_table) end
 
 ---Lists the available options, optionally filtering by selection.
 ---
----**In-game check:** answers, gave the choices of a widget, 6 times: `Free` and `Locked` for the style of the target selector.
----
 ---Example `widget:list(only_enabled)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].list`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -234,8 +198,6 @@ function ScriptWidget.link_to_ui_visible_condition(self, ui_table) end
 function ScriptWidget.list(self, only_enabled) end
 
 ---Adds a drop-down with multiple selectable options.
----
----**In-game check:** answers, gave a table with `ref`, `tab_array`.
 ---
 ---Example `widget:multicombo(name, array, def_value, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.multicombo`.
@@ -249,8 +211,6 @@ function ScriptWidget.list(self, only_enabled) end
 function ScriptWidget.multicombo(self, name, array, def_value, icon, tooltip) end
 
 ---Creates a list with independently selectable entries.
----
----**In-game check:** answers, gave a table with `ref`, `tab_array`.
 ---
 ---Example `widget:multiselectable(name, array, expand, icon, tooltip, drag_restrict, single_restrict)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.multiselectable`.
@@ -267,8 +227,6 @@ function ScriptWidget.multiselectable(self, name, array, expand, icon, tooltip, 
 
 ---Replaces the settings button icon.
 ---
----**In-game check:** answers, gave a table with `_value`, `gear_icon`, `ref`, `tab_array`.
----
 ---Example `widget:override_gear_icon(icon)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.override_gear_icon`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -277,8 +235,6 @@ function ScriptWidget.multiselectable(self, name, array, expand, icon, tooltip, 
 function ScriptWidget.override_gear_icon(self, icon) end
 
 ---Changes the settings button label.
----
----**In-game check:** answers, gave a table with `_value`, `gear_icon`, `gear_name`, `ref`, `tab_array`.
 ---
 ---Example `widget:override_gear_name(new_name)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.override_gear_name`.
@@ -289,8 +245,6 @@ function ScriptWidget.override_gear_name(self, new_name) end
 
 ---Adjusts the size of the settings button.
 ---
----**In-game check:** answers, gave a table with `_value`, `gear_icon`, `gear_is_small`, `gear_name`, `ref`, `tab_array`.
----
 ---Example `widget:override_gear_size(is_small)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.override_gear_size`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -300,10 +254,9 @@ function ScriptWidget.override_gear_size(self, is_small) end
 
 ---Assigns a new value to the control.
 ---
----**In-game check:** right: a switch read back `false` after `set(false)`, a slider 7 after `set(7)`.
----
 ---Example `widget:set(...)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].set`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param ... any
 ---@return table
@@ -311,10 +264,9 @@ function ScriptWidget.set(self, ...) end
 
 ---Registers a value-change handler.
 ---
----**In-game check:** right: our own function ran at once.
----
 ---Example `widget:set_callback(func, preload)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.set_callback`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param func function Function to invoke.
 ---@param preload any
@@ -322,8 +274,6 @@ function ScriptWidget.set(self, ...) end
 function ScriptWidget.set_callback(self, func, preload) end
 
 ---Sets the toggled state of a key binding.
----
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
 ---
 ---Example `widget:set_toggle(value)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].set_toggle`.
@@ -334,8 +284,6 @@ function ScriptWidget.set_toggle(self, value) end
 
 ---Restricts selection to a single entry.
 ---
----**In-game check:** not called: it is in the game, and we left it alone because it changes a widget.
----
 ---Example `widget:single_restrict(state)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].single_restrict`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -344,8 +292,6 @@ function ScriptWidget.set_toggle(self, value) end
 function ScriptWidget.single_restrict(self, state) end
 
 ---Adds a slider with numeric limits.
----
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
 ---
 ---Example `widget:slider(name, min, max, def_value, format, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.slider`.
@@ -362,8 +308,6 @@ function ScriptWidget.slider(self, name, min, max, def_value, format, icon, tool
 
 ---Adds a two-state switch.
 ---
----**In-game check:** answers, gave a table with `_value`, `ref`, `tab_array`.
----
 ---Example `widget:switch(name, def_value, icon, tooltip)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.switch`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -376,8 +320,6 @@ function ScriptWidget.switch(self, name, def_value, icon, tooltip) end
 
 ---Handles the toggled state of the bound key.
 ---
----**In-game check:** answers, gave `true`.
----
 ---Example `widget:toggle()`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].toggle`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
@@ -386,10 +328,9 @@ function ScriptWidget.toggle(self) end
 
 ---Sets the text displayed on hover.
 ---
----**In-game check:** right: the widget said so afterwards.
----
 ---Example `widget:tooltip(text)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.tooltip`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param text string Text to display or process.
 ---@return any
@@ -397,18 +338,15 @@ function ScriptWidget.tooltip(self, text) end
 
 ---Removes a registered change handler.
 ---
----**In-game check:** right: our function was not called any more after it.
----
 ---Example `widget:unset_callback(func)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.unset_callback`.
+---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param func function Function to invoke.
 ---@return ScriptWidget
 function ScriptWidget.unset_callback(self, func) end
 
 ---Synchronizes the wrapper with its menu control.
----
----**In-game check:** answers, gave nothing.
 ---
 ---Example `widget.update(ref)`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_dust.element_to_toggle.tab_array.elements[5].update`.
@@ -418,20 +356,15 @@ function ScriptWidget.update(ref) end
 
 ---Shows or hides the control.
 ---
----**In-game check:** differs: after `visible(false)` the widget did not say that it is hidden, while the documented `Visible(false)` does hide it. `visible(true)` did what it says.
----
----Use instead: the documented `Visible(false)` of the widget's `ref`.
----
 ---Example `widget:visible(state)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.<metatable>.__index.visible`.
+---Passing false did not hide the widget.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param state any
 ---@return any
 function ScriptWidget.visible(self, state) end
 
 ---Sets the predicate used to determine visibility.
----
----**In-game check:** answers, gave a table with `_dis_condition`, `_value`, `_vis_condition`, `gear_icon`, `gear_is_small`, `gear_name`, `ref`, `tab_array`.
 ---
 ---Example `widget:visible_condition(func, set_on)`.
 ---Observed as `LIB_HEROES_DATA.debug_button.tab_array.<metatable>.__index.visible_condition`.

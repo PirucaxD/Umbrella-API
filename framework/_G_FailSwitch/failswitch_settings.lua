@@ -14,10 +14,6 @@ _G_FailSwitch.failswitch_settings.aoe = {}
 
 ---Saves the abilities whose area checks should consider heroes only.
 ---
----**In-game check:** runs: our calls and the library's own went through without an error.
----
----It read `List` from `widget`.
----
 ---Example `_G_FailSwitch.failswitch_settings.aoe:heroes_only_abilities_callback(widget)`.
 ---@param self _G_FailSwitch.failswitch_settings.aoe Receiver supplied automatically by the colon call syntax.
 ---@param widget any
@@ -28,10 +24,6 @@ function _G_FailSwitch.failswitch_settings.aoe.heroes_only_abilities_callback(se
 _G_FailSwitch.failswitch_settings.minimap = {}
 
 ---Updates visibility of the minimap warning icon size control.
----
----**In-game check:** runs: our calls went through without an error.
----
----It read `Get` from `widget`.
 ---
 ---Example `_G_FailSwitch.failswitch_settings.minimap:icon_callback(widget)`.
 ---@param self _G_FailSwitch.failswitch_settings.minimap Receiver supplied automatically by the colon call syntax.
@@ -44,10 +36,6 @@ _G_FailSwitch.failswitch_settings.refresher = {}
 
 ---Copies the edited Refresher ability list to saved settings.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It read `List` from `widget`.
----
 ---Example `_G_FailSwitch.failswitch_settings.refresher:ability_list_callback(widget)`.
 ---@param self _G_FailSwitch.failswitch_settings.refresher Receiver supplied automatically by the colon call syntax.
 ---@param widget any
@@ -58,10 +46,6 @@ function _G_FailSwitch.failswitch_settings.refresher.ability_list_callback(self,
 _G_FailSwitch.failswitch_settings.wards = {}
 
 ---Updates availability of the time limit for the restriction on placing wards at base.
----
----**In-game check:** runs: our calls went through without an error.
----
----It read `Get` from `widget`.
 ---
 ---Example `_G_FailSwitch.failswitch_settings.wards:at_base_callback(widget)`.
 ---@param self _G_FailSwitch.failswitch_settings.wards Receiver supplied automatically by the colon call syntax.

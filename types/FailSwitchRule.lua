@@ -95,10 +95,6 @@ local FailSwitchRule = {}
 
 ---Filters abilities for ability_failswitches.
 ---
----**In-game check:** answers, gave `true`.
----
----It read `ability_name` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[6]:ability_filter(ability, info)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[6].ability_filter`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -108,10 +104,6 @@ local FailSwitchRule = {}
 function FailSwitchRule.ability_failswitches_ability_filter(self, ability, info) end
 
 ---Handles the cast check for ability_failswitches.
----
----**In-game check:** answers, gave `false`.
----
----It read `ability`, `position`, `order`, `target` and `npc` from `order`, and read `direction_override`, `team`, `ability_name`, `origin` and `position` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7]:callback(ability_name_generalized, order, info, ctx)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].callback`.
@@ -125,10 +117,6 @@ function FailSwitchRule.ability_failswitches_callback(self, ability_name_general
 
 ---Handles the cast check for alchemist_acid_spray.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.alchemist_acid_spray:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.alchemist_acid_spray.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -140,10 +128,6 @@ function FailSwitchRule.ability_failswitches_callback(self, ability_name_general
 function FailSwitchRule.alchemist_acid_spray_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for arc_warden_magnetic_field.
----
----**In-game check:** answers, gave nothing.
----
----It read `ability` from `order`, and read `ability_radius` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.arc_warden_magnetic_field:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.arc_warden_magnetic_field.callback`.
@@ -158,10 +142,6 @@ function FailSwitchRule.arc_warden_magnetic_field_callback(self, ability_name_ge
 
 ---Handles the cast check for bounty_hunter_wind_walk_ally.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.bounty_hunter_wind_walk_ally:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.bounty_hunter_wind_walk_ally.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -174,10 +154,6 @@ function FailSwitchRule.arc_warden_magnetic_field_callback(self, ability_name_ge
 function FailSwitchRule.bounty_hunter_wind_walk_ally_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for brewmaster_primal_companion.
----
----**In-game check:** answers, gave nothing for `brewmaster_primal_split`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.brewmaster_primal_companion:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.brewmaster_primal_companion.callback`.
@@ -192,10 +168,6 @@ function FailSwitchRule.brewmaster_primal_companion_callback(self, ability_name_
 
 ---Handles the cast check for brewmaster_storm_dispel_magic.
 ---
----**In-game check:** answers, gave nothing.
----
----It wrote `filter` into `values`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.brewmaster_storm_dispel_magic:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.brewmaster_storm_dispel_magic.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -208,10 +180,6 @@ function FailSwitchRule.brewmaster_primal_companion_callback(self, ability_name_
 function FailSwitchRule.brewmaster_storm_dispel_magic_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for bristleback_hairball.
----
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.bristleback_hairball:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.bristleback_hairball.callback`.
@@ -226,10 +194,6 @@ function FailSwitchRule.bristleback_hairball_callback(self, ability_name_general
 
 ---Tests the area condition for chen_hand_of_god.
 ---
----**In-game check:** answers, gave `false`.
----
----It read `player` from `info`.
----
 ---Example `_G_FailSwitch.failswitches[1].abilities.chen_hand_of_god:aoe_filter(npc, order, info, ctx, original_filter)`.
 ---Observed as `_G_FailSwitch.failswitches[1].abilities.chen_hand_of_god.aoe_filter`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -243,10 +207,6 @@ function FailSwitchRule.chen_hand_of_god_aoe_filter(self, npc, order, info, ctx,
 
 ---Handles the cast check for chen_hand_of_god.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.failswitches[1].abilities.chen_hand_of_god:callback(order, info, ctx, target)`.
 ---Observed as `_G_FailSwitch.failswitches[1].abilities.chen_hand_of_god.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -258,10 +218,6 @@ function FailSwitchRule.chen_hand_of_god_aoe_filter(self, npc, order, info, ctx,
 function FailSwitchRule.chen_hand_of_god_callback(self, order, info, ctx, target) end
 
 ---Handles the cast check for crystal_maiden_crystal_nova.
----
----**In-game check:** answers, gave nothing.
----
----It read `ability` from `order`, and read `position` and `team` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.crystal_maiden_crystal_nova:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.crystal_maiden_crystal_nova.callback`.
@@ -276,10 +232,6 @@ function FailSwitchRule.crystal_maiden_crystal_nova_callback(self, ability_name_
 
 ---Handles the cast check for death_prophet_silence.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.death_prophet_silence:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.death_prophet_silence.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -291,10 +243,6 @@ function FailSwitchRule.crystal_maiden_crystal_nova_callback(self, ability_name_
 function FailSwitchRule.death_prophet_silence_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for elder_titan_echo_stomp.
----
----**In-game check:** answers, gave nothing.
----
----It read `ability` from `order`, and read `ability_name` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.elder_titan_echo_stomp:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.elder_titan_echo_stomp.callback`.
@@ -309,8 +257,6 @@ function FailSwitchRule.elder_titan_echo_stomp_callback(self, ability_name_gener
 
 ---Builds the rule configuration for faceless_void_time_dilation.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].config.faceless_void_time_dilation[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.faceless_void_time_dilation[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -319,10 +265,6 @@ function FailSwitchRule.elder_titan_echo_stomp_callback(self, ability_name_gener
 function FailSwitchRule.faceless_void_time_dilation_build(self, parent) end
 
 ---Handles the cast check for faceless_void_time_dilation.
----
----**In-game check:** runs: our calls went through without an error.
----
----It wrote `filter` into `values`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.faceless_void_time_dilation:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.faceless_void_time_dilation.callback`.
@@ -336,10 +278,6 @@ function FailSwitchRule.faceless_void_time_dilation_callback(self, ability_name_
 
 ---Handles the cast check for failswitches.
 ---
----**In-game check:** answers, gave `true`.
----
----It read `order` and `target` from `order`, and read `team` and `dota_time` from `info`, and read `health`, `mana`, `aoe`, `callback` and `modifier_name` from `ctx`.
----
 ---Example `_G_FailSwitch.failswitches[9]:callback(ability_name_generalized, order, info, ctx)`.
 ---Observed as `_G_FailSwitch.failswitches[9].callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -351,10 +289,6 @@ function FailSwitchRule.faceless_void_time_dilation_callback(self, ability_name_
 function FailSwitchRule.failswitches_callback(self, ability_name_generalized, order, info, ctx) end
 
 ---Handles the cast check for hoodwink_bushwhack.
----
----**In-game check:** answers, gave `"No Tree In Range"`.
----
----It read `position` from `order`, and read `ability_radius` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.hoodwink_bushwhack:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.hoodwink_bushwhack.callback`.
@@ -369,10 +303,6 @@ function FailSwitchRule.hoodwink_bushwhack_callback(self, ability_name_generaliz
 
 ---Handles the cast check for item_bottle.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.failswitches[1].abilities.item_bottle:callback(order, info, ctx, target)`.
 ---Observed as `_G_FailSwitch.failswitches[1].abilities.item_bottle.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -385,10 +315,6 @@ function FailSwitchRule.item_bottle_callback(self, order, info, ctx, target) end
 
 ---Handles the cast check for item_guardian_greaves.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.failswitches[7].abilities.item_guardian_greaves:callback(order, info, ctx)`.
 ---Observed as `_G_FailSwitch.failswitches[7].abilities.item_guardian_greaves.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -400,8 +326,6 @@ function FailSwitchRule.item_guardian_greaves_callback(self, order, info, ctx) e
 
 ---Builds the rule configuration for item_roshans_banner.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].config.item_roshans_banner[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.item_roshans_banner[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -410,10 +334,6 @@ function FailSwitchRule.item_guardian_greaves_callback(self, order, info, ctx) e
 function FailSwitchRule.item_roshans_banner_build(self, parent) end
 
 ---Handles the cast check for item_roshans_banner.
----
----**In-game check:** runs: our calls went through without an error.
----
----It wrote `radius` and `filter` into `values`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.item_roshans_banner:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.item_roshans_banner.callback`.
@@ -427,10 +347,6 @@ function FailSwitchRule.item_roshans_banner_callback(self, ability_name_generali
 
 ---Handles the cast check for item_satanic.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.failswitches[1].abilities.item_satanic:callback(order, info, ctx, target)`.
 ---Observed as `_G_FailSwitch.failswitches[1].abilities.item_satanic.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -443,10 +359,6 @@ function FailSwitchRule.item_satanic_callback(self, order, info, ctx, target) en
 
 ---Handles the cast check for item_tango.
 ---
----**In-game check:** answers, gave `false`.
----
----It read `target` from `order`.
----
 ---Example `_G_FailSwitch.failswitches[1].abilities.item_tango:callback(order, info, ctx, target)`.
 ---Observed as `_G_FailSwitch.failswitches[1].abilities.item_tango.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -458,10 +370,6 @@ function FailSwitchRule.item_satanic_callback(self, order, info, ctx, target) en
 function FailSwitchRule.item_tango_callback(self, order, info, ctx, target) end
 
 ---Handles the cast check for juggernaut_swift_slash.
----
----**In-game check:** answers, gave nothing for `juggernaut_omni_slash`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.juggernaut_swift_slash:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.juggernaut_swift_slash.callback`.
@@ -476,10 +384,6 @@ function FailSwitchRule.juggernaut_swift_slash_callback(self, ability_name_gener
 
 ---Handles the cast check for keeper_of_the_light_chakra_magic.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.failswitches[1].abilities.keeper_of_the_light_chakra_magic:callback(order, info, ctx, target)`.
 ---Observed as `_G_FailSwitch.failswitches[1].abilities.keeper_of_the_light_chakra_magic.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -491,10 +395,6 @@ function FailSwitchRule.juggernaut_swift_slash_callback(self, ability_name_gener
 function FailSwitchRule.keeper_of_the_light_chakra_magic_callback(self, order, info, ctx, target) end
 
 ---Handles the cast check for kez_shodo_sai_parry_cancel.
----
----**In-game check:** answers, gave `"Early!"`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.kez_shodo_sai_parry_cancel:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.kez_shodo_sai_parry_cancel.callback`.
@@ -509,10 +409,6 @@ function FailSwitchRule.kez_shodo_sai_parry_cancel_callback(self, ability_name_g
 
 ---Handles the cast check for leshrac_pulse_nova.
 ---
----**In-game check:** answers, gave `false`.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.leshrac_pulse_nova:callback(ability_name_generalized, order, info, ctx)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.leshrac_pulse_nova.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -524,10 +420,6 @@ function FailSwitchRule.kez_shodo_sai_parry_cancel_callback(self, ability_name_g
 function FailSwitchRule.leshrac_pulse_nova_callback(self, ability_name_generalized, order, info, ctx) end
 
 ---Handles the cast check for life_stealer_consume.
----
----**In-game check:** answers, gave `"Early!"`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.life_stealer_consume:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.life_stealer_consume.callback`.
@@ -542,8 +434,6 @@ function FailSwitchRule.life_stealer_consume_callback(self, ability_name_general
 
 ---Builds the rule configuration for lone_druid_savage_roar.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].config.lone_druid_savage_roar[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.lone_druid_savage_roar[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -552,10 +442,6 @@ function FailSwitchRule.life_stealer_consume_callback(self, ability_name_general
 function FailSwitchRule.lone_druid_savage_roar_build(self, parent) end
 
 ---Handles the cast check for lone_druid_savage_roar.
----
----**In-game check:** answers, gave `false`.
----
----It read `ability` from `order`, and read `ability_name` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.lone_druid_savage_roar:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.lone_druid_savage_roar.callback`.
@@ -570,10 +456,6 @@ function FailSwitchRule.lone_druid_savage_roar_callback(self, ability_name_gener
 
 ---Handles the cast check for luna_eclipse.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.luna_eclipse:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.luna_eclipse.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -586,10 +468,6 @@ function FailSwitchRule.lone_druid_savage_roar_callback(self, ability_name_gener
 function FailSwitchRule.luna_eclipse_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for lycan_wolf_bite.
----
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.lycan_wolf_bite:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.lycan_wolf_bite.callback`.
@@ -604,10 +482,6 @@ function FailSwitchRule.lycan_wolf_bite_callback(self, ability_name_generalized,
 
 ---Handles the cast check for meepo_megameepo.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It wrote `filter` into `values`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.meepo_megameepo:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.meepo_megameepo.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -619,10 +493,6 @@ function FailSwitchRule.lycan_wolf_bite_callback(self, ability_name_generalized,
 function FailSwitchRule.meepo_megameepo_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for meepo_megameepo_fling.
----
----**In-game check:** answers, gave `"Early!"` for `meepo_earthbind`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.meepo_megameepo_fling:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.meepo_megameepo_fling.callback`.
@@ -637,10 +507,6 @@ function FailSwitchRule.meepo_megameepo_fling_callback(self, ability_name_genera
 
 ---Handles the cast check for monkey_king_wukongs_command.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `ability` and `position` from `order`, and read `ability_radius` and `origin` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.monkey_king_wukongs_command:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.monkey_king_wukongs_command.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -654,8 +520,6 @@ function FailSwitchRule.monkey_king_wukongs_command_callback(self, ability_name_
 
 ---Builds the rule configuration for muerta_the_calling.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].config.muerta_the_calling[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.muerta_the_calling[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -664,10 +528,6 @@ function FailSwitchRule.monkey_king_wukongs_command_callback(self, ability_name_
 function FailSwitchRule.muerta_the_calling_build(self, parent) end
 
 ---Handles the cast check for muerta_the_calling.
----
----**In-game check:** runs: our calls went through without an error.
----
----It read `ability` from `order`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.muerta_the_calling:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.muerta_the_calling.callback`.
@@ -681,8 +541,6 @@ function FailSwitchRule.muerta_the_calling_callback(self, ability_name_generaliz
 
 ---Builds the rule configuration for nevermore_requiem.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].config.nevermore_requiem[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].config.nevermore_requiem[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -691,10 +549,6 @@ function FailSwitchRule.muerta_the_calling_callback(self, ability_name_generaliz
 function FailSwitchRule.nevermore_requiem_build(self, parent) end
 
 ---Handles the cast check for nevermore_requiem.
----
----**In-game check:** answers, gave `"Not Enough Necromastery Souls"`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.nevermore_requiem:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.nevermore_requiem.callback`.
@@ -709,8 +563,6 @@ function FailSwitchRule.nevermore_requiem_callback(self, ability_name_generalize
 
 ---Builds the rule configuration for nevermore_shadowraze1.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[3].config.nevermore_shadowraze1[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[3].config.nevermore_shadowraze1[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -719,8 +571,6 @@ function FailSwitchRule.nevermore_requiem_callback(self, ability_name_generalize
 function FailSwitchRule.nevermore_shadowraze1_build(self, parent) end
 
 ---Handles the cast check for nevermore_shadowraze1.
----
----**In-game check:** answers, gave nothing.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[3].abilities.nevermore_shadowraze1:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[3].abilities.nevermore_shadowraze1.callback`.
@@ -735,10 +585,6 @@ function FailSwitchRule.nevermore_shadowraze1_callback(self, ability_name_genera
 
 ---Handles the cast check for night_stalker_crippling_fear.
 ---
----**In-game check:** answers, gave `false`.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.night_stalker_crippling_fear:callback(ability_name_generalized, order, info, ctx)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.night_stalker_crippling_fear.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -751,8 +597,6 @@ function FailSwitchRule.night_stalker_crippling_fear_callback(self, ability_name
 
 ---Builds the rule configuration for rattletrap_power_cogs.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].config.rattletrap_power_cogs[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.rattletrap_power_cogs[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -761,10 +605,6 @@ function FailSwitchRule.night_stalker_crippling_fear_callback(self, ability_name
 function FailSwitchRule.rattletrap_power_cogs_build(self, parent) end
 
 ---Handles the cast check for rattletrap_power_cogs.
----
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.rattletrap_power_cogs:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.rattletrap_power_cogs.callback`.
@@ -779,10 +619,6 @@ function FailSwitchRule.rattletrap_power_cogs_callback(self, ability_name_genera
 
 ---Handles the cast check for riki_tricks_of_the_trade.
 ---
----**In-game check:** answers, gave `false`.
----
----It read `order` from `order`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.riki_tricks_of_the_trade:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.riki_tricks_of_the_trade.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -796,10 +632,6 @@ function FailSwitchRule.riki_tricks_of_the_trade_callback(self, ability_name_gen
 
 ---Handles the cast check for ringmaster_spotlight.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It read `ability` from `order`, and wrote `radius` into `values`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.ringmaster_spotlight:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.ringmaster_spotlight.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -812,8 +644,6 @@ function FailSwitchRule.ringmaster_spotlight_callback(self, ability_name_general
 
 ---Builds the rule configuration for settings.
 ---
----**In-game check:** answers, gave an object.
----
 ---Example `_G_FailSwitch.ability_failswitches[6].settings[1]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[6].settings[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -822,10 +652,6 @@ function FailSwitchRule.ringmaster_spotlight_callback(self, ability_name_general
 function FailSwitchRule.settings_build(self, parent) end
 
 ---Handles the cast check for shadow_shaman_mass_serpent_ward.
----
----**In-game check:** runs: our calls went through without an error.
----
----It read `ability` from `order`, and read `radius` from `values` and wrote `radius` into it.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.shadow_shaman_mass_serpent_ward:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.shadow_shaman_mass_serpent_ward.callback`.
@@ -838,10 +664,6 @@ function FailSwitchRule.settings_build(self, parent) end
 function FailSwitchRule.shadow_shaman_mass_serpent_ward_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for shredder_whirling_death.
----
----**In-game check:** answers, gave nothing.
----
----It read `origin` and `ability_radius` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.shredder_whirling_death:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.shredder_whirling_death.callback`.
@@ -856,10 +678,6 @@ function FailSwitchRule.shredder_whirling_death_callback(self, ability_name_gene
 
 ---Handles the cast check for skeleton_king_bone_guard.
 ---
----**In-game check:** answers, gave `"No Charges"`.
----
----It read `ability` from `order`, and read `unit` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.skeleton_king_bone_guard:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.skeleton_king_bone_guard.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -872,10 +690,6 @@ function FailSwitchRule.shredder_whirling_death_callback(self, ability_name_gene
 function FailSwitchRule.skeleton_king_bone_guard_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for skywrath_mage_concussive_shot.
----
----**In-game check:** answers, gave nothing.
----
----It wrote `filter` into `values`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.skywrath_mage_concussive_shot:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.skywrath_mage_concussive_shot.callback`.
@@ -890,10 +704,6 @@ function FailSwitchRule.skywrath_mage_concussive_shot_callback(self, ability_nam
 
 ---Handles the cast check for slark_depth_shroud.
 ---
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.slark_depth_shroud:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.slark_depth_shroud.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -906,8 +716,6 @@ function FailSwitchRule.skywrath_mage_concussive_shot_callback(self, ability_nam
 function FailSwitchRule.slark_depth_shroud_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for spectre_reality.
----
----**In-game check:** answers, gave `"Cannot find nearby valid target"`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.spectre_reality:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.spectre_reality.callback`.
@@ -922,8 +730,6 @@ function FailSwitchRule.spectre_reality_callback(self, ability_name_generalized,
 
 ---Handles the cast check for templar_assassin_trap_teleport.
 ---
----**In-game check:** answers, gave `"No traps"`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.templar_assassin_trap_teleport:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.templar_assassin_trap_teleport.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -936,10 +742,6 @@ function FailSwitchRule.spectre_reality_callback(self, ability_name_generalized,
 function FailSwitchRule.templar_assassin_trap_teleport_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for tiny_tree_channel.
----
----**In-game check:** answers, gave `"No Tree In Range"`.
----
----It read `ability` from `order`, and read `origin` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.tiny_tree_channel:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.tiny_tree_channel.callback`.
@@ -954,10 +756,6 @@ function FailSwitchRule.tiny_tree_channel_callback(self, ability_name_generalize
 
 ---Handles the cast check for treant_leech_seed.
 ---
----**In-game check:** runs: our calls went through without an error.
----
----It wrote `target_team` into `values`.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.treant_leech_seed:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.treant_leech_seed.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -969,10 +767,6 @@ function FailSwitchRule.tiny_tree_channel_callback(self, ability_name_generalize
 function FailSwitchRule.treant_leech_seed_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for warlock_upheaval.
----
----**In-game check:** runs: our calls went through without an error.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.warlock_upheaval:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.warlock_upheaval.callback`.
@@ -986,8 +780,6 @@ function FailSwitchRule.warlock_upheaval_callback(self, ability_name_generalized
 
 ---Builds the rule configuration for winter_wyvern_winters_curse.
 ---
----**In-game check:** answers, gave a list of 2.
----
 ---Example `_G_FailSwitch.ability_failswitches[4].config.winter_wyvern_winters_curse[3]:build(parent)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.winter_wyvern_winters_curse[3].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -996,8 +788,6 @@ function FailSwitchRule.warlock_upheaval_callback(self, ability_name_generalized
 function FailSwitchRule.winter_wyvern_winters_curse_build(self, parent) end
 
 ---Handles the cast check for winter_wyvern_winters_curse.
----
----**In-game check:** answers, gave nothing.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[4].abilities.winter_wyvern_winters_curse:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[4].abilities.winter_wyvern_winters_curse.callback`.
@@ -1012,10 +802,6 @@ function FailSwitchRule.winter_wyvern_winters_curse_callback(self, ability_name_
 
 ---Handles the cast check for wisp_tether_break.
 ---
----**In-game check:** answers, gave `"Early!"`.
----
----It read `unit` from `info`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.wisp_tether_break:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.wisp_tether_break.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -1029,10 +815,6 @@ function FailSwitchRule.wisp_tether_break_callback(self, ability_name_generalize
 
 ---Handles the cast check for witch_doctor_voodoo_restoration.
 ---
----**In-game check:** answers, gave `false`.
----
----It read `ability` from `order`.
----
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.witch_doctor_voodoo_restoration:callback(ability_name_generalized, order, info, ctx)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.witch_doctor_voodoo_restoration.callback`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
@@ -1044,10 +826,6 @@ function FailSwitchRule.wisp_tether_break_callback(self, ability_name_generalize
 function FailSwitchRule.witch_doctor_voodoo_restoration_callback(self, ability_name_generalized, order, info, ctx) end
 
 ---Handles the cast check for witch_doctor_voodoo_switcheroo.
----
----**In-game check:** answers, gave nothing.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.witch_doctor_voodoo_switcheroo:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.witch_doctor_voodoo_switcheroo.callback`.
@@ -1061,10 +839,6 @@ function FailSwitchRule.witch_doctor_voodoo_restoration_callback(self, ability_n
 function FailSwitchRule.witch_doctor_voodoo_switcheroo_callback(self, ability_name_generalized, order, info, ctx, values) end
 
 ---Handles the cast check for zuus_cloud.
----
----**In-game check:** answers, gave `"Ability Not Learned"`.
----
----It read `unit` from `info`.
 ---
 ---Example `_G_FailSwitch.ability_failswitches[7].abilities.zuus_cloud:callback(ability_name_generalized, order, info, ctx, values)`.
 ---Observed as `_G_FailSwitch.ability_failswitches[7].abilities.zuus_cloud.callback`.

@@ -16,8 +16,6 @@ LIB_DAMAGE_PREDICTION.particle_cast_inject_map.elder_titan_echo_stomp_cast_combi
 
 ---Splits combined Echo Stomp damage into physical and magical components.
 ---
----**In-game check:** answers, gave a list of 2.
----
 ---Example `LIB_DAMAGE_PREDICTION.particle_cast_inject_map.elder_titan_echo_stomp_cast_combined.damage.multi(nil, arg2, ability)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.

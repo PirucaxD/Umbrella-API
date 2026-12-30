@@ -6,23 +6,30 @@ G_cursor_caster_condition_functions = {}
 
 ---Checks the cursor-controller condition for Echo Slash.
 ---
----**In-game check:** answers, gave `true`.
----
 ---Example `G_cursor_caster_condition_functions.kez_echo_slash()`.
 ---@return boolean
 function G_cursor_caster_condition_functions.kez_echo_slash() end
 
----A name seen in the game. We never called it, so what it takes and gives is not known.
+---Checks the condition for Reverse Polarity.
+---
+---Example `G_cursor_caster_condition_functions.magnataur_reverse_polarity(...)`.
+---Only the name was recovered.
 ---@param ... any
 ---@return any
 function G_cursor_caster_condition_functions.magnataur_reverse_polarity(...) end
 
----A name seen in the game. We never called it, so what it takes and gives is not known.
+---Checks the condition for Leap.
+---
+---Example `G_cursor_caster_condition_functions.mirana_leap(...)`.
+---Only the name was recovered.
 ---@param ... any
 ---@return any
 function G_cursor_caster_condition_functions.mirana_leap(...) end
 
----A name seen in the game. We never called it, so what it takes and gives is not known.
+---Checks the condition for Heavenly Jump.
+---
+---Example `G_cursor_caster_condition_functions.zuus_heavenly_jump(...)`.
+---Only the name was recovered.
 ---@param ... any
 ---@return any
 function G_cursor_caster_condition_functions.zuus_heavenly_jump(...) end

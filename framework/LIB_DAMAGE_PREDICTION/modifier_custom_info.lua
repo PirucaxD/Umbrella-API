@@ -37,16 +37,12 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_brewmaster_cinder_brew = {}
 
 ---Returns the Cinder Brew ignition timestamp for scheduling ticks.
 ---
----**In-game check:** answers, gave `nil`, asked with `modifier_brewmaster_liquid_courage_passive` in place of its own effect.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_brewmaster_cinder_brew.anchor_fn(mod)`.
 ---@param mod userdata Active modifier.
 ---@return any
 function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_brewmaster_cinder_brew.anchor_fn(mod) end
 
 ---Adjusts Cinder Brew cadence for ignition and effect extensions.
----
----**In-game check:** answers, gave `0.996`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_brewmaster_cinder_brew.interval(target, mod, mod_abil)`.
 ---@param target userdata Target of the operation.
@@ -61,9 +57,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_disruptor_thunder_strike = {
 
 ---Reads Thunder Strike cadence from strike_interval.
 ---
----**In-game check:** right: `strike_interval`, by the values in the game (`2`); the hits came at this pace, each of the 13 times we looked.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_disruptor_thunder_strike.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -96,11 +91,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_jidi_pollen_bag = {}
 
 ---Reads Jidi Pollen Bag tick cadence from damage_interval.
 ---
----**In-game check:** not called: it was not there on the day of the probe, or no object of its class was at hand.
----
----**Not there since 24 December.**
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_jidi_pollen_bag.interval(target, mod, mod_abil)`.
+---Removed from the game on 24 December 2026.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -118,9 +110,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_obsidian_destroyer_astral_im
 
 ---Uses Astral Imprisonment prison duration as the delay before damage.
 ---
----**In-game check:** right: `prison_duration`, by the values in the game (`4`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_obsidian_destroyer_astral_imprisonment_prison.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -133,9 +124,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_pudge_dismember = {}
 
 ---Reads Dismember's m_flTickRate or derives cadence from channel time and tick count.
 ---
----**In-game check:** right: the hits came at this pace, each of the 13 times we looked.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_pudge_dismember.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -148,11 +138,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_queenofpain_shadow_strike = 
 
 ---Reads Shadow Strike cadence from damage_interval.
 ---
----**In-game check:** differs: `2.7` seconds, where `damage_interval` is 3 and two ticks came 3.0 seconds apart.
----
----Use instead: the spell's own `damage_interval`.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_queenofpain_shadow_strike.interval(target, mod, mod_abil)`.
+---Returned 2.7, while `damage_interval` is 3 and the ticks came 3 seconds apart.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -165,9 +152,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_shadow_demon_purge_slow = {}
 
 ---Uses Demonic Purge duration as the delay before final damage.
 ---
----**In-game check:** right: `AbilityDuration`, by the values in the game (`5` for `shadow_demon_demonic_purge`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_shadow_demon_purge_slow.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -180,9 +166,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_shadow_shaman_shackles = {}
 
 ---Reads Shackles cadence from tick_interval.
 ---
----**In-game check:** right: `tick_interval`, by the values in the game (`0.1`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_shadow_shaman_shackles.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -195,9 +180,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_silencer_last_word = {}
 
 ---Uses Last Word's debuff duration as its trigger delay.
 ---
----**In-game check:** right: `debuff_duration`, or one update more, by the values in the game (`4.033`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_silencer_last_word.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -209,8 +193,6 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_silencer_last_word.
 LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_skeleton_king_curse = {}
 
 ---Reads Wraith King's curse delay from curse_delay.
----
----**In-game check:** answers, gave `0.533`, asked with `modifier_skeleton_king_vampiric_spirit_aura` in place of its own effect.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_skeleton_king_curse.interval(target, mod, mod_abil)`.
 ---@param target userdata Target of the operation.
@@ -225,8 +207,6 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_sniper_shrapnel_slow = {}
 
 ---Selects Shrapnel cadence using the fast_tick flag.
 ---
----**In-game check:** answers, gave `1`.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_sniper_shrapnel_slow.interval(target, mod, mod_abil)`.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
@@ -240,9 +220,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_special_mars_spear_burning_t
 
 ---Reads Spear of Mars trail cadence from shard_interval.
 ---
----**In-game check:** right: `shard_interval`, by the values in the game (`0.5`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_special_mars_spear_burning_trail_burn.interval(target, mod)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@return number
@@ -253,8 +232,6 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_special_mars_spear_
 LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_treant_leech_seed = {}
 
 ---Reads Leech Seed cadence from damage_interval.
----
----**In-game check:** answers, gave `0.5`, asked with `modifier_treant_natures_guise` in place of its own effect.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_treant_leech_seed.interval(target, mod, mod_abil)`.
 ---@param target userdata Target of the operation.
@@ -274,9 +251,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_void_spirit_astral_step_debu
 
 ---Uses pop_damage_delay for Astral Step mark detonation.
 ---
----**In-game check:** right: `pop_damage_delay`, by the values in the game (`1.25`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_void_spirit_astral_step_debuff.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -289,9 +265,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_weaver_swarm_debuff = {}
 
 ---Reads The Swarm beetle attack cadence from attack_rate.
 ---
----**In-game check:** right: `attack_rate`, by the values in the game (`0.75` for `weaver_the_swarm`); the hits came at this pace, each of the 13 times we looked.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_weaver_swarm_debuff.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -304,8 +279,6 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_batrider_smoldering_resin_de
 
 ---Predicts pure Smoldering Resin tick damage as a share of attack damage.
 ---
----**In-game check:** answers, gave `38.4`.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_batrider_smoldering_resin_debuff.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -317,9 +290,8 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_batrider_smoldering
 
 ---Calculates Smoldering Resin duration from tick count and interval.
 ---
----**In-game check:** right: `total_ticks` x `tick_rate`, by the values in the game (`2`).
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_batrider_smoldering_resin_debuff.on_attack.duration_kv(source)`.
+---Verified in game.
 ---@param source any
 ---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_batrider_smoldering_resin_debuff.on_attack.duration_kv(source) end
@@ -330,9 +302,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_doom_bringer_infernal_blade_
 
 ---Estimates future Infernal Blade burn ticks from flat and percentage damage.
 ---
----**In-game check:** right: all 12 hits in the game did the damage it said.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_doom_bringer_infernal_blade_burn.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
+---Verified in game.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
@@ -346,8 +317,6 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_doom_bringer_infern
 LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_huskar_burning_spear_debuff.on_attack = {}
 
 ---Estimates burn damage after a new Burning Spear hit using existing stacks.
----
----**In-game check:** answers, gave `31.026`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_huskar_burning_spear_debuff.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
 ---@param _ any Unused argument retained for positional compatibility.
@@ -364,8 +333,6 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_item_hydras_breath_poison.on
 
 ---Predicts Hydra's Breath poison ticks after a hit using a 2.5 percent factor.
 ---
----**In-game check:** answers, gave `37.5`.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_item_hydras_breath_poison.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -381,9 +348,8 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_item_witch_blade_slow.on_att
 
 ---Calculates future Witch Blade ticks from attacker intellect and int_damage_multiplier.
 ---
----**In-game check:** right: the one hit in the game did the damage it said.
----
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_item_witch_blade_slow.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
+---Verified in game.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
@@ -397,8 +363,6 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_item_witch_blade_sl
 LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_kez_katana_bleed.on_attack = {}
 
 ---Converts part of Kez's katana damage to future physical bleed ticks.
----
----**In-game check:** answers, gave `9.264` for `kez_kazurai_katana`.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_kez_katana_bleed.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
 ---@param _ any Unused argument retained for positional compatibility.
@@ -414,8 +378,6 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_kez_katana_bleed.on
 LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_venomancer_poison_sting.on_attack = {}
 
 ---Predicts a new Poison Sting tick using the live modifier or damage property.
----
----**In-game check:** agrees so far, not proven: it said `39`, and the spell has a value `damage` of the same size.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_venomancer_poison_sting.on_attack.custom_damage(nil, attacker, target, source, tick_time)`.
 ---@param _ any Unused argument retained for positional compatibility.

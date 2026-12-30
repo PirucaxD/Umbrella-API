@@ -47,9 +47,8 @@ LIB_DODGES_TABLE.brewmaster_drunken_brawler = {}
 
 ---Selects a defensive Drunken Brawler stance and computes the required number of switches.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.brewmaster_drunken_brawler.custom_usage(dodge, nil, dangerous)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param dangerous ThreatData Threat record for this event.
@@ -61,9 +60,8 @@ LIB_DODGES_TABLE.dawnbreaker_fire_wreath = {}
 
 ---Checks for Shard before considering Starbreaker as a defensive action.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.dawnbreaker_fire_wreath.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -76,9 +74,8 @@ LIB_DODGES_TABLE.ember_spirit_activate_fire_remnant = {}
 
 ---Looks for a living, distant Fire Remnant owned by Ember Spirit while the timer is active.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.ember_spirit_activate_fire_remnant.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -87,9 +84,8 @@ function LIB_DODGES_TABLE.ember_spirit_activate_fire_remnant.custom_check(dodge,
 
 ---Selects an owned Fire Remnant position to travel to.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.ember_spirit_activate_fire_remnant.custom_position(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -101,9 +97,8 @@ LIB_DODGES_TABLE.ember_spirit_sleight_of_fist = {}
 
 ---Selects a Sleight of Fist point from available enemies, cast range, and radius.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.ember_spirit_sleight_of_fist.custom_position(dodge, dangerous)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return any
@@ -115,9 +110,8 @@ LIB_DODGES_TABLE.huskar_berserkers_blood = {}
 
 ---Classifies Berserker's Blood as an active no-target ability with Shard and passive otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.huskar_berserkers_blood.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.huskar_berserkers_blood.custom_behavior(ability) end
@@ -128,9 +122,8 @@ LIB_DODGES_TABLE.invoker_ghost_walk = {}
 
 ---Checks silence, mana, and Ghost Walk readiness, including Quas, Wex, and Invoke when hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.invoker_ghost_walk.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -139,9 +132,8 @@ function LIB_DODGES_TABLE.invoker_ghost_walk.custom_check(dodge, _, arg3) end
 
 ---Prepares and casts Ghost Walk, invoking it first when needed.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.invoker_ghost_walk.custom_usage(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 function LIB_DODGES_TABLE.invoker_ghost_walk.custom_usage(dodge, _) end
@@ -152,9 +144,8 @@ LIB_DODGES_TABLE.item_armlet = {}
 
 ---Rejects Armlet use while Doom or Ice Blast is active.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_armlet.custom_check(nil, arg2, target)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param target userdata Target of the operation.
@@ -167,9 +158,8 @@ LIB_DODGES_TABLE.item_black_king_bar = {}
 
 ---Checks Aegis, Reincarnation readiness, and the configured minimum number of nearby enemies.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_black_king_bar.custom_check(nil, arg2, target)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param target userdata Target of the operation.
@@ -182,9 +172,8 @@ LIB_DODGES_TABLE.item_bottle = {}
 
 ---Tests whether Bottle contains an Illusion rune.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_bottle.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -197,9 +186,8 @@ LIB_DODGES_TABLE.item_crimson_guard = {}
 
 ---Checks for the modifier that prevents Crimson Guard from stacking.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_crimson_guard.custom_check(nil, arg2, target)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param target userdata Target of the operation.
@@ -212,9 +200,8 @@ LIB_DODGES_TABLE.item_cyclone = {}
 
 ---Combines the eul_in_bkb setting with the unit's debuff immunity state.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_cyclone.custom_check(nil, arg2, target)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param target userdata Target of the operation.
@@ -227,9 +214,8 @@ LIB_DODGES_TABLE.item_harpoon = {}
 
 ---Submits a Harpoon order of type CAST_TARGET_TREE.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_harpoon.custom_usage(dodge, target)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param target userdata Target of the operation.
 function LIB_DODGES_TABLE.item_harpoon.custom_usage(dodge, target) end
@@ -240,9 +226,8 @@ LIB_DODGES_TABLE.item_smoke_of_deceit = {}
 
 ---Checks that no enemy hero is inside the Smoke of Deceit reveal radius.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_smoke_of_deceit.custom_check(dodge, nil, target)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param target userdata Target of the operation.
@@ -255,9 +240,8 @@ LIB_DODGES_TABLE.item_wind_waker = {}
 
 ---Checks debuff immunity and the eul_in_bkb setting for Wind Waker.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.item_wind_waker.custom_check(nil, arg2, target)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param target userdata Target of the operation.
@@ -270,18 +254,16 @@ LIB_DODGES_TABLE.kez_falcon_rush = {}
 
 ---Checks silence, mana, and the option to switch stances if Falcon Rush is hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_falcon_rush.custom_check(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return boolean
 function LIB_DODGES_TABLE.kez_falcon_rush.custom_check(dodge) end
 
 ---Passes a no-target Falcon Rush order to Kez's shared handler.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_falcon_rush.custom_usage(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -293,18 +275,16 @@ LIB_DODGES_TABLE.kez_grappling_claw = {}
 
 ---Checks silence, mana, and the option to switch stances if Grappling Claw is hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_grappling_claw.custom_check(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return boolean
 function LIB_DODGES_TABLE.kez_grappling_claw.custom_check(dodge) end
 
 ---Passes a tree-targeted Grappling Claw order to Kez's shared handler.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_grappling_claw.custom_usage(dodge, target)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param target userdata Target of the operation.
 function LIB_DODGES_TABLE.kez_grappling_claw.custom_usage(dodge, target) end
@@ -315,27 +295,24 @@ LIB_DODGES_TABLE.kez_raptor_dance = {}
 
 ---Triples the base cast point when Raptor Dance is hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_raptor_dance.custom_base_cp(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return any
 function LIB_DODGES_TABLE.kez_raptor_dance.custom_base_cp(dodge) end
 
 ---Checks silence, mana, and the option to switch stances if Raptor Dance is hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_raptor_dance.custom_check(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return boolean
 function LIB_DODGES_TABLE.kez_raptor_dance.custom_check(dodge) end
 
 ---Passes a no-target Raptor Dance order to Kez's shared handler.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_raptor_dance.custom_usage(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -347,18 +324,16 @@ LIB_DODGES_TABLE.kez_ravens_veil = {}
 
 ---Checks silence, mana, and the option to switch stances if Raven's Veil is hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_ravens_veil.custom_check(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return boolean
 function LIB_DODGES_TABLE.kez_ravens_veil.custom_check(dodge) end
 
 ---Passes a no-target Raven's Veil order to Kez's shared handler.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_ravens_veil.custom_usage(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -370,18 +345,16 @@ LIB_DODGES_TABLE.kez_shodo_sai = {}
 
 ---Checks silence, mana, and the option to switch stances if Shodo Sai is hidden.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_shodo_sai.custom_check(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return boolean
 function LIB_DODGES_TABLE.kez_shodo_sai.custom_check(dodge) end
 
 ---Uses the projectile's current position or the threat source's location to aim Shodo Sai.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_shodo_sai.custom_position(nil, dangerous)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return any
@@ -389,9 +362,8 @@ function LIB_DODGES_TABLE.kez_shodo_sai.custom_position(_, dangerous) end
 
 ---Passes a position-targeted Shodo Sai order to Kez's shared handler.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.kez_shodo_sai.custom_usage(dodge, dodge_target, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param dodge_target any
 ---@param _ any Unused argument retained for positional compatibility.
@@ -403,9 +375,8 @@ LIB_DODGES_TABLE.legion_commander_press_the_attack = {}
 
 ---Lists only basic dispel for Press the Attack until the relevant talent is learned.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.legion_commander_press_the_attack.custom_properties(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return table
 function LIB_DODGES_TABLE.legion_commander_press_the_attack.custom_properties(dodge) end
@@ -416,9 +387,8 @@ LIB_DODGES_TABLE.life_stealer_infest = {}
 
 ---Selects an Infest host from units on either team in range, accounting for Scepter.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.life_stealer_infest.custom_usetarget(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -430,9 +400,8 @@ LIB_DODGES_TABLE.lion_mana_drain = {}
 
 ---Checks for Shard before using Mana Drain defensively.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.lion_mana_drain.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -441,9 +410,8 @@ function LIB_DODGES_TABLE.lion_mana_drain.custom_check(dodge, _, arg3) end
 
 ---Selects the closest eligible living enemy within Mana Drain range.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.lion_mana_drain.custom_usetarget(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -455,9 +423,8 @@ LIB_DODGES_TABLE.monkey_king_transfiguration = {}
 
 ---Checks for modifier_monkey_king_fur_army_bonus_damage on the caster.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.monkey_king_transfiguration.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -466,9 +433,8 @@ function LIB_DODGES_TABLE.monkey_king_transfiguration.custom_check(dodge, _, arg
 
 ---Selects a Monkey King soldier's position based on the time needed to turn toward it.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.monkey_king_transfiguration.custom_position(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return Vector
@@ -480,18 +446,16 @@ LIB_DODGES_TABLE.phantom_lancer_juxtapose = {}
 
 ---Classifies Juxtapose as an active no-target ability with Shard and passive otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.phantom_lancer_juxtapose.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.phantom_lancer_juxtapose.custom_behavior(ability) end
 
 ---Allows defensive Juxtapose use only with Shard.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.phantom_lancer_juxtapose.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -504,9 +468,8 @@ LIB_DODGES_TABLE.phoenix_supernova = {}
 
 ---Uses unit targeting for Supernova with Scepter and no targeting otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.phoenix_supernova.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.phoenix_supernova.custom_behavior(ability) end
@@ -517,9 +480,8 @@ LIB_DODGES_TABLE.ringmaster_tame_the_beasts = {}
 
 ---Checks whether has_debuff_immunity is enabled for Tame the Beasts.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.ringmaster_tame_the_beasts.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -532,18 +494,16 @@ LIB_DODGES_TABLE.shredder_reactive_armor = {}
 
 ---Classifies Reactive Armor as an active no-target ability with Scepter and passive otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.shredder_reactive_armor.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.shredder_reactive_armor.custom_behavior(ability) end
 
 ---Checks for Scepter before activating Reactive Armor.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.shredder_reactive_armor.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -556,18 +516,16 @@ LIB_DODGES_TABLE.spectre_dispersion = {}
 
 ---Classifies Dispersion as an active no-target ability with Shard and passive otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.spectre_dispersion.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.spectre_dispersion.custom_behavior(ability) end
 
 ---Checks for Shard before activating Dispersion.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.spectre_dispersion.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -580,9 +538,8 @@ LIB_DODGES_TABLE.spirit_breaker_bulldoze = {}
 
 ---For Bulldoze without a barrier, lists status resistance and use before a disable or silence.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.spirit_breaker_bulldoze.custom_properties(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return table
 function LIB_DODGES_TABLE.spirit_breaker_bulldoze.custom_properties(dodge) end
@@ -593,9 +550,8 @@ LIB_DODGES_TABLE.sven_warcry = {}
 
 ---Marks Warcry without Shard as dispellable physical damage absorption.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.sven_warcry.custom_properties(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return table
 function LIB_DODGES_TABLE.sven_warcry.custom_properties(dodge) end
@@ -606,9 +562,8 @@ LIB_DODGES_TABLE.templar_assassin_refraction = {}
 
 ---When Refraction lacks a dispel, lists pure damage absorption and use before a disable or silence.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.templar_assassin_refraction.custom_properties(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return table
 function LIB_DODGES_TABLE.templar_assassin_refraction.custom_properties(dodge) end
@@ -619,9 +574,8 @@ LIB_DODGES_TABLE.troll_warlord_battle_trance = {}
 
 ---Always classifies Battle Trance as a no-target ability.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.troll_warlord_battle_trance.custom_behavior(nil)`.
+---Not available to a user script.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
 function LIB_DODGES_TABLE.troll_warlord_battle_trance.custom_behavior(_) end
@@ -632,9 +586,8 @@ LIB_DODGES_TABLE.tusk_snowball = {}
 
 ---Selects the closest eligible living enemy within Snowball range.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.tusk_snowball.custom_usetarget(dodge, nil)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return any
@@ -646,18 +599,16 @@ LIB_DODGES_TABLE.undying_tombstone = {}
 
 ---Uses unit targeting for Tombstone with Shard and point targeting otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.undying_tombstone.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.undying_tombstone.custom_behavior(ability) end
 
 ---Allows defensive Tombstone use with Shard.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.undying_tombstone.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -670,18 +621,16 @@ LIB_DODGES_TABLE.visage_gravekeepers_cloak = {}
 
 ---Classifies Gravekeeper's Cloak as an active no-target ability with Shard and passive otherwise.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.visage_gravekeepers_cloak.custom_behavior(ability)`.
+---Not available to a user script.
 ---@param ability userdata Ability handle.
 ---@return any
 function LIB_DODGES_TABLE.visage_gravekeepers_cloak.custom_behavior(ability) end
 
 ---Checks for Shard before activating Gravekeeper's Cloak.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.visage_gravekeepers_cloak.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -694,9 +643,8 @@ LIB_DODGES_TABLE.visage_silent_as_the_grave = {}
 
 ---Checks for Scepter before using Silent as the Grave.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.visage_silent_as_the_grave.custom_check(dodge, nil, arg3)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -709,18 +657,16 @@ LIB_DODGES_TABLE.windrunner_windrun = {}
 
 ---Returns a zero base cast point for Windrun.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.windrunner_windrun.custom_base_cp()`.
+---Not available to a user script.
 ---@return number
 function LIB_DODGES_TABLE.windrunner_windrun.custom_base_cp() end
 
 ---Until the undispellable talent is learned, marks Windrun as dispellable and usable before a disable or
 ---silence.
 ---
----**In-game check:** not found in the game: a user script can not reach its library.
----
 ---Example `LIB_DODGES_TABLE.windrunner_windrun.custom_properties(dodge)`.
+---Not available to a user script.
 ---@param dodge DodgeData Candidate defensive action.
 ---@return table
 function LIB_DODGES_TABLE.windrunner_windrun.custom_properties(dodge) end
