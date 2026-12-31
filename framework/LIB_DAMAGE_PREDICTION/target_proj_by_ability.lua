@@ -20,8 +20,8 @@ LIB_DAMAGE_PREDICTION.target_proj_by_ability.huskar_life_break = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param arg6 any Positional argument. The original name is unavailable or repeated.
----@return any
----@return any
+---@return number
+---@return number
 function LIB_DAMAGE_PREDICTION.target_proj_by_ability.huskar_life_break.custom_damage(_, attacker, target, ability, arg5, arg6) end
 
 ---Damage prediction rules for luna_moon_glaive.
@@ -37,6 +37,6 @@ LIB_DAMAGE_PREDICTION.target_proj_by_ability.luna_moon_glaive = {}
 ---@param ability userdata Ability handle.
 ---@param projectile any
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function LIB_DAMAGE_PREDICTION.target_proj_by_ability.luna_moon_glaive.custom_damage(dp, attacker, target, ability, projectile, time) end

@@ -9,7 +9,7 @@ XHelpers.XPanorama = {}
 ---Example `XHelpers.XPanorama:EmitSound(sound)`.
 ---@param self XHelpers.XPanorama Receiver supplied automatically by the colon call syntax.
 ---@param sound any
----@return any
+---@return boolean
 function XHelpers.XPanorama.EmitSound(self, sound) end
 
 ---Finds Panorama panels by one path or a list of paths, returning a table.

@@ -13,14 +13,14 @@ Overwolf.TopPanelFactory = {}
 ---Creates a translated title for the statistics window.
 ---
 ---Example `Overwolf.TopPanelFactory.CreateTitle()`.
----@return any
+---@return table
 function Overwolf.TopPanelFactory.CreateTitle() end
 
 ---Assembles the top panel title, buttons, and selectors.
 ---
 ---Example `Overwolf.TopPanelFactory.CreateTopPanel(cheat)`.
 ---@param cheat any
----@return any
+---@return table
 function Overwolf.TopPanelFactory.CreateTopPanel(cheat) end
 
 ---The Button subtable of Overwolf.TopPanelFactory.

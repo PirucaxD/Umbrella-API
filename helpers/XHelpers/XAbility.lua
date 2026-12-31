@@ -59,7 +59,7 @@ function XHelpers.XAbility.Cast(self, ability, target, queue, showeffects, pusht
 ---@param ability userdata Ability handle.
 ---@param callback function Callback function.
 ---@param context any
----@return any
+---@return string|nil
 function XHelpers.XAbility.Craft(self, ability, callback, context) end
 
 ---Checks whether status resistance is ignored when calculating disable duration.
@@ -83,7 +83,7 @@ function XHelpers.XAbility.ExecuteAbility(self, ability, is_quickcast, caster) e
 ---Resolves the area radius, falling back to the current level's aoe value.
 ---
 ---Example `XHelpers.XAbility:GetAOERadius(ability, ctx)`.
----Returned 0 for 284 abilities that have such a value.
+---Returned 0 for 331 abilities that have such a value.
 ---Returns NaN for Ice Blast.
 ---Try `XHelpers.XAbility:GetRadius` first.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
@@ -107,6 +107,7 @@ function XHelpers.XAbility.GetBashDuration(self, ability, ctx) end
 ---
 ---Example `XHelpers.XAbility:GetChargeRestoreTime(ability, level)`.
 ---Verified in game.
+---Returns 0 for charges that come with an upgrade, such as Radiant Bind with Aghanim's Scepter.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param level? integer Level used for the lookup.
@@ -172,7 +173,7 @@ function XHelpers.XAbility.GetEffectiveCooldown(self, ability) end
 ---
 ---Example `XHelpers.XAbility:GetEndWidth(ability, ctx)`.
 ---Verified in game.
----Returned 0 for 16 abilities that have such a value.
+---Returned 0 for 26 abilities that have such a value.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -192,7 +193,7 @@ function XHelpers.XAbility.GetEnemyDispelType(self, ability, ctx) end
 ---
 ---Example `XHelpers.XAbility:GetFearDuration(ability, ctx)`.
 ---Verified in game.
----Returned 0 for 2 abilities that have such a value.
+---Returned 0 for 3 abilities that have such a value.
 ---Also covers Wheel of Wonder and the pull of Aether Remnant.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
@@ -224,7 +225,7 @@ function XHelpers.XAbility.GetImmunityType(self, ability) end
 ---Returns the delay before the effect triggers, or zero if unspecified.
 ---
 ---Example `XHelpers.XAbility:GetImpactDelay(ability, ctx)`.
----Returned 0 for 53 abilities that have such a value.
+---Returned 0 for 58 abilities that have such a value.
 ---Returns 4 seconds for Cold Feet, the time until it freezes.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
@@ -235,7 +236,7 @@ function XHelpers.XAbility.GetImpactDelay(self, ability, ctx) end
 ---Returns linear projectile acceleration, defaulting to zero.
 ---
 ---Example `XHelpers.XAbility:GetLinearProjectileAcceleration(ability, ctx)`.
----Returned 0 for 14 abilities that have such a value.
+---Returned 0 for 16 abilities that have such a value.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -255,7 +256,7 @@ function XHelpers.XAbility.GetLinearProjectileLength(self, ability, ctx) end
 ---Returns linear projectile speed, defaulting to zero.
 ---
 ---Example `XHelpers.XAbility:GetLinearProjectileSpeed(ability, ctx)`.
----Returned 0 for 63 abilities that have such a value.
+---Returned 0 for 78 abilities that have such a value.
 ---Returns fixed speeds for a few abilities, such as 2500 for Concussive Grenade.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
@@ -310,6 +311,7 @@ function XHelpers.XAbility.GetNormalizedOrderTargets(self, order, last_seen, fil
 ---Returns the absolute magnitude of the on-hit slow.
 ---
 ---Example `XHelpers.XAbility:GetOnAttackSlow(ability, ctx)`.
+---Returns the slow as a positive number, such as 30 for a `bonus_movespeed` of -30.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -349,8 +351,9 @@ function XHelpers.XAbility.GetProjectileHitTargetTime(self, ability, target, ctx
 ---Resolves the effect radius, falling back to the current level's radius value.
 ---
 ---Example `XHelpers.XAbility:GetRadius(ability, ctx)`.
----Returned 0 for 188 abilities that have such a value.
+---Returned 0 for 210 abilities that have such a value.
 ---Returns -1 for global abilities such as Thundergod's Wrath.
+---Includes radii from related abilities, such as Aftershock for Enchant Totem.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -360,7 +363,6 @@ function XHelpers.XAbility.GetRadius(self, ability, ctx) end
 ---Returns root duration, defaulting to zero.
 ---
 ---Example `XHelpers.XAbility:GetRootDuration(ability, ctx)`.
----Verified in game.
 ---Returned 0 for 4 abilities that have such a value.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
@@ -371,7 +373,7 @@ function XHelpers.XAbility.GetRootDuration(self, ability, ctx) end
 ---Returns silence duration, defaulting to zero.
 ---
 ---Example `XHelpers.XAbility:GetSilenceDuration(ability, ctx)`.
----Returned 0 for 3 abilities that have such a value.
+---Returned 0 for 5 abilities that have such a value.
 ---Returns NaN for `templar_assassin_trap` and `templar_assassin_trap_teleport`.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
@@ -383,7 +385,7 @@ function XHelpers.XAbility.GetSilenceDuration(self, ability, ctx) end
 ---
 ---Example `XHelpers.XAbility:GetStartWidth(ability, ctx)`.
 ---Verified in game.
----Returned 0 for 16 abilities that have such a value.
+---Returned 0 for 26 abilities that have such a value.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -393,7 +395,8 @@ function XHelpers.XAbility.GetStartWidth(self, ability, ctx) end
 ---Returns stun duration under the supplied conditions, or zero if absent.
 ---
 ---Example `XHelpers.XAbility:GetStunDuration(ability, ctx)`.
----Returned 0 for 22 abilities that have such a value.
+---Returned 0 for 29 abilities that have such a value.
+---Includes stuns from related abilities, such as Aftershock for Enchant Totem.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -424,7 +427,7 @@ function XHelpers.XAbility.GetTimeToMove(self, ability, position, ctx) end
 ---
 ---Example `XHelpers.XAbility:GetTrackingProjectileAcceleration(ability, ctx)`.
 ---Verified in game.
----Returned 0 for 14 abilities that have such a value.
+---Returned 0 for 16 abilities that have such a value.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -434,8 +437,8 @@ function XHelpers.XAbility.GetTrackingProjectileAcceleration(self, ability, ctx)
 ---Returns tracking projectile speed, defaulting to zero.
 ---
 ---Example `XHelpers.XAbility:GetTrackingProjectileSpeed(ability, ctx)`.
----Returned 0 for 68 abilities that have such a value.
----Returns fixed speeds for Death Seeker, Gungir and Rod of Atos.
+---Returned 0 for 85 abilities that have such a value.
+---Returns fixed speeds for Death Seeker, Gungir, Rod of Atos and Warp Grenade.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability userdata Ability handle.
 ---@param ctx? table Context supplied by the caller.
@@ -683,6 +686,7 @@ function XHelpers.XAbility.RGetBashRequirements(self, ability_name) end
 ---
 ---Example `XHelpers.XAbility:RGetChargeRestoreTime(ability_name, caster, level)`.
 ---Verified in game.
+---Returns 0 for charges that come with an upgrade, such as Radiant Bind with Aghanim's Scepter.
 ---@param self XHelpers.XAbility Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param caster userdata Unit that uses the ability.

@@ -18,7 +18,7 @@ function NEW_UI_LIB.add_item_to_list(table_name, pos, item) end
 ---Example `NEW_UI_LIB.create_tab(is_hero)`.
 ---@param is_hero boolean
 ---@param ... any
----@return any
+---@return table
 function NEW_UI_LIB.create_tab(is_hero, ...) end
 
 ---Replaces the first matching queued item definition, removing it if the replacement is nil.
@@ -35,7 +35,7 @@ function NEW_UI_LIB.edit_item_in_list(table_name, item_name, new_item_array) end
 ---@param main_section any
 ---@param disable_link_to any
 ---@return table
----@return any
+---@return table
 function NEW_UI_LIB.get_default_items(main_section, disable_link_to) end
 
 ---Creates item and ability dispel lists and their availability conditions.
@@ -54,7 +54,7 @@ function NEW_UI_LIB.get_dispel_lists(group, disable_func, is_ally_dispel, is_str
 ---@param ui_ref any
 ---@param group_array table
 ---@param gear_ref any
----@return any
+---@return table
 function NEW_UI_LIB.get_element(ui_ref, group_array, gear_ref) end
 
 ---Creates a group object with a metatable and adds it to the group list.

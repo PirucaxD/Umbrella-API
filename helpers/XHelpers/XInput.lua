@@ -52,7 +52,7 @@ function XHelpers.XInput.GetInventoryQuickcastKeybind(self, slot) end
 ---@param self XHelpers.XInput Receiver supplied automatically by the colon call syntax.
 ---@param item_name string Internal item name.
 ---@param default any Fallback or initial value.
----@return any
+---@return number
 function XHelpers.XInput.GetItemQuickcastMode(self, item_name, default) end
 
 ---Observed in the game, not documented yet.
@@ -68,7 +68,7 @@ function XHelpers.XInput.GetItemsQuickcastMode(self, ...) end
 ---
 ---Example `XHelpers.XInput:GetQuickcastMode()`.
 ---@param self XHelpers.XInput Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function XHelpers.XInput.GetQuickcastMode(self) end
 
 ---Observed in the game, not documented yet.
@@ -107,5 +107,5 @@ function XHelpers.XInput.IsShiftDown(self) end
 ---
 ---Example `XHelpers.XInput.KeybindFromButtonCode(code)`.
 ---@param code any
----@return any
+---@return string
 function XHelpers.XInput.KeybindFromButtonCode(code) end

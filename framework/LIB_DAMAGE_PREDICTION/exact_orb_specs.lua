@@ -64,7 +64,7 @@ LIB_DAMAGE_PREDICTION.exact_orb_specs.enchantress_impetus = {}
 ---@param self LIB_DAMAGE_PREDICTION.exact_orb_specs.enchantress_impetus Receiver supplied automatically by the colon call syntax.
 ---@param _attacker any
 ---@param imp any
----@return any
+---@return boolean
 function LIB_DAMAGE_PREDICTION.exact_orb_specs.enchantress_impetus.prospective(self, _attacker, imp) end
 
 ---Damage prediction rules for obsidian_destroyer_arcane_orb.

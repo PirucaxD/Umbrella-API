@@ -56,6 +56,7 @@ function LaneGroupsManager.dbg(self) end
 ---
 ---Example `LaneGroupsManager:get_group_by_creep(arg2)`.
 ---Only the positional arity was recovered.
+---Returns nil for a creep that a demo game command has spawned.
 ---@param self LaneGroupsManager Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Unit handle.
 ---@return table|nil
@@ -65,7 +66,8 @@ function LaneGroupsManager.get_group_by_creep(self, arg2) end
 ---
 ---Example `LaneGroupsManager:get_group_by_index(index)`.
 ---Parameter names are inferred from a matching debug record.
----Returned nil or a different group in a few percent of the calls.
+---Returns nil for a group of type 1 or 2.
+---Returned a different group in about 3 percent of the calls.
 ---@param self LaneGroupsManager Receiver supplied automatically by the colon call syntax.
 ---@param index integer Value of LaneGroup.index.
 ---@return table|nil

@@ -36,7 +36,7 @@ function __XKeyValuesComments.EndOfLineComment(self, end_of_line_comment) end
 ---Example `__XKeyValuesComments:GetComments()`.
 ---Verified in game.
 ---@param self __XKeyValuesComments Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function __XKeyValuesComments.GetComments(self) end
 
 ---Checks for at least one stored comment.

@@ -9,7 +9,7 @@ Overwolf.Utility = {}
 ---Example `Overwolf.Utility.ClampScreenCoords(pos)`.
 ---Verified in game.
 ---@param pos Vec2
----@return any
+---@return Vec2
 function Overwolf.Utility.ClampScreenCoords(pos) end
 
 ---Writes a Debug message only when diagnostic logging is enabled.
@@ -30,7 +30,7 @@ function Overwolf.Utility.Debug(msg, ...) end
 ---@param VerticalAlign any
 ---@param color Color Drawing color.
 ---@return Vec2
----@return any
+---@return Vec2
 function Overwolf.Utility.DrawImageAlign(pos, size, imageHandle, imageSize, HorizonalAlign, VerticalAlign, color) end
 
 ---Rotates texture vertices and draws the resulting polygon.
@@ -85,7 +85,7 @@ function Overwolf.Utility.DrawTextAlignWithBg(font, pos, size, text, HorizonalAl
 ---@param pos Vec2
 ---@param size any
 ---@param win any
----@return any
+---@return number
 function Overwolf.Utility.DrawWinBorder(pos, size, win) end
 
 ---Passes the supplied string to os.execute to run an external command.
@@ -114,7 +114,7 @@ function Overwolf.Utility.FormatTime(time) end
 ---Example `Overwolf.Utility.GetDisplayHeroName(hero_id)`.
 ---Verified in game.
 ---@param hero_id integer
----@return any
+---@return string
 function Overwolf.Utility.GetDisplayHeroName(hero_id) end
 
 ---Looks up a numeric hero ID by internal name, returning 0 on a miss.
@@ -122,14 +122,14 @@ function Overwolf.Utility.GetDisplayHeroName(hero_id) end
 ---Example `Overwolf.Utility.GetHeroID(hero_name)`.
 ---Verified in game.
 ---@param hero_name string Internal hero name.
----@return any
+---@return number
 function Overwolf.Utility.GetHeroID(hero_name) end
 
 ---Loads and caches a hero image with a placeholder icon for empty records.
 ---
 ---Example `Overwolf.Utility.GetHeroImage(heroName)`.
 ---@param heroName any
----@return any
+---@return table
 function Overwolf.Utility.GetHeroImage(heroName) end
 
 ---Returns the internal hero name by ID or Unknown.
@@ -137,7 +137,7 @@ function Overwolf.Utility.GetHeroImage(heroName) end
 ---Example `Overwolf.Utility.GetHeroName(hero_id)`.
 ---Verified in game.
 ---@param hero_id integer
----@return any
+---@return string
 function Overwolf.Utility.GetHeroName(hero_id) end
 
 ---Maps a key code to its label, prefixing unknown codes with unk.
@@ -152,14 +152,14 @@ function Overwolf.Utility.GetKeyName(key) end
 ---
 ---Example `Overwolf.Utility.GetNoteIconAndColor(rate)`.
 ---@param rate any
----@return any
+---@return string
 function Overwolf.Utility.GetNoteIconAndColor(rate) end
 
 ---Uses the loss color at 45% wins or less, the win color at 55% or more, and a neutral color in between.
 ---
 ---Example `Overwolf.Utility.GetWinrateColor(percent)`.
 ---@param percent number
----@return any
+---@return Color
 function Overwolf.Utility.GetWinrateColor(percent) end
 
 ---Checks the left mouse button and rate-limits repeat clicks using clickDelay.
@@ -186,7 +186,7 @@ function Overwolf.Utility.OpenLink(link) end
 ---Checks whether settings or hotkey assignment currently capture input.
 ---
 ---Example `Overwolf.Utility.OptionsInputCaptured()`.
----@return any
+---@return boolean
 function Overwolf.Utility.OptionsInputCaptured() end
 
 ---Reads the entire file, returning an empty string if it cannot be opened.
@@ -225,7 +225,7 @@ function Overwolf.Utility.ShortenString(font, text, w) end
 ---Example `Overwolf.Utility.Slice(str, divider)`.
 ---@param str string Input string.
 ---@param divider any
----@return any
+---@return string
 function Overwolf.Utility.Slice(str, divider) end
 
 ---Splits a string using the delimiter pattern and returns an array of fragments.
@@ -234,7 +234,7 @@ function Overwolf.Utility.Slice(str, divider) end
 ---Verified in game.
 ---@param str string Input string.
 ---@param pat any
----@return any
+---@return table
 function Overwolf.Utility.Split(str, pat) end
 
 ---Converts a timestamp to a date or short relative time description.
@@ -248,7 +248,7 @@ function Overwolf.Utility.TimeToDate(time) end
 ---
 ---Example `Overwolf.Utility.Translate(key)`.
 ---@param key any
----@return any
+---@return string
 function Overwolf.Utility.Translate(key) end
 
 ---Opens the file in overwrite mode and writes the supplied text.

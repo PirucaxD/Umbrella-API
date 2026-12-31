@@ -251,7 +251,7 @@ function LIB_HEROES_DATA.helpers.find_best_point(my_pos, my_team, target, radius
 ---@return any
 function LIB_HEROES_DATA.helpers.find_box_point(spot, start_pos, end_pos) end
 
----Solves the line-circle intersection and returns nil on a miss.
+---Returns a point where a line meets a circle, or nil when the line passes it by.
 ---
 ---Example `LIB_HEROES_DATA.helpers.find_intersection_ray_to_circle(rayStart, rayDirection, sphereCenter, sphereRadius)`.
 ---Removed from the game on 24 December 2026.
@@ -322,7 +322,8 @@ function LIB_HEROES_DATA.helpers.get_combo_units(additional_units, only_creeps) 
 ---
 ---Example `LIB_HEROES_DATA.helpers.get_move_speed(ent, ignore_run_check, ignore_river_bonus)`.
 ---Removed from the game on 24 December 2026.
----Use `NPC.GetMoveSpeed` instead.
+---Assumes a base speed of 140 for a hexed hero, whoever cast the hex.
+---Use `NPC.GetMoveSpeed` instead, which ignores a hex.
 ---@param ent userdata Entity under consideration.
 ---@param ignore_run_check? boolean
 ---@param ignore_river_bonus? boolean

@@ -21,5 +21,5 @@ function XHelpers.XLazyTable.new(self, template) end
 ---@param lt any
 ---@param key any
 ---@param value any
----@return any
+---@return table
 function XHelpers.XLazyTable.set(self, lt, key, value) end

@@ -29,7 +29,7 @@ Overwolf.Models.HeroData = {}
 ---Example `Overwolf.Models.HeroData:Create(hero_id)`.
 ---@param self Overwolf.Models.HeroData Receiver supplied automatically by the colon call syntax.
 ---@param hero_id integer
----@return any
+---@return table
 function Overwolf.Models.HeroData.Create(self, hero_id) end
 
 ---The PlayerData subtable of Overwolf.Models.
@@ -127,5 +127,5 @@ Overwolf.Models.RecentMatch = {}
 ---Example `Overwolf.Models.RecentMatch:Create(match)`.
 ---@param self Overwolf.Models.RecentMatch Receiver supplied automatically by the colon call syntax.
 ---@param match any
----@return any
+---@return table
 function Overwolf.Models.RecentMatch.Create(self, match) end

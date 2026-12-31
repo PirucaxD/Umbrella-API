@@ -85,7 +85,7 @@ LIB_DAMAGE_PREDICTION.aura_event_dots.dark_willow_bedlam = {}
 ---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.dark_willow_bedlam.host_fallback_radius_kv(ability) end
 
----Limits Bedlam host displacement to 800 units, while roaming_radius is 200.
+---Caps the movement it assumes for Bedlam's host at 800 units, although roaming_radius is 200.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.dark_willow_bedlam.host_move_cap(ability)`.
 ---@param ability userdata Ability handle.
@@ -177,6 +177,7 @@ function LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.
 ---Estimates a target's share of Homing Missile barrage damage among nearby units.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.gyrocopter_homing_rocket_barrage.raw_damage_fn(ability, attacker, target, host, mod)`.
+---Returns a share of rocket_damage, although every rocket hits the target for the full value.
 ---@param ability userdata Ability handle.
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
@@ -215,7 +216,7 @@ function LIB_DAMAGE_PREDICTION.aura_event_dots.juggernaut_omni_slash.interval_kv
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.juggernaut_omni_slash.radius_kv(ability)`.
 ---Verified in game.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.juggernaut_omni_slash.radius_kv(ability) end
 
 ---Calculates raw Omnislash hit damage including the ability bonus.
@@ -410,7 +411,7 @@ LIB_DAMAGE_PREDICTION.aura_event_dots.razor_eye_of_the_storm = {}
 ---Example `LIB_DAMAGE_PREDICTION.aura_event_dots.razor_eye_of_the_storm.interval_kv(ability)`.
 ---Verified in game.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.aura_event_dots.razor_eye_of_the_storm.interval_kv(ability) end
 
 ---Returns raw damage per Eye of the Storm strike.

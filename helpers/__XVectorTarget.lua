@@ -10,7 +10,7 @@ __XVectorTarget = {}
 ---Verified in game.
 ---@param self __XVectorTarget Receiver supplied automatically by the colon call syntax.
 ---@param auto any
----@return any
+---@return boolean
 function __XVectorTarget.Auto(self, auto) end
 
 ---Gets or changes the indicator color and updates its particle control point.
@@ -52,7 +52,7 @@ function __XVectorTarget.Destroyed(self) end
 ---Verified in game.
 ---@param self __XVectorTarget Receiver supplied automatically by the colon call syntax.
 ---@param end_position any
----@return any
+---@return Vector
 function __XVectorTarget.EndPosition(self, end_position) end
 
 ---Gets or sets the end width, defaulting to -1.
@@ -87,7 +87,7 @@ function __XVectorTarget.MaxLength(self, max_length) end
 ---Example `__XVectorTarget:NormalizedEndPosition()`.
 ---Verified in game.
 ---@param self __XVectorTarget Receiver supplied automatically by the colon call syntax.
----@return any
+---@return Vector
 function __XVectorTarget.NormalizedEndPosition(self) end
 
 ---Registers the callback that Destroy invokes before releasing the indicator.

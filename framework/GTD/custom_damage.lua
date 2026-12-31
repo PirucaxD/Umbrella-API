@@ -124,6 +124,18 @@ function GTD.custom_damage.bristleback_quill_spray(...) end
 ---@return any
 function GTD.custom_damage.centaur_double_edge(...) end
 
+---Calculates the damage of one Armageddon hit from the attack damage of the caster.
+---
+---Example `GTD.custom_damage.chaos_knight_armageddon(caster_data, ent, name, ability)`.
+---Verified in game.
+---Returns the minimum damage before armor.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.chaos_knight_armageddon(caster_data, ent, name, ability) end
+
 ---Handles custom damage for dark_willow_shadow_realm.
 ---
 ---Example `GTD.custom_damage.dark_willow_shadow_realm(...)`.
@@ -163,6 +175,17 @@ function GTD.custom_damage.dazzle_shadow_wave(...) end
 ---@param ... any
 ---@return any
 function GTD.custom_damage.disruptor_electromagnetic_repulsion(...) end
+
+---Calculates the total damage of Doom over its full duration.
+---
+---Example `GTD.custom_damage.doom_bringer_doom(caster_data, ent, name, ability)`.
+---Verified in game.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.doom_bringer_doom(caster_data, ent, name, ability) end
 
 ---Handles custom damage for doom_bringer_infernal_blade.
 ---
@@ -396,6 +419,17 @@ function GTD.custom_damage.item_bloodslinger(...) end
 ---@return any
 function GTD.custom_damage.item_bloodthorn(...) end
 
+---Calculates the poison damage of Parasma, whose internal name is item_devastator.
+---
+---Example `GTD.custom_damage.item_devastator(caster_data, ent, name, ability)`.
+---Returned 0 while the item was on cooldown.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.item_devastator(caster_data, ent, name, ability) end
+
 ---Handles custom damage for item_ethereal_blade.
 ---
 ---Example `GTD.custom_damage.item_ethereal_blade(...)`.
@@ -451,6 +485,17 @@ function GTD.custom_damage.item_spirit_vessel(...) end
 ---@param ... any
 ---@return any
 function GTD.custom_damage.item_starforge(...) end
+
+---Calculates the poison damage of Witch Blade.
+---
+---Example `GTD.custom_damage.item_witch_blade(caster_data, ent, name, ability)`.
+---Returned 0 while the item was on cooldown.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.item_witch_blade(caster_data, ent, name, ability) end
 
 ---Handles custom damage for jakiro_ice_path_detonate.
 ---
@@ -780,6 +825,18 @@ function GTD.custom_damage.oracle_purifying_flames(...) end
 ---@return any
 function GTD.custom_damage.pangolier_gyroshell(...) end
 
+---Calculates the combined damage of four Swashbuckle strikes.
+---
+---Example `GTD.custom_damage.pangolier_swashbuckle(caster_data, ent, name, ability)`.
+---Returns the damage before armor.
+---After armor it came to 189 for a loss of 142 health, and to 221 for a loss of 287.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.pangolier_swashbuckle(caster_data, ent, name, ability) end
+
 ---Handles custom damage for phantom_assassin_fan_of_knives.
 ---
 ---Example `GTD.custom_damage.phantom_assassin_fan_of_knives(...)`.
@@ -899,6 +956,18 @@ function GTD.custom_damage.riki_blink_strike(...) end
 ---@param ... any
 ---@return any
 function GTD.custom_damage.sandking_burrowstrike(...) end
+
+---Calculates the damage of Scorpion Strike's outer ring from the attack damage of the caster.
+---
+---Example `GTD.custom_damage.sandking_scorpion_strike(caster_data, ent, name, ability)`.
+---Returns the damage before armor.
+---Leaves out that the attack damage counts 1.4 times within 180 units.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.sandking_scorpion_strike(caster_data, ent, name, ability) end
 
 ---Handles custom damage for shadow_demon_shadow_poison_release.
 ---
@@ -1051,6 +1120,19 @@ function GTD.custom_damage.sven_storm_bolt(...) end
 ---@param ... any
 ---@return any
 function GTD.custom_damage.techies_land_mines(...) end
+
+---Calculates the blast damage of Mutually Assured Destruction from the mana of the caster.
+---
+---Example `GTD.custom_damage.techies_mutually_assured_destruction(caster_data, ent, name, ability)`.
+---Verified in game.
+---Returns the damage before resistance.
+---Uses 30 percent of the mana instead of 45 without `ability`.
+---@param caster_data table
+---@param ent userdata
+---@param name string
+---@param ability userdata
+---@return number
+function GTD.custom_damage.techies_mutually_assured_destruction(caster_data, ent, name, ability) end
 
 ---Handles custom damage for techies_suicide.
 ---

@@ -172,6 +172,7 @@ function XHelpers.XNPC.GetDebuffDurationAmplification(self, npc) end
 ---Combines target resistance and caster amplification into a multiplier for base debuff duration.
 ---
 ---Example `XHelpers.XNPC:GetDebuffDurationMultiplier(npc, target, after, exclude_dispellable)`.
+---Leaves out Battle Trance, Liquid Courage and effects that lower the resistance.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param target any
@@ -183,7 +184,8 @@ function XHelpers.XNPC.GetDebuffDurationMultiplier(self, npc, target, after, exc
 ---Estimates when debuff immunity will be available from current states, abilities and items.
 ---
 ---Example `XHelpers.XNPC:GetDebuffImmunityCooldown(npc, only_passive)`.
----Returns 0 while the unit is debuff immune and -1 without such an item.
+---Returns 0 while the unit is debuff immune and -1 without such an item or ability.
+---Counts abilities too: Starbreaker with the Shard gave 5.7 to 9.3 seconds while Black King Bar was ready.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param only_passive any
@@ -244,7 +246,7 @@ function XHelpers.XNPC.GetInvisibilityDuration(self, npc) end
 ---Lists learned talents by internal name or, optionally, by index.
 ---
 ---Example `XHelpers.XNPC:GetLearnedTalents(npc, return_numbers)`.
----Returns an empty table for Lone Druid's bear.
+---Returns an empty table for Lone Druid's bear and the soldiers of Wukong's Command.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param return_numbers? any
@@ -360,7 +362,7 @@ function XHelpers.XNPC.GetSpellReflectDuration(self, npc) end
 ---
 ---Example `XHelpers.XNPC:GetStatusResistance(npc, after, exclude_dispellable)`.
 ---Rounds down to whole percent.
----Leaves out effects that lower the resistance.
+---Leaves out Battle Trance, Liquid Courage and effects that lower the resistance.
 ---@param self XHelpers.XNPC Receiver supplied automatically by the colon call syntax.
 ---@param npc userdata Unit handle.
 ---@param after? any

@@ -125,6 +125,7 @@ function XHelpers.XHero.InCones(self, cones, team_num, team_type, last_seen, fil
 ---
 ---Example `XHelpers.XHero:InRadius(position, radius, team_num, team_type, last_seen, filter)`.
 ---Also counts hidden heroes at their last known position.
+---Counts a hero as soon as his hull touches the circle.
 ---@param self XHelpers.XHero Receiver supplied automatically by the colon call syntax.
 ---@param position Vector Position in the coordinate space used by this method.
 ---@param radius number Radius around the center point.

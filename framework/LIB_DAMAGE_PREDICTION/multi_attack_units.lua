@@ -20,5 +20,5 @@ function LIB_DAMAGE_PREDICTION.multi_attack_units.npc_dota_hero_jakiro(self, att
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param future_offset any
----@return any
+---@return table|nil
 function LIB_DAMAGE_PREDICTION.multi_attack_units.npc_dota_hero_weaver(self, attacker, target, future_offset) end

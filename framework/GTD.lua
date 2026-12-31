@@ -42,6 +42,7 @@ function GTD.compute_dot_total(caster_data, name, ent, ability, instant_damage, 
 ---Delegates bonus damage calculation to the underlying get_bonus_damage method.
 ---
 ---Example `GTD.get_bonus_damage(a, t, d, ttd)`.
+---Removed from the game on 29 December 2026.
 ---@param a any
 ---@param t any
 ---@param d any
@@ -52,9 +53,11 @@ function GTD.get_bonus_damage(a, t, d, ttd) end
 ---Estimates final damage for one item or ability, including damage type, target state, and other effects.
 ---
 ---Example `GTD.get_true_damage(caster_data, ent, name, ability, list, abilities, is_overall, ks_work_style_is_combo, dot_mode_full)`.
----Within 1 point of the real damage for 1,785 of 2,174 hits in the test games.
----Returns a single tick for Flux, Shrapnel, Ink Swell, Viper Strike and Corrosive Skin.
----Returns 0 for most items.
+---Within 1 point of the real damage for 2,736 of 3,255 hits in the test games.
+---The game rounds each hit up to a whole point, and down when the target has a barrier.
+---Returns a single tick for Flux, Shrapnel, Ink Swell, Viper Strike, Corrosive Skin and Urn of Shadows.
+---Returns the whole channel for Shackles and the whole wave for Sonic Wave.
+---Returns 0 for most items, and the damage before resistance for a Dagon above level 1.
 ---@param caster_data __HeroData Cached data for the caster.
 ---@param ent userdata Entity under consideration.
 ---@param name string Lookup name.
@@ -85,7 +88,7 @@ function GTD.get_true_damage_from_list(caster_data, ent, list, abilities, includ
 ---Finds the longest applicable damage-over-time effect in the supplied list.
 ---
 ---Example `GTD.list_max_dot_duration(caster_data, list, dot_cap)`.
----Returns 0 for Cold Feet, Ice Vortex, Ice Blast, Corrosive Skin and Blood Grenade.
+---Returns 0 for Cold Feet, Ice Vortex, Ice Blast, Corrosive Skin, Shackles and Blood Grenade.
 ---@param caster_data __HeroData Cached data for the caster.
 ---@param list table
 ---@param dot_cap? any
@@ -112,6 +115,22 @@ function GTD.nulled_by_immunity(ability, ent) end
 
 ---Observed in the game, not documented yet.
 ---
+---Example `GTD.pass_close(...)`.
+---Only the name was recovered.
+---@param ... any
+---@return any
+function GTD.pass_close(...) end
+
+---Observed in the game, not documented yet.
+---
+---Example `GTD.pass_open(...)`.
+---Only the name was recovered.
+---@param ... any
+---@return any
+function GTD.pass_open(...) end
+
+---Observed in the game, not documented yet.
+---
 ---Example `GTD.predict_attack_damage(...)`.
 ---Only the name was recovered.
 ---Moved from `LIB_HEROES_DATA.helpers` on 24 December 2026.
@@ -123,6 +142,7 @@ function GTD.predict_attack_damage(...) end
 ---
 ---Example `GTD.predict_damage(caster_data, ent, ability, damage, name, list, abilities, force_damage_type, is_overall, ks_work_style_is_combo)`.
 ---Requires `list` and `abilities`.
+---Returns `damage` unchanged for a Dagon above level 1.
 ---@param caster_data __HeroData Cached data for the caster.
 ---@param ent userdata Entity under consideration.
 ---@param ability userdata Ability handle.

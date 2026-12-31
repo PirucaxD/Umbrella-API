@@ -15,7 +15,7 @@ function Overwolf.RowsFactory.CreateList() end
 ---Builds the table header using translated column names.
 ---
 ---Example `Overwolf.RowsFactory.SetupHeader()`.
----@return any
+---@return table
 function Overwolf.RowsFactory.SetupHeader() end
 
 ---The HeaderClass subtable of Overwolf.RowsFactory.

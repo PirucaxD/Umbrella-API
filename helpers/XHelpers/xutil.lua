@@ -11,7 +11,7 @@ XHelpers.xutil = {}
 ---@param parent any
 ---@param flags integer
 ---@param name string Lookup name.
----@return any
+---@return userdata
 function XHelpers.xutil.CreateAdditionalControllableUnits(self, parent, flags, name) end
 
 ---Keeps the low 32 bits of a facet ID.
@@ -74,14 +74,14 @@ function XHelpers.xutil.GetMMRRank(self, mmr) end
 ---Example `XHelpers.xutil:GetNextRankMMR(rank)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
 ---@param rank any
----@return any
+---@return number
 function XHelpers.xutil.GetNextRankMMR(self, rank) end
 
 ---Reads notification sound volume from hidden settings, defaulting to 1.0.
 ---
 ---Example `XHelpers.xutil:GetNotificationsVolume()`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
----@return any
+---@return number
 function XHelpers.xutil.GetNotificationsVolume(self) end
 
 ---Finds the specified rank's MMR threshold in mmr_rank_table.
@@ -89,7 +89,7 @@ function XHelpers.xutil.GetNotificationsVolume(self) end
 ---Example `XHelpers.xutil:GetRankMMR(rank)`.
 ---@param self XHelpers.xutil Receiver supplied automatically by the colon call syntax.
 ---@param rank any
----@return any
+---@return number
 function XHelpers.xutil.GetRankMMR(self, rank) end
 
 ---Maps game phases and engine state to Draft, Loading, Game or Dashboard.

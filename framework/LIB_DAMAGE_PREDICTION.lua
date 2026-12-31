@@ -479,7 +479,7 @@ function LIB_DAMAGE_PREDICTION._emit_marker_windup(self, target, cfg) end
 ---@param window_back any
 ---@param row_type any
 ---@param abil_name string
----@return any
+---@return table
 function LIB_DAMAGE_PREDICTION._emit_modifier_tick(self, attacker, target, mit, time, window_fwd, window_back, row_type, abil_name) end
 
 ---Adds delayed extra attacks and multipliers, excluding projectiles already counted.
@@ -505,7 +505,7 @@ function LIB_DAMAGE_PREDICTION._emit_multi_attack_extras(self, attacker, target,
 ---@param target userdata Target of the operation.
 ---@param mit any
 ---@param impact any
----@return any
+---@return table
 function LIB_DAMAGE_PREDICTION._emit_turret_missile(self, owner, target, mit, impact) end
 
 ---Finds targets capable of reflecting damage back to the current hero.
@@ -590,6 +590,42 @@ function LIB_DAMAGE_PREDICTION._heal_probe_drops(self, ...) end
 ---@param ... any
 ---@return any
 function LIB_DAMAGE_PREDICTION._heal_share(self, ...) end
+
+---Lists the attacks expected to land on a unit, sorted by time.
+---
+---Example `LIB_DAMAGE_PREDICTION:_helix_incoming(axe, rec)`.
+---`rec` is the record from `_helix_strikes` or `_side_rows`.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param axe userdata
+---@param rec table
+---@return table
+function LIB_DAMAGE_PREDICTION._helix_incoming(self, axe, rec) end
+
+---Adds one attack on an Axe to his record for Counter Helix.
+---
+---Example `LIB_DAMAGE_PREDICTION:_helix_land(rec, attacker, t)`.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param rec table
+---@param attacker userdata
+---@param t number
+function LIB_DAMAGE_PREDICTION._helix_land(self, rec, attacker, t) end
+
+---Reads an OnEntityHurt event and records an attack on an Axe.
+---
+---Example `LIB_DAMAGE_PREDICTION:_helix_on_hurt(e)`.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param e table
+function LIB_DAMAGE_PREDICTION._helix_on_hurt(self, e) end
+
+---Returns the record of an Axe with the attacks on their way and his next Counter Helix.
+---
+---Example `LIB_DAMAGE_PREDICTION:_helix_strikes(axe, ability)`.
+---`count` is the number of attacks left until the spin.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param axe userdata
+---@param ability userdata
+---@return table
+function LIB_DAMAGE_PREDICTION._helix_strikes(self, axe, ability) end
 
 ---Estimates whether Homing Missile is chasing the target using heading and nearby units.
 ---
@@ -760,6 +796,21 @@ function LIB_DAMAGE_PREDICTION._random_target_share(host, target, radius) end
 ---@param why any
 function LIB_DAMAGE_PREDICTION._retire_auto_proj(self, rec, reason, close_signal, at, why) end
 
+---Estimates the minimum and maximum damage an attacker takes from Centaur Warrunner's Return.
+---
+---Example `LIB_DAMAGE_PREDICTION:_return_damage(victim, attacker, t)`.
+---Verified in game.
+---Uses the strength of the unit that is hit.
+---Returns 0 for a victim on the own team.
+---Raises an error without `t`.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param victim userdata
+---@param attacker userdata
+---@param t number
+---@return number
+---@return number
+function LIB_DAMAGE_PREDICTION._return_damage(self, victim, attacker, t) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:_sample_wisp_formation(...)`.
@@ -790,6 +841,48 @@ function LIB_DAMAGE_PREDICTION._scan_victim_reflect_mods(self, victim) end
 ---@param me any
 ---@return number
 function LIB_DAMAGE_PREDICTION._self_attack_cost_amount(self, me) end
+
+---Adds a side effect of an attack to the forecast and returns its row.
+---
+---Example `LIB_DAMAGE_PREDICTION:_side_add(unit, src, name, damage, max_damage, row)`.
+---`row` is an entry from `_side_rows` and gives the time.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+---@param src userdata
+---@param name string
+---@param damage number
+---@param max_damage number
+---@param row table
+---@return table
+function LIB_DAMAGE_PREDICTION._side_add(self, unit, src, name, damage, max_damage, row) end
+
+---Returns the record of _side_scan with the expected bursts of Caustic Finale.
+---
+---Example `LIB_DAMAGE_PREDICTION:_side_blasts()`.
+---Read only the first `blasts` entries, the rest is left from an earlier call.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@return table
+function LIB_DAMAGE_PREDICTION._side_blasts(self) end
+
+---Lists the attacks expected to land on a unit, with source, time and damage range.
+---
+---Example `LIB_DAMAGE_PREDICTION:_side_rows(unit)`.
+---Verified in game.
+---Of 296 attacks marked as committed 284 landed, and 247 of 399 marked as predicted.
+---Read only the first `n` rows, the rest is left from an earlier call.
+---Does not include crits or the melee damage block.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+---@return table
+function LIB_DAMAGE_PREDICTION._side_rows(self, unit) end
+
+---Collects the units with damage return effects and Caustic Finale.
+---
+---Example `LIB_DAMAGE_PREDICTION:_side_scan()`.
+---`ret` lists the enemies that return damage.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@return table
+function LIB_DAMAGE_PREDICTION._side_scan(self) end
 
 ---Records Echo Slam's caster, team, ability and start time.
 ---
@@ -978,6 +1071,16 @@ function LIB_DAMAGE_PREDICTION._tl0_hit_from(self, ...) end
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl0_launch_point(self, ...) end
 
+---Appears to learn from the position of an attack projectile.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl0_learn_point(pos, p, _)`.
+---`p` is a projectile record with source, target, speed and current position.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param pos Vector
+---@param p table
+---@param _ integer
+function LIB_DAMAGE_PREDICTION._tl0_learn_point(self, pos, p, _) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:_tl0_on_anim(...)`.
@@ -1041,6 +1144,14 @@ function LIB_DAMAGE_PREDICTION._tl0_on_projectile(self, ...) end
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl0_on_projectile_destroy(self, ...) end
 
+---Appears to update the timing of the own attack.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl0_phase(now)`.
+---`now` is the number of the update, not a time.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param now integer
+function LIB_DAMAGE_PREDICTION._tl0_phase(self, now) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:_tl0_probe_my(...)`.
@@ -1067,6 +1178,15 @@ function LIB_DAMAGE_PREDICTION._tl0_probe_row(self, ...) end
 ---@param ... any
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl0_reset(self, ...) end
+
+---Appears to record a strike of the own attack.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl0_seen_strike(_, st)`.
+---Reads `swing` from `st`.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param _ any
+---@param st table
+function LIB_DAMAGE_PREDICTION._tl0_seen_strike(self, _, st) end
 
 ---Observed in the game, not documented yet.
 ---
@@ -1140,6 +1260,16 @@ function LIB_DAMAGE_PREDICTION._tl1_bounds(self, ...) end
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl1_classify(self, ...) end
 
+---Appears to check whether a cleave reaches a unit.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl1_cleave_hit(...)`.
+---Only the name was recovered.
+---Raised an error in every call.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION._tl1_cleave_hit(self, ...) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:_tl1_cleave_src(...)`.
@@ -1149,6 +1279,15 @@ function LIB_DAMAGE_PREDICTION._tl1_classify(self, ...) end
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl1_cleave_src(self, ...) end
 
+---Lists the heroes whose current attack will cleave, allies and enemies alike.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl1_cleavers()`.
+---Verified in game.
+---Leaves out ranged heroes, such as a Templar Assassin with Battle Fury.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@return table
+function LIB_DAMAGE_PREDICTION._tl1_cleavers(self) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:_tl1_collect_cleave(...)`.
@@ -1157,6 +1296,14 @@ function LIB_DAMAGE_PREDICTION._tl1_cleave_src(self, ...) end
 ---@param ... any
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl1_collect_cleave(self, ...) end
+
+---Appears to add the damage of Rip Tide to the forecast.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl1_collect_rip(unit)`.
+---Was not called by `predict` in the test games.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+function LIB_DAMAGE_PREDICTION._tl1_collect_rip(self, unit) end
 
 ---Observed in the game, not documented yet.
 ---
@@ -1229,6 +1376,15 @@ function LIB_DAMAGE_PREDICTION._tl1_probe_cleave(self, ...) end
 ---@param ... any
 ---@return any
 function LIB_DAMAGE_PREDICTION._tl1_probe_row(self, ...) end
+
+---Appears to return the Rip Tide record of a Naga Siren.
+---
+---Example `LIB_DAMAGE_PREDICTION:_tl1_rip(unit)`.
+---Returned nil in every call.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+---@return table|nil
+function LIB_DAMAGE_PREDICTION._tl1_rip(self, unit) end
 
 ---Observed in the game, not documented yet.
 ---
@@ -1501,6 +1657,28 @@ function LIB_DAMAGE_PREDICTION.attack_class_mult(self, ...) end
 ---@return any
 function LIB_DAMAGE_PREDICTION.attack_hand(self, ...) end
 
+---Appears to return a temporary attack speed factor.
+---
+---Example `LIB_DAMAGE_PREDICTION:attack_haste(attacker)`.
+---Returned 1 in every call, also for a Troll Warlord with rising attack speed.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param attacker userdata
+---@return number
+function LIB_DAMAGE_PREDICTION.attack_haste(self, attacker) end
+
+---Appears to return the extra effect of an attack.
+---
+---Example `LIB_DAMAGE_PREDICTION:attack_proc(attacker, victim)`.
+---Returned nil in every call, also for attacks with Infernal Blade or Witch Blade.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param attacker userdata
+---@param victim userdata
+---@return any
+---@return any
+---@return any
+---@return any
+function LIB_DAMAGE_PREDICTION.attack_proc(self, attacker, victim) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:barrier_break_time(...)`.
@@ -1528,7 +1706,7 @@ function LIB_DAMAGE_PREDICTION.begin(self, target, hp, max_hp) end
 ---@param target userdata Target of the operation.
 ---@param hp number Health used for this calculation.
 ---@param max_hp any
----@return any
+---@return table
 function LIB_DAMAGE_PREDICTION.begin_outgoing(self, target, hp, max_hp) end
 
 ---Measures time from attack animation start to melee impact or projectile release.
@@ -1648,6 +1826,19 @@ function LIB_DAMAGE_PREDICTION.calculate_range_attack_time(self, attacker, targe
 ---@return number
 function LIB_DAMAGE_PREDICTION.calculate_unit_weight(self, info_path, attacker_is_siege) end
 
+---Estimates the Caustic Finale damage a dying creep deals to a unit next to it.
+---
+---Example `LIB_DAMAGE_PREDICTION:caustic_burst(dying, unit, delta)`.
+---`delta` is the time in seconds until the creep dies.
+---The second result is the Sand King.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param dying userdata
+---@param unit userdata
+---@param delta number
+---@return number
+---@return userdata|nil
+function LIB_DAMAGE_PREDICTION.caustic_burst(self, dying, unit, delta) end
+
 ---Checks modifier names and attributes against KeyValues and reports missing entries.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:check_modifier_custom_info_relevance()`.
@@ -1722,6 +1913,16 @@ function LIB_DAMAGE_PREDICTION.collect_beastmaster_hawk_dive(self, target) end
 ---@param target userdata Target of the operation.
 function LIB_DAMAGE_PREDICTION.collect_bloodseeker_blood_rite(self, target) end
 
+---Adds the burst of Caustic Finale for a creep next to a dying one.
+---
+---Example `LIB_DAMAGE_PREDICTION:collect_caustic_finale(unit)`.
+---Verified in game.
+---Enabled by `counter_helix` in `opts`.
+---Adds nothing for heroes, although the burst hits them too.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+function LIB_DAMAGE_PREDICTION.collect_caustic_finale(self, unit) end
+
 ---Accounts for Hoof Stomp windup and radius using its cast marker.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:collect_centaur_hoof_stomp_windup(target)`.
@@ -1737,6 +1938,26 @@ function LIB_DAMAGE_PREDICTION.collect_centaur_hoof_stomp_windup(self, target) e
 ---@param ... any
 ---@return any
 function LIB_DAMAGE_PREDICTION.collect_chaos_knight_armageddon(self, ...) end
+
+---Adds the expected spins of an enemy Axe's Counter Helix.
+---
+---Example `LIB_DAMAGE_PREDICTION:collect_counter_helix(unit)`.
+---Verified in game.
+---Enabled by `reflect_damage` or `counter_helix` in `opts`.
+---The time is reliable for spins less than 0.4 seconds ahead.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+function LIB_DAMAGE_PREDICTION.collect_counter_helix(self, unit) end
+
+---Adds the damage a creep takes from Centaur Warrunner's Return.
+---
+---Example `LIB_DAMAGE_PREDICTION:collect_creep_return(unit)`.
+---Verified in game.
+---Enabled by `counter_helix` in `opts`.
+---`predict` still adds its older entry for the same damage, so it is listed twice.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+function LIB_DAMAGE_PREDICTION.collect_creep_return(self, unit) end
 
 ---Separates Starbreaker swipes and final smash by radius and damage.
 ---
@@ -1951,6 +2172,14 @@ function LIB_DAMAGE_PREDICTION.collect_predictions(self, target, count) end
 ---@param target userdata Target of the operation.
 ---@param filter_fn? function
 function LIB_DAMAGE_PREDICTION.collect_projectiles(self, target, filter_fn) end
+
+---Adds the damage of Psi Blades for a unit behind the attacked one.
+---
+---Example `LIB_DAMAGE_PREDICTION:collect_psi_blades(unit)`.
+---Was not called by `predict` in the test games.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+function LIB_DAMAGE_PREDICTION.collect_psi_blades(self, unit) end
 
 ---Estimates when Plasma Field crosses the target and damage at that distance.
 ---
@@ -2199,6 +2428,7 @@ function LIB_DAMAGE_PREDICTION.get_incoming_forecast(self, ...) end
 ---Example `LIB_DAMAGE_PREDICTION.get_proj_speed(ref)`.
 ---Also counts Witch Blade and Parasma, unlike `NPC.GetAttackProjectileSpeed`.
 ---Returns nil or 0 for a unit without a projectile.
+---Can return 900 for a melee hero long after Bex's Madness, on version 51.
 ---@param ref any
 ---@return number|nil
 function LIB_DAMAGE_PREDICTION.get_proj_speed(ref) end
@@ -2211,6 +2441,14 @@ function LIB_DAMAGE_PREDICTION.get_proj_speed(ref) end
 ---@param ... any
 ---@return any
 function LIB_DAMAGE_PREDICTION.healed_hp(self, ...) end
+
+---Returns the height level of the ground below a unit.
+---
+---Example `LIB_DAMAGE_PREDICTION.height_level(unit)`.
+---Observed 0 in the river and 1 on the lane.
+---@param unit userdata
+---@return integer
+function LIB_DAMAGE_PREDICTION.height_level(unit) end
 
 ---Observed in the game, not documented yet.
 ---
@@ -2257,10 +2495,20 @@ function LIB_DAMAGE_PREDICTION.loss_spread(self, ...) end
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 function LIB_DAMAGE_PREDICTION.main_on_update(self) end
 
+---Checks whether an attacker stands below the given height level.
+---
+---Example `LIB_DAMAGE_PREDICTION.misses_uphill(attacker, level)`.
+---`level` is the height level of the target.
+---Also true for melee units, which do not miss uphill.
+---@param attacker userdata
+---@param level number
+---@return boolean
+function LIB_DAMAGE_PREDICTION.misses_uphill(attacker, level) end
+
 ---Applies damage type, armor, resistance and modifier effects expected at impact.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.mitigate_damage(dtype, target, attacker, raw, time_to_damage, ignore_items_minus_armor)`.
----Also counts spell amplification, blocks, barriers and debuffs such as Track.
+---Also counts spell amplification, blocks, barriers and debuffs such as Track and Veil of Discord.
 ---Ignores Partisan's Brand, Prophet's Pendulum and Aeon Disk.
 ---@param dtype any
 ---@param target userdata Target of the operation.
@@ -2317,7 +2565,7 @@ function LIB_DAMAGE_PREDICTION.observe_wisp_guardian_destroy(self, ...) end
 ---@param abil_name string
 ---@param check_only_on_exists? any
 ---@param log_add_text? any
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.parse_number(self, json_path, js_string, mod_info, abil_name, check_only_on_exists, log_add_text) end
 
 ---Collects particle control points by name, index, time and distance up to a result limit.
@@ -2352,12 +2600,31 @@ function LIB_DAMAGE_PREDICTION.particle_cp_collect(self, name_sub, cp, at, windo
 ---@return number|nil
 function LIB_DAMAGE_PREDICTION.particle_cp_near(self, name_sub, cp, at, window, px, py) end
 
+---Observed in the game, not documented yet.
+---
+---Example `LIB_DAMAGE_PREDICTION:pass_close(...)`.
+---Only the name was recovered.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.pass_close(self, ...) end
+
+---Observed in the game, not documented yet.
+---
+---Example `LIB_DAMAGE_PREDICTION:pass_open(...)`.
+---Only the name was recovered.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param ... any
+---@return any
+function LIB_DAMAGE_PREDICTION.pass_open(self, ...) end
+
 ---Collects the damage sources enabled in opts, processes events and returns the target forecast.
 ---
 ---Example `local prediction = LIB_DAMAGE_PREDICTION:predict(target, { predict_count = 1 })`.
 ---Verified in game.
 ---Covers only attacks unless further sources are enabled in `opts`.
 ---Raises an error without `hp` in `opts` as soon as it finds an attack.
+---Also lists auras of the target's allies, such as Blade Fury, which never hit it.
 ---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
 ---@param target userdata Target of the operation.
 ---@param opts? DamageOptions Options for this calculation.
@@ -2415,6 +2682,15 @@ function LIB_DAMAGE_PREDICTION.reflect_emit(self, me, victim, entry) end
 ---@return any
 function LIB_DAMAGE_PREDICTION.resolve_orb_composition(self, spec, attacker, ability, phase, intent, orb_ability, attack_snapshot) end
 
+---Appears to return the damage of Rip Tide for the next attack.
+---
+---Example `LIB_DAMAGE_PREDICTION:rip_tide_damage(unit)`.
+---Returned 0 in every call, while a Rip Tide of Naga Siren dealt 35 and 45.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param unit userdata
+---@return number
+function LIB_DAMAGE_PREDICTION.rip_tide_damage(self, unit) end
+
 ---Estimates turn time before attacking with movement, facing and position corrections.
 ---
 ---Example `LIB_DAMAGE_PREDICTION:rotate_time_to_attack(attacker_ref, target_pos, is_moving, compensation_forward, compensation_pos)`.
@@ -2468,6 +2744,14 @@ function LIB_DAMAGE_PREDICTION.scan_who_attacker_func(self) end
 ---@param mit any
 ---@param plain any
 function LIB_DAMAGE_PREDICTION.shredder_probe(attacker, reason, abil, hand, set_dmg, pct, raw, mit, plain) end
+
+---Observed in the game, not documented yet.
+---
+---Example `LIB_DAMAGE_PREDICTION:silent_strike(_)`.
+---Returned nothing in every call.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param _ any
+function LIB_DAMAGE_PREDICTION.silent_strike(self, _) end
 
 ---Observed in the game, not documented yet.
 ---
@@ -2526,6 +2810,19 @@ function LIB_DAMAGE_PREDICTION.supports_outgoing_exact(self, attacker, route) en
 ---@return boolean
 ---@return function|nil
 function LIB_DAMAGE_PREDICTION.target_have_bm(self, terpila) end
+
+---Appears to estimate the cleave damage of Tidebringer.
+---
+---Example `LIB_DAMAGE_PREDICTION:tide_cleave(attacker, ability, victim)`.
+---Returned 0 for Great Cleave and Battle Fury.
+---Raises an error for Tidebringer, so a parameter is missing.
+---@param self LIB_DAMAGE_PREDICTION Receiver supplied automatically by the colon call syntax.
+---@param attacker userdata
+---@param ability userdata
+---@param victim userdata
+---@return number
+---@return number
+function LIB_DAMAGE_PREDICTION.tide_cleave(self, attacker, ability, victim) end
 
 ---Observed in the game, not documented yet.
 ---

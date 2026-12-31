@@ -11,7 +11,7 @@ Overwolf.DonutTooltip = {}
 ---@param player_info table
 ---@param pos Vec2
 ---@param minW any
----@return any
+---@return table
 function Overwolf.DonutTooltip.Create(self, player_info, pos, minW) end
 
 ---Draws the distribution of matches across the player's most played heroes, with icons and labels.

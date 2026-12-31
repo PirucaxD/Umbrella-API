@@ -11,5 +11,5 @@ local CursorCasterType = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param ability_name string Internal ability name.
 ---@param condition_func function
----@return any
+---@return table
 function CursorCasterType.__call(_, ability_name, condition_func) end

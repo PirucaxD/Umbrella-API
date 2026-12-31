@@ -8,19 +8,19 @@ Overwolf.Icons = {}
 ---
 ---Example `Overwolf.Icons.GetRankImages(rank)`.
 ---@param rank any
----@return any
+---@return number
 function Overwolf.Icons.GetRankImages(rank) end
 
 ---Selects rank stars using the final digit of the rank code.
 ---
 ---Example `Overwolf.Icons.GetRankStars(rank)`.
 ---@param rank any
----@return any
+---@return number
 function Overwolf.Icons.GetRankStars(rank) end
 
 ---Returns the image for a role ID.
 ---
 ---Example `Overwolf.Icons.GetRoleImage(id)`.
 ---@param id any
----@return any
+---@return number
 function Overwolf.Icons.GetRoleImage(id) end

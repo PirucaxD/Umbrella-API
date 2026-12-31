@@ -7,7 +7,7 @@ Overwolf.JSON = {}
 ---Returns a string representation of the JSON helper.
 ---
 ---Example `local text = tostring(Overwolf.JSON)`.
----@return any
+---@return string
 function Overwolf.JSON.__tostring() end
 
 ---Converts a JSON value to a numeric representation.
@@ -16,7 +16,7 @@ function Overwolf.JSON.__tostring() end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return table
 function Overwolf.JSON.asNumber(self, arg2) end
 
 ---Parses JSON text into Lua values.
@@ -28,7 +28,7 @@ function Overwolf.JSON.asNumber(self, arg2) end
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param arg3? any Positional argument. The original name is unavailable or repeated.
 ---@param arg4? any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return table
 function Overwolf.JSON.decode(self, arg2, arg3, arg4) end
 
 ---Serializes a Lua value to JSON.
@@ -40,7 +40,7 @@ function Overwolf.JSON.decode(self, arg2, arg3, arg4) end
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param arg3? any Positional argument. The original name is unavailable or repeated.
 ---@param arg4? any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return string
 function Overwolf.JSON.encode(self, arg2, arg3, arg4) end
 
 ---Serializes a value with indentation and line breaks.
@@ -60,7 +60,7 @@ function Overwolf.JSON.encode_pretty(self, arg2, arg3, arg4) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return number
 function Overwolf.JSON.forceNumber(self, arg2) end
 
 ---Requests string treatment during serialization.
@@ -69,7 +69,7 @@ function Overwolf.JSON.forceNumber(self, arg2) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return string
 function Overwolf.JSON.forceString(self, arg2) end
 
 ---Tests for a JSON number.
@@ -78,7 +78,7 @@ function Overwolf.JSON.forceString(self, arg2) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return number
 function Overwolf.JSON.isNumber(self, arg2) end
 
 ---Tests for a JSON string.
@@ -105,7 +105,7 @@ function Overwolf.JSON.new(self, arg2) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return table
 function Overwolf.JSON.newArray(self, arg2) end
 
 ---Creates a table explicitly marked as a JSON object.
@@ -114,7 +114,7 @@ function Overwolf.JSON.newArray(self, arg2) end
 ---Only the positional arity was recovered.
 ---@param self Overwolf.JSON Receiver supplied automatically by the colon call syntax.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
----@return any
+---@return table
 function Overwolf.JSON.newObject(self, arg2) end
 
 ---Handles a JSON parsing error.

@@ -261,7 +261,7 @@ function FailSwitchRule.elder_titan_echo_stomp_callback(self, ability_name_gener
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.faceless_void_time_dilation[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.faceless_void_time_dilation_build(self, parent) end
 
 ---Handles the cast check for faceless_void_time_dilation.
@@ -330,7 +330,7 @@ function FailSwitchRule.item_guardian_greaves_callback(self, order, info, ctx) e
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.item_roshans_banner[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.item_roshans_banner_build(self, parent) end
 
 ---Handles the cast check for item_roshans_banner.
@@ -438,7 +438,7 @@ function FailSwitchRule.life_stealer_consume_callback(self, ability_name_general
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.lone_druid_savage_roar[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.lone_druid_savage_roar_build(self, parent) end
 
 ---Handles the cast check for lone_druid_savage_roar.
@@ -524,7 +524,7 @@ function FailSwitchRule.monkey_king_wukongs_command_callback(self, ability_name_
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.muerta_the_calling[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.muerta_the_calling_build(self, parent) end
 
 ---Handles the cast check for muerta_the_calling.
@@ -545,7 +545,7 @@ function FailSwitchRule.muerta_the_calling_callback(self, ability_name_generaliz
 ---Observed as `_G_FailSwitch.ability_failswitches[7].config.nevermore_requiem[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.nevermore_requiem_build(self, parent) end
 
 ---Handles the cast check for nevermore_requiem.
@@ -567,7 +567,7 @@ function FailSwitchRule.nevermore_requiem_callback(self, ability_name_generalize
 ---Observed as `_G_FailSwitch.ability_failswitches[3].config.nevermore_shadowraze1[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.nevermore_shadowraze1_build(self, parent) end
 
 ---Handles the cast check for nevermore_shadowraze1.
@@ -601,7 +601,7 @@ function FailSwitchRule.night_stalker_crippling_fear_callback(self, ability_name
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.rattletrap_power_cogs[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.rattletrap_power_cogs_build(self, parent) end
 
 ---Handles the cast check for rattletrap_power_cogs.
@@ -648,7 +648,7 @@ function FailSwitchRule.ringmaster_spotlight_callback(self, ability_name_general
 ---Observed as `_G_FailSwitch.ability_failswitches[6].settings[1].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return userdata
 function FailSwitchRule.settings_build(self, parent) end
 
 ---Handles the cast check for shadow_shaman_mass_serpent_ward.
@@ -784,7 +784,7 @@ function FailSwitchRule.warlock_upheaval_callback(self, ability_name_generalized
 ---Observed as `_G_FailSwitch.ability_failswitches[4].config.winter_wyvern_winters_curse[3].build`.
 ---@param self table Receiver supplied automatically by the colon call syntax.
 ---@param parent any
----@return any
+---@return table
 function FailSwitchRule.winter_wyvern_winters_curse_build(self, parent) end
 
 ---Handles the cast check for winter_wyvern_winters_curse.

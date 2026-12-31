@@ -142,7 +142,7 @@ function XHelpers.xkv.Init(self) end
 ---Example `XHelpers.xkv:LoadKVfromAssetsJSON(name)`.
 ---@param self XHelpers.xkv Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@return any
+---@return table
 function XHelpers.xkv.LoadKVfromAssetsJSON(self, name) end
 
 ---Placeholder for VPK KeyValues loading. The recovered function body is empty.

@@ -11,7 +11,7 @@ XHelpers.xtable = {}
 ---@param t any
 ---@param start any
 ---@param stop any
----@return any
+---@return table
 function XHelpers.xtable.slice(t, start, stop) end
 
 ---Joins array elements using a null byte as the default separator.

@@ -115,7 +115,7 @@ DANGEROUSES_LIB.table.bristleback_hairball.damage = {}
 ---Verified in game.
 ---@param caster userdata Unit that uses the ability.
 ---@param target userdata Target of the operation.
----@return any
+---@return number
 function DANGEROUSES_LIB.table.bristleback_hairball.damage.calc(caster, target) end
 
 ---The damage rules for bristleback_quill_spray.

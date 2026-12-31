@@ -9,7 +9,7 @@ LIB_DAMAGE_PREDICTION.modifier_custom_die_time = {}
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_abyssal_underlord_firestorm_burn(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_abyssal_underlord_firestorm_burn(attacker, mod) end
 
 ---Ties Death Rime expiry to other active Ancient Apparition effects.
@@ -53,7 +53,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_ember_spirit_fl
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
 ---@param mod_path any
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_ringmaster_wheel_debuff(attacker, mod, mod_path) end
 
 ---Derives Demonic Purge expiry from AbilityDuration.
@@ -70,7 +70,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_shadow_demon_pu
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_silencer_last_word(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_silencer_last_word(attacker, mod) end
 
 ---Determines Wraith King's curse trigger time using curse_delay.
@@ -78,7 +78,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_silencer_last_w
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_skeleton_king_curse(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_skeleton_king_curse(attacker, mod) end
 
 ---Resolves Shrapnel expiry from tracked particle creation and fast_tick mode.
@@ -94,7 +94,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_sniper_shrapnel
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_tiny_avalanche_stun(attacker, mod)`.
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_tiny_avalanche_stun(attacker, mod) end
 
 ---Schedules Astral Step mark detonation using pop_damage_delay.
@@ -112,7 +112,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_void_spirit_ast
 ---@param attacker userdata Source of the attack.
 ---@param mod userdata Active modifier.
 ---@param mods any
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_die_time.modifier_warlock_upheaval(attacker, mod, mods) end
 
 ---Adds 16 seconds to The Swarm modifier timestamp.

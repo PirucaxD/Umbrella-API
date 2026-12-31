@@ -18,6 +18,7 @@ local Rule_3389845738169149041 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[3389845738169149041].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[3389845738169149041].custom_damage`.
+---Verified in game.
 ---Handles the projectile of `necrolyte_death_pulse`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -25,8 +26,8 @@ local Rule_3389845738169149041 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_3389845738169149041.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key 353502322412572794.
@@ -37,6 +38,7 @@ local Rule_353502322412572794 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[353502322412572794].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[353502322412572794].custom_damage`.
+---Verified in game.
 ---Handles the projectile of `morphling_adaptive_strike_agi`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -44,8 +46,8 @@ local Rule_353502322412572794 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param arg6 any Positional argument. The original name is unavailable or repeated.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_353502322412572794.custom_damage(_, attacker, target, ability, arg5, arg6) end
 
 ---Formula for projectile key 4812065056218056128.
@@ -63,8 +65,8 @@ local Rule_4812065056218056128 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_4812065056218056128.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key 7155563501833808415.
@@ -75,6 +77,7 @@ local Rule_7155563501833808415 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[7155563501833808415].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[7155563501833808415].custom_damage`.
+---Verified in game.
 ---Handles the projectile of `sniper_assassinate`.
 ---@param dp LIB_DAMAGE_PREDICTION
 ---@param attacker userdata Source of the attack.
@@ -123,8 +126,8 @@ local Rule_neg_1971187689999900278 = {}
 ---@param ability userdata Ability handle.
 ---@param projectile any
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_1971187689999900278.custom_damage(dp, attacker, target, ability, projectile, time) end
 
 ---Formula for projectile key -2183691961099474929.
@@ -135,15 +138,17 @@ local Rule_neg_2183691961099474929 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[-2183691961099474929].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[-2183691961099474929].custom_damage`.
+---Verified in game.
 ---Handles the projectile of `chaos_knight_chaos_bolt`.
+---Returns the highest possible damage, while the game picks a random value.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_2183691961099474929.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -2841703993284225185.
@@ -154,7 +159,7 @@ local Rule_neg_2841703993284225185 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[-2841703993284225185].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[-2841703993284225185].custom_damage`.
----Matched 4 of 5 hits in the test games.
+---Verified in game.
 ---Handles the projectile of `visage_soul_assumption`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -175,7 +180,7 @@ local Rule_neg_3711020744312398251 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[-3711020744312398251].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[-3711020744312398251].custom_damage`.
----Matched 1 of 2 hits in the test games.
+---Verified in game.
 ---Handles the projectile of `hoodwink_acorn_shot`.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
@@ -183,8 +188,8 @@ local Rule_neg_3711020744312398251 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_3711020744312398251.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -389986858811396734.
@@ -203,8 +208,8 @@ local Rule_neg_389986858811396734 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_389986858811396734.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -4362141407655630742.
@@ -223,8 +228,8 @@ local Rule_neg_4362141407655630742 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param arg6 any Positional argument. The original name is unavailable or repeated.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_4362141407655630742.custom_damage(_, attacker, target, ability, arg5, arg6) end
 
 ---Formula for projectile key -4698125738156223980.
@@ -235,8 +240,9 @@ local Rule_neg_4698125738156223980 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[-4698125738156223980].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[-4698125738156223980].custom_damage`.
----Verified in game.
+---Matched 2 of 3 hits in the test games.
 ---Handles the projectile of `phantom_assassin_stifling_dagger`.
+---Does not include the melee damage block of the target.
 ---@param dp LIB_DAMAGE_PREDICTION
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
@@ -255,6 +261,7 @@ local Rule_neg_5370560336444782884 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[-5370560336444782884].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[-5370560336444782884].custom_damage`.
+---Verified in game.
 ---Handles the projectile of `sniper_assassinate`.
 ---@param dp LIB_DAMAGE_PREDICTION
 ---@param attacker userdata Source of the attack.
@@ -282,8 +289,8 @@ local Rule_neg_7127313166521953921 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param arg6 any Positional argument. The original name is unavailable or repeated.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_7127313166521953921.custom_damage(_, attacker, target, ability, arg5, arg6) end
 
 ---Formula for projectile key -8450133479669364131.
@@ -294,15 +301,17 @@ local Rule_neg_8450133479669364131 = {}
 ---
 ---Example `LIB_DAMAGE_PREDICTION.target_proj_table[-8450133479669364131].custom_damage(dp, attacker, target, ability, projectile, time)`.
 ---Observed as `LIB_DAMAGE_PREDICTION.<metatable>.target_proj_table[-8450133479669364131].custom_damage`.
+---Verified in game.
 ---Handles the projectile of `chaos_knight_chaos_bolt`.
+---Returns the highest possible damage, while the game picks a random value.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param attacker userdata Source of the attack.
 ---@param target userdata Target of the operation.
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_8450133479669364131.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -8636603936973031040.
@@ -321,8 +330,8 @@ local Rule_neg_8636603936973031040 = {}
 ---@param ability userdata Ability handle.
 ---@param arg5 any Positional argument. The original name is unavailable or repeated.
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_8636603936973031040.custom_damage(_, attacker, target, ability, arg5, time) end
 
 ---Formula for projectile key -8920496237733462635.
@@ -363,6 +372,6 @@ local Rule_neg_9030758672415031029 = {}
 ---@param ability userdata Ability handle.
 ---@param projectile any
 ---@param time number Time value used in the calculation.
----@return any
----@return any
+---@return number
+---@return number
 function Rule_neg_9030758672415031029.custom_damage(dp, attacker, target, ability, projectile, time) end

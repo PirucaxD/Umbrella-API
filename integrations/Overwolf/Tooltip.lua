@@ -12,5 +12,5 @@ Overwolf.Tooltip = {}
 ---@param image any
 ---@param pos Vec2
 ---@param size any
----@return any
+---@return table
 function Overwolf.Tooltip.Create(self, lines, image, pos, size) end

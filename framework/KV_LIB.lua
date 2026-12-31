@@ -124,7 +124,7 @@ function KV_LIB.GetUnitKV(self, name) end
 ---Tests whether the ability behavior shares any bits with the supplied mask.
 ---
 ---Example `KV_LIB:HasAbilityBehavior(ability_name, behavior)`.
----Misses a flag of Dragon Blood, Pulverize, Sinister Gaze, Nether Ward and Roshan's Banner.
+---Misses a flag of Dragon Blood, Pulverize, Sinister Gaze, Sticky Snare, Nether Ward and Roshan's Banner.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param ability_name string Internal ability name.
 ---@param behavior integer Flag from Enum.AbilityBehavior.
@@ -161,5 +161,5 @@ function KV_LIB.IsItemNeutral(self, name) end
 ---Example `KV_LIB:LoadKVfromAssetsJSON(name)`.
 ---@param self KV_LIB Receiver supplied automatically by the colon call syntax.
 ---@param name string Lookup name.
----@return any
+---@return table
 function KV_LIB.LoadKVfromAssetsJSON(self, name) end

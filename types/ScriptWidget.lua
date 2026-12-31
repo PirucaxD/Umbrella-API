@@ -106,7 +106,7 @@ function ScriptWidget.disable_condition(self, func, set_on) end
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].down`.
 ---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
----@return any
+---@return boolean
 function ScriptWidget.down(self) end
 
 ---Detects one press of the bound key.
@@ -115,7 +115,7 @@ function ScriptWidget.down(self) end
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].down_once`.
 ---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
----@return any
+---@return boolean
 function ScriptWidget.down_once(self) end
 
 ---Restricts dragging within a selection list.
@@ -134,7 +134,7 @@ function ScriptWidget.drag_restrict(self, state) end
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param icon any
 ---@param offset? any
----@return any
+---@return table
 function ScriptWidget.icon(self, icon, offset) end
 
 ---Sets the image associated with the widget.
@@ -144,7 +144,7 @@ function ScriptWidget.icon(self, icon, offset) end
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param image any
 ---@param offset? any
----@return any
+---@return table
 function ScriptWidget.image(self, image, offset) end
 
 ---Creates a text entry field.
@@ -323,7 +323,7 @@ function ScriptWidget.switch(self, name, def_value, icon, tooltip) end
 ---Example `widget:toggle()`.
 ---Observed as `LIB_RENDER.items_to_inventory_change.item_armlet.element_to_toggle.tab_array.elements[2].toggle`.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
----@return any
+---@return boolean
 function ScriptWidget.toggle(self) end
 
 ---Sets the text displayed on hover.
@@ -333,7 +333,7 @@ function ScriptWidget.toggle(self) end
 ---Verified in game.
 ---@param self ScriptWidget Receiver supplied automatically by the colon call syntax.
 ---@param text string Text to display or process.
----@return any
+---@return table
 function ScriptWidget.tooltip(self, text) end
 
 ---Removes a registered change handler.

@@ -9,5 +9,5 @@ XHelpers.cachetools = {}
 ---Example `XHelpers.cachetools:lru(max_size)`.
 ---@param self XHelpers.cachetools Receiver supplied automatically by the colon call syntax.
 ---@param max_size any
----@return any
+---@return table
 function XHelpers.cachetools.lru(self, max_size) end

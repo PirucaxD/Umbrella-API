@@ -24,8 +24,8 @@ function __HudOverlayManager.context_panel(self) end
 ---@param self __HudOverlayManager Receiver supplied automatically by the colon call syntax.
 ---@param slot integer Slot number.
 ---@param overwrite_cache? boolean
----@return any
----@return any
+---@return Vec2
+---@return Vec2
 function __HudOverlayManager.GetInventorySlotBounds(self, slot, overwrite_cache) end
 
 ---Resolves the panel for an inventory slot.

@@ -45,6 +45,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_brewmaster_cinder_b
 ---Adjusts Cinder Brew cadence for ignition and effect extensions.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_brewmaster_cinder_brew.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.
@@ -208,6 +209,7 @@ LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_sniper_shrapnel_slow = {}
 ---Selects Shrapnel cadence using the fast_tick flag.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_info.modifier_sniper_shrapnel_slow.interval(target, mod, mod_abil)`.
+---Verified in game.
 ---@param target userdata Target of the operation.
 ---@param mod userdata Active modifier.
 ---@param mod_abil userdata Ability associated with the modifier.

@@ -42,8 +42,8 @@ function HudOverlayManager.GetInventoryBounds(self, ...) end
 ---@param self HudOverlayManager Receiver supplied automatically by the colon call syntax.
 ---@param slot integer Slot number.
 ---@param overwrite_cache? boolean
----@return any
----@return any
+---@return Vec2
+---@return Vec2
 function HudOverlayManager.GetInventorySlotBounds(self, slot, overwrite_cache) end
 
 ---Resolves the panel for an inventory slot.

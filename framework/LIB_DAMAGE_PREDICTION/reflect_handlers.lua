@@ -138,7 +138,7 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.attac
 ---@param damage number Damage amount.
 ---@param ctx table Context supplied by the caller.
 ---@param kind any
----@return any
+---@return number
 ---@return string
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_item_chipped_vest.reflect(mod, damage, ctx, kind) end
 
@@ -149,6 +149,7 @@ LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect = {}
 ---Accepts any damage type for miniboss reflection.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.accept(nil)`.
+---Verified in game.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@return boolean
 function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.accept(_) end
@@ -156,6 +157,7 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.accept
 ---Matches the attacker to the monitored hero for miniboss reflection.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.attacker_filter(entry_attacker, me)`.
+---Verified in game.
 ---@param entry_attacker any
 ---@param me any
 ---@return boolean
@@ -164,6 +166,7 @@ function LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.attack
 ---Converts a percentage of incoming damage into pure miniboss reflection damage.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.reflect_handlers.modifier_miniboss_reflect.reflect(mod, damage, ctx, kind)`.
+---Verified in game.
 ---@param mod userdata Active modifier.
 ---@param damage number Damage amount.
 ---@param ctx table Context supplied by the caller.

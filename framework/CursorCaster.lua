@@ -8,6 +8,7 @@ CursorCaster = {}
 ---Creates a cursor-based ability controller with a condition callback.
 ---
 ---Example `CursorCaster.new(ability_name, condition_func)`.
+---Also stores `condition_func` in `G_cursor_caster_condition_functions` under the ability name.
 ---@param ability_name string Internal ability name.
 ---@param condition_func function
 ---@return CursorCaster

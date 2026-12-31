@@ -62,7 +62,7 @@ function __HeroData.amplify(self) end
 ---
 ---Example `heroData:astral_duration(include_unsafe_mods, disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.astral_duration`.
----Returns 0 during Fallen Sky.
+---Returns 0 during Fallen Sky, Manta Style and Enchant Remnant.
 ---Use `NPC.GetStatesDuration` instead.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@param include_unsafe_mods? boolean
@@ -174,6 +174,7 @@ function __HeroData.get_abiltiy_by_name(self, name, return_raw_ability) end
 ---Example `heroData:ghost_duration()`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.ghost_duration`.
 ---Verified in game.
+---Covers Ghost Scepter and Ethereal Blade.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@return number
 function __HeroData.ghost_duration(self) end
@@ -182,7 +183,7 @@ function __HeroData.ghost_duration(self) end
 ---
 ---Example `heroData:hex_duration()`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.hex_duration`.
----Verified in game.
+---Returns 0 for Shadow Shaman during his own Fowl Play.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@return number
 function __HeroData.hex_duration(self) end
@@ -199,7 +200,7 @@ function __HeroData.init(self, init_ref) end
 ---
 ---Example `heroData:invul_duration(include_unsafe_mods, disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.invul_duration`.
----Returns 0 under Song of the Siren and during Fallen Sky.
+---Returns 0 under Song of the Siren, during Fallen Sky and in the first second of Nightmare.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@param include_unsafe_mods? boolean
 ---@param disable_bkb_check? any
@@ -264,6 +265,7 @@ function __HeroData.is_doomed(self) end
 ---Example `heroData:is_ghosted()`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.is_ghosted`.
 ---Verified in game.
+---Covers Ghost Scepter and Ethereal Blade.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@return boolean
 function __HeroData.is_ghosted(self) end
@@ -435,6 +437,7 @@ function __HeroData.item(self, name, give_ref, ignore_slot_check_for_give_ref_ar
 ---
 ---Example `heroData:linken_sphere()`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.linken_sphere`.
+---Verified in game.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@return boolean
 function __HeroData.linken_sphere(self) end
@@ -473,6 +476,8 @@ function __HeroData.modifier_duration(self, name) end
 ---Example `heroData:movespeed(disable_move_check, ignore_river)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.movespeed`.
 ---Returns 0 while the hero stands still, unless `disable_move_check` is true.
+---Assumes a base speed of 140 while the hero is hexed, whoever cast the hex.
+---Does not go below 100, although the real speed can.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@param disable_move_check? any
 ---@param ignore_river? boolean
@@ -495,7 +500,7 @@ function __HeroData.projectile_travel_time(self, distance, target_pos, projectil
 ---
 ---Example `heroData:root_duration(disable_bkb_check)`.
 ---Observed as `LIB_HEROES_DATA.my_hero.<metatable>.root_duration`.
----Leaves out some roots, such as Cosmic Horrors and Leech Seed.
+---Leaves out some roots, such as Cosmic Horrors, Leech Seed and Nightmare.
 ---@param self __HeroData Receiver supplied automatically by the colon call syntax.
 ---@param disable_bkb_check? any
 ---@return number

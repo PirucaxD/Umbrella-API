@@ -9,7 +9,7 @@ Overwolf.MenuWindow = {}
 ---
 ---Example `Overwolf.MenuWindow.CreateFilledMenu(cheat)`.
 ---@param cheat any
----@return any
+---@return table
 ---@return table
 function Overwolf.MenuWindow.CreateFilledMenu(cheat) end
 
@@ -205,7 +205,7 @@ function Overwolf.MenuWindow.MenuWindow.close_all_options(self) end
 ---Example `Overwolf.MenuWindow.MenuWindow:Create(isCheat)`.
 ---@param self Overwolf.MenuWindow.MenuWindow Receiver supplied automatically by the colon call syntax.
 ---@param isCheat any
----@return any
+---@return table
 function Overwolf.MenuWindow.MenuWindow.Create(self, isCheat) end
 
 ---Returns elapsed animation progress capped at one.
@@ -221,7 +221,7 @@ function Overwolf.MenuWindow.MenuWindow.getAnimValue(self) end
 ---Example `Overwolf.MenuWindow.MenuWindow:getOptionByIndex(index)`.
 ---@param self Overwolf.MenuWindow.MenuWindow Receiver supplied automatically by the colon call syntax.
 ---@param index integer Entry index.
----@return any
+---@return table
 function Overwolf.MenuWindow.MenuWindow.getOptionByIndex(self, index) end
 
 ---Scans the options but always returns false in the recovered body.

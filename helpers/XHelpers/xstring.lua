@@ -9,7 +9,7 @@ XHelpers.xstring = {}
 ---Example `XHelpers.xstring.db_escape(str)`.
 ---Verified in game.
 ---@param str string Input string.
----@return any
+---@return string
 function XHelpers.xstring.db_escape(str) end
 
 ---Hashes string bytes using DJB2 with a starting value of 5381.
@@ -50,5 +50,5 @@ function XHelpers.xstring.tohex(str) end
 ---
 ---Example `XHelpers.xstring.uuid4()`.
 ---Verified in game.
----@return any
+---@return string
 function XHelpers.xstring.uuid4() end

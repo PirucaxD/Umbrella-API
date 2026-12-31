@@ -17,14 +17,14 @@ function RenderHitbox.delete(self) end
 ---Observed as `LIB_RENDER.hitbox_array[98].disable_condition`.
 ---@param self RenderHitbox Receiver supplied automatically by the colon call syntax.
 ---@param new_disable_fn function
----@return any
+---@return table
 function RenderHitbox.disable_condition(self, new_disable_fn) end
 
 ---Handles the region becoming inactive.
 ---
 ---Example `hitbox.disable_func()`.
 ---Observed as `LIB_RENDER.hitbox_array[98].disable_func`.
----@return any
+---@return boolean
 function RenderHitbox.disable_func() end
 
 ---Runs the primary action associated with the region.
@@ -66,7 +66,7 @@ function RenderHitbox.on_key_event_once_cb(data) end
 ---Observed as `LIB_RENDER.hitbox_array[98].override_key_code`.
 ---@param self RenderHitbox Receiver supplied automatically by the colon call syntax.
 ---@param new_key_code any
----@return any
+---@return table
 function RenderHitbox.override_key_code(self, new_key_code) end
 
 ---Handles the button release for this region.

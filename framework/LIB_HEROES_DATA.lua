@@ -145,6 +145,38 @@ function LIB_HEROES_DATA.get_helpers() end
 ---@return table selection
 function LIB_HEROES_DATA.get_target(my_data, team_relation, current_target, includes, ignore_ts_move, ignore_list, override_moving_units) end
 
+---Returns the position a hero had five seconds ago, as Time Lapse would restore it.
+---
+---Example `LIB_HEROES_DATA:get_time_lapse_position(unit, lead)`.
+---Verified in game.
+---`lead` is the time in seconds until the cast.
+---@param unit userdata
+---@param lead? number
+---@return Vector|nil
+function LIB_HEROES_DATA.get_time_lapse_position(unit, lead) end
+
+---Returns the position, health and mana a hero had five seconds ago, as Time Lapse would restore them.
+---
+---Example `LIB_HEROES_DATA:get_time_lapse_state(unit, lead)`.
+---Verified in game.
+---Works for every hero.
+---`lead` is the time in seconds until the cast.
+---@param unit userdata
+---@param lead? number
+---@return table|nil
+function LIB_HEROES_DATA.get_time_lapse_state(unit, lead) end
+
+---Returns the positions of a hero over the last five seconds, oldest first.
+---
+---Example `LIB_HEROES_DATA:get_time_lapse_trail(unit, dst)`.
+---Verified in game.
+---Returned 151 positions, one per update.
+---`dst` is an optional table to fill.
+---@param unit userdata
+---@param dst? table
+---@return Vector[]
+function LIB_HEROES_DATA.get_time_lapse_trail(unit, dst) end
+
 ---Observed in the game, not documented yet.
 ---
 ---Example `LIB_HEROES_DATA.glyph_ready(...)`.

@@ -9,7 +9,7 @@ __XKeyValues = {}
 ---Example `local text = tostring(node)`.
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@return any
+---@return string
 function __XKeyValues.__tostring(self) end
 
 ---Appends a child and sets its parent. Rejects attempts to append the node to itself.
@@ -61,7 +61,7 @@ function __XKeyValues.Delete(self, child) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param filter any
----@return any
+---@return table
 function __XKeyValues.Find(self, filter) end
 
 ---Collects every direct child matching the predicate.
@@ -70,7 +70,7 @@ function __XKeyValues.Find(self, filter) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param filter any
----@return any
+---@return table
 function __XKeyValues.FindAll(self, filter) end
 
 ---Collects direct children matching any supplied key.
@@ -79,7 +79,7 @@ function __XKeyValues.FindAll(self, filter) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param ... any
----@return any
+---@return table
 function __XKeyValues.FindAllKeys(self, ...) end
 
 ---Looks up a direct child by node ID.
@@ -88,7 +88,7 @@ function __XKeyValues.FindAllKeys(self, ...) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param id any
----@return any
+---@return table
 function __XKeyValues.FindID(self, id) end
 
 ---Recursively searches descendant branches by node ID.
@@ -97,7 +97,7 @@ function __XKeyValues.FindID(self, id) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param id any
----@return any
+---@return table
 function __XKeyValues.FindIDTraverse(self, id) end
 
 ---Returns the first direct child with the specified key.
@@ -106,7 +106,7 @@ function __XKeyValues.FindIDTraverse(self, id) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param key any
----@return any
+---@return table
 function __XKeyValues.FindKey(self, key) end
 
 ---Recursively searches the tree for a node matching the predicate.
@@ -115,7 +115,7 @@ function __XKeyValues.FindKey(self, key) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param filter any
----@return any
+---@return table
 function __XKeyValues.FindTraverse(self, filter) end
 
 ---Serializes the node and nested sections as indented KeyValues text with comments.
@@ -147,7 +147,7 @@ function __XKeyValues.GetBaseFilePath(self) end
 ---Example `__XKeyValues:GetBaseList()`.
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function __XKeyValues.GetBaseList(self) end
 
 ---Returns the number of direct children.
@@ -171,7 +171,7 @@ function __XKeyValues.GetChildren(self) end
 ---Example `__XKeyValues:GetFilename()`.
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@return any
+---@return string
 function __XKeyValues.GetFilename(self) end
 
 ---Returns the first child if present.
@@ -202,7 +202,7 @@ function __XKeyValues.HasChildren(self) end
 ---
 ---Example `__XKeyValues:ID()`.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@return any
+---@return string
 function __XKeyValues.ID(self) end
 
 ---Inserts a child at the specified index and sets its parent reference.
@@ -236,7 +236,7 @@ function __XKeyValues.IsRoot(self) end
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
 ---@param key? any
----@return any
+---@return string
 function __XKeyValues.Key(self, key) end
 
 ---Returns the parent node or nil when detached.
@@ -244,7 +244,7 @@ function __XKeyValues.Key(self, key) end
 ---Example `__XKeyValues:Parent()`.
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function __XKeyValues.Parent(self) end
 
 ---Returns the main document text and a table of base file texts by path. The recovered body performs no disk
@@ -271,7 +271,7 @@ function __XKeyValues.SetFilename(self, filename) end
 ---Example `__XKeyValues:ToTable()`.
 ---Verified in game.
 ---@param self __XKeyValues Receiver supplied automatically by the colon call syntax.
----@return any
+---@return table
 function __XKeyValues.ToTable(self) end
 
 ---Gets or sets the scalar value. An array installs children, and a section returns an empty string.

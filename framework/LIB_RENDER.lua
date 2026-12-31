@@ -56,7 +56,7 @@ function LIB_RENDER.blur(pos_1, pos_2, strength, round, alpha, flags) end
 ---@param dont_block_other? boolean
 ---@param custom_func_call_logic? any
 ---@param on_frame_enabled? any
----@return any
+---@return table
 function LIB_RENDER.button_hitbox(pos_1, pos_2, def_value, key_code, func, enable_dota_input, dont_block_other, custom_func_call_logic, on_frame_enabled) end
 
 ---Advances or reverses a keyed animation and clamps its value to the specified range.
@@ -80,7 +80,7 @@ function LIB_RENDER.calculate_value(var_name, state, mult, min, max, force_anim_
 ---@param mult any
 ---@param min number
 ---@param max number
----@return any
+---@return number
 function LIB_RENDER.calculate_value_no_clamp(var_name, state, mult, min, max) end
 
 ---Displays a centered notification via Render.CenteredNotification.
@@ -157,7 +157,7 @@ function LIB_RENDER.clone_c(orig_color, a, r, g, b, disable_mult) end
 ---@param enable_dota_input? any Allow input to reach the game.
 ---@param dont_edit_pos? boolean
 ---@param on_frame_enabled? any
----@return any
+---@return table
 function LIB_RENDER.drag_hitbox(pos_1, size, func, key_code, enable_dota_input, dont_edit_pos, on_frame_enabled) end
 
 ---Projects a position above the hero's health bar and draws a scaled indicator.
@@ -216,7 +216,7 @@ function LIB_RENDER.filled_triagle(points, color) end
 ---@param name string Lookup name.
 ---@param fontflag any
 ---@param weight any
----@return any
+---@return number
 function LIB_RENDER.font(name, fontflag, weight) end
 
 ---Resolves ability or item icon paths, including recipes, square icons, and name variants.
@@ -341,7 +341,7 @@ function LIB_RENDER.image(path, pos, size, centered, color, round, corner_flags,
 ---Example `LIB_RENDER.image_size(image_or_path, dont_cache)`.
 ---@param image_or_path any
 ---@param dont_cache? boolean
----@return any
+---@return Vec2
 function LIB_RENDER.image_size(image_or_path, dont_cache) end
 
 ---Checks bounds using two coordinate vectors.
@@ -563,7 +563,7 @@ function LIB_RENDER.triagle(points, color) end
 ---Example `LIB_RENDER.world_to_screen(...)`.
 ---Verified in game.
 ---@param ... any
----@return any
+---@return Vec2
 function LIB_RENDER.world_to_screen(...) end
 
 ---The easings subtable of LIB_RENDER.

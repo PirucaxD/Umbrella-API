@@ -141,6 +141,17 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_enchantress_impet
 ---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_innate_riki_backstab(attacker, terpila, attacker_damage, args) end
 
+---Applies the bonus damage of Battle Fury against creeps.
+---
+---Example `LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_battlefury(attacker, victim, damage, args)`.
+---Reads the amount from `args.attack_modifier` and raises an error without that table.
+---@param attacker userdata
+---@param victim userdata
+---@param damage number
+---@param args table
+---@return number
+function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_battlefury(attacker, victim, damage, args) end
+
 ---Estimates Diffusal Blade mana burn with separate melee and ranged illusion values.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_item_diffusal_blade(attacker, terpila, attacker_damage, args)`.
@@ -369,6 +380,7 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_omniknight_hammer
 ---Applies Mark of Death's critical bonus while active.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_phantom_assassin_mark_of_death(attacker, terpila, attacker_damage, args)`.
+---Verified in game.
 ---@param attacker userdata Source of the attack.
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
@@ -484,11 +496,12 @@ function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_sniper_keen_scope
 ---Includes Headshot physical damage during Take Aim.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_sniper_take_aim_bonus(attacker, terpila, attacker_damage, args)`.
+---Verified in game.
 ---@param attacker userdata Source of the attack.
 ---@param terpila userdata Unit receiving the attack. The original parameter name is preserved.
 ---@param attacker_damage number Damage attributed to the attacker.
 ---@param args AttackContext Arguments supplied by the caller.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.bonus_damage_modifiers.modifier_sniper_take_aim_bonus(attacker, terpila, attacker_damage, args) end
 
 ---Adjusts talent mana burn for melee and ranged illusions.

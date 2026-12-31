@@ -8,5 +8,5 @@ local OverwolfRow = {}
 ---
 ---Example `instance.GetPlayerColor()`.
 ---Observed as `Overwolf.MainWindow.Rows.Players[10].GetPlayerColor`.
----@return any
+---@return Color
 function OverwolfRow.GetPlayerColor() end

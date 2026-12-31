@@ -10,7 +10,7 @@ XHelpers.JSON = {}
 ---Verified in game.
 ---@param self XHelpers.JSON Receiver supplied automatically by the colon call syntax.
 ---@param text string Text to display or process.
----@return any
+---@return table
 function XHelpers.JSON.decode(self, text) end
 
 ---Serializes a Lua value as JSON.

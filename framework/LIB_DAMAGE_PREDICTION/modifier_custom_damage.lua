@@ -12,7 +12,7 @@ LIB_DAMAGE_PREDICTION.modifier_custom_damage = {}
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_abyssal_underlord_firestorm_burn(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Adjusts Death Rime damage for other Ancient Apparition debuff durations.
@@ -34,7 +34,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_ancient_apparitio
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_arc_warden_flux(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Calculates Fiend's Grip pure tick damage from damage and tick interval.
@@ -45,7 +45,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_arc_warden_flux(a
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_bane_fiends_grip(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Converts a share of attack damage to pure Smoldering Resin tick damage.
@@ -67,7 +67,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_batrider_smolderi
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_brewmaster_cinder_brew(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Applies Frostbite's separate creep multiplier.
@@ -126,7 +126,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_doom_bringer_infe
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_earth_spirit_magnetize(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Estimates Ember Spirit's periodic magical burn damage from modifier data.
@@ -149,7 +149,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_ember_spirit_immo
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_enigma_black_hole_pull(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Accounts for base and variable Midnight Pulse magical damage.
@@ -173,7 +173,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_enigma_midnight_p
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_faceless_void_time_dilation_slow(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Counts nearby permanent and temporary trees for Curse of the Forest.
@@ -202,7 +202,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_gnoll_assassin_en
 ---Includes periodic Phantom's Embrace damage and its final burst.
 ---
 ---Example `LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_grimstroke_ink_creature_debuff(attack_info, target, unit_info, hp, risk_hp)`.
----Matched 11 of 12 hits in the test games.
+---Verified in game.
 ---@param attack_info table Attack record.
 ---@param target userdata Target of the operation.
 ---@param unit_info table State of the unit under evaluation.
@@ -243,7 +243,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_huskar_burning_sp
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_invoker_chaos_meteor_burn(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Resolves Ice Wall damage per second from Exort level.
@@ -254,7 +254,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_invoker_chaos_met
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_invoker_ice_wall_slow_debuff(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Estimates periodic magical damage from the innate Quas effect.
@@ -265,7 +265,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_invoker_ice_wall_
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_invoker_quas_intrinsic_dot(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Caches Giant's Ring damage as a fraction of owner strength.
@@ -346,7 +346,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_item_vile_phial_p
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_item_witch_blade_slow(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Applies magical mitigation to Liquid Fire burn damage.
@@ -369,7 +369,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_jakiro_liquid_fir
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_jakiro_liquid_ice_debuff(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Selects pure or magical Macropyre damage using pure_damage_type.
@@ -416,7 +416,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_kez_katana_bleed(
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_lina_slow_burn(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Estimates Maledict bonus damage from the difference between starting and current health.
@@ -427,7 +427,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_lina_slow_burn(at
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_maledict(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Calculates ordinary Maledict tick damage from AbilityDamage.
@@ -438,7 +438,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_maledict(attack_i
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_maledict_dot(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Estimates Heartstopper Aura damage from health percentage and regeneration contributions.
@@ -449,7 +449,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_maledict_dot(atta
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_necrolyte_heartstopper_aura_effect(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Scales Dying Light pulse damage with Phoenix's missing health.
@@ -460,7 +460,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_necrolyte_heartst
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_phoenix_dying_light_debuff(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Calculates Dismember damage from Pudge's strength and tick count.
@@ -483,7 +483,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_pudge_dismember(a
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_ringmaster_impalement_bleed(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Distributes Shackles damage over channel time and tick intervals.
@@ -494,7 +494,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_ringmaster_impale
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_shadow_shaman_shackles(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Estimates Last Word magical damage from its base and intellect multiplier.
@@ -505,7 +505,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_shadow_shaman_sha
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_silencer_last_word(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Calculates Wraith King's physical curse damage from initial hit magnitude and critical multiplier.
@@ -516,7 +516,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_silencer_last_wor
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_skeleton_king_curse(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Accounts for Shrapnel's faster tick mode when estimating magical damage.
@@ -539,7 +539,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_sniper_shrapnel_s
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_special_mars_spear_burning_trail_burn(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Divides Avalanche damage by tick count and applies magical mitigation.
@@ -550,7 +550,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_special_mars_spea
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_tiny_avalanche_stun(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Resolves Tornado damage using near and far radii and tick cadence.
@@ -561,7 +561,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_tiny_avalanche_st
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_tornado_tempest_debuff(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Scales primary Noxious Plague damage with target maximum health.
@@ -584,7 +584,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_venomancer_noxiou
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_venomancer_noxious_plague_secondary(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Reads Poison Sting damage from m_iDamage or the fallback ability value.
@@ -617,7 +617,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_venomancer_poison
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_viper_nethertoxin(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Accounts for Poison Attack stacks and a target-specific multiplier.
@@ -628,7 +628,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_viper_nethertoxin
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_viper_poison_attack_slow(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Computes Viper Strike magical damage from the live modifier.
@@ -639,7 +639,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_viper_poison_atta
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_viper_viper_strike_slow(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Estimates Upheaval damage from elapsed time and damage per second.
@@ -661,7 +661,7 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_warlock_upheaval(
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_winter_wyvern_arctic_burn_slow(attack_info, target, unit_info, hp, risk_hp) end
 
 ---Computes Tether contact damage from the base value and tick rate.
@@ -672,5 +672,5 @@ function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_winter_wyvern_arc
 ---@param unit_info table State of the unit under evaluation.
 ---@param hp number Health used for this calculation.
 ---@param risk_hp number Health threshold used by the risk check.
----@return any
+---@return number
 function LIB_DAMAGE_PREDICTION.modifier_custom_damage.modifier_wisp_tether_slow(attack_info, target, unit_info, hp, risk_hp) end

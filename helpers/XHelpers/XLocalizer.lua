@@ -21,7 +21,7 @@ function XHelpers.XLocalizer.CallLocaledFunction(self, locale, category, func, .
 ---Verified in game.
 ---@param self XHelpers.XLocalizer Receiver supplied automatically by the colon call syntax.
 ---@param language any
----@return any
+---@return string
 function XHelpers.XLocalizer.GameLanguageToLanguage(self, language) end
 
 ---Reads the selected language from the hidden Language menu option.

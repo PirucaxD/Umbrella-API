@@ -68,7 +68,7 @@ function XHelpers.XRender.FilledCircleProgress(self, ...) end
 ---Example `XHelpers.XRender:GetAttributeIconPath(attribute)`.
 ---@param self XHelpers.XRender Receiver supplied automatically by the colon call syntax.
 ---@param attribute any
----@return any
+---@return string
 function XHelpers.XRender.GetAttributeIconPath(self, attribute) end
 
 ---Looks up a unit icon path, falling back to LIB_RENDER for unlisted heroes.
@@ -88,10 +88,10 @@ function XHelpers.XRender.GetNPCIconPath(self, unit_name) end
 ---@param tile any
 ---@param tile_width any
 ---@param tile_height any
----@return any
----@return any
----@return any
----@return any
+---@return number
+---@return number
+---@return number
+---@return number
 function XHelpers.XRender.GridSpritesheetUV(self, path, tile, tile_width, tile_height) end
 
 ---Resolves the atlas page and UV coordinates for a global index across multiple image grids.
@@ -102,11 +102,11 @@ function XHelpers.XRender.GridSpritesheetUV(self, path, tile, tile_width, tile_h
 ---@param tile any
 ---@param tile_width any
 ---@param tile_height any
----@return any
----@return any
----@return any
----@return any
----@return any
+---@return number
+---@return number
+---@return number
+---@return number
+---@return number
 function XHelpers.XRender.PagedGridSpritesheetUV(self, paths, tile, tile_width, tile_height) end
 
 ---Creates a local visual ping at the specified point using the selected marker type.

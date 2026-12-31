@@ -59,7 +59,7 @@ function LaneGroup.get_creeps_health(self) end
 ---
 ---Example `group:get_current_group_position()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.get_current_group_position`.
----Verified in game.
+---Can be an estimate far away from the creeps, for a wave of type 5.
 ---Not available for neutral camps.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@return Vector
@@ -104,6 +104,7 @@ function LaneGroup.get_meeting_position(self, npc, npc_movespeed) end
 ---Example `group:get_movespeed()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.get_movespeed`.
 ---Parameter names are inferred from a matching debug record.
+---Returns the speed of a single creep, which can be slowed or hasted.
 ---Not available for neutral camps.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@return number
@@ -181,6 +182,7 @@ function LaneGroup.new(self, arg2, arg3) end
 ---
 ---Example `group:position()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.position`.
+---Can be out of date for a wave of type 5.
 ---Returns the position of the camp for neutral creeps.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@return Vector
@@ -190,7 +192,7 @@ function LaneGroup.position(self) end
 ---
 ---Example `group:position_draw()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.position_draw`.
----Returned the same point as `position`.
+---Returned the same point as `get_current_group_position`.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@return Vector
 function LaneGroup.position_draw(self) end
@@ -208,7 +210,8 @@ function LaneGroup.remove_creep(self, creep) end
 ---
 ---Example `group:type()`.
 ---Observed as `LaneGroupsManager.visible_enemy[1].<metatable>.<metatable>.__index.type`.
----Returns 3 for an allied wave, 4 for an enemy wave and 1 for waiting creeps.
+---Returns 3 for an allied wave, 4 for an enemy wave, and 1 or 2 for allied or enemy creeps that wait.
+---Returned 5 for a few enemy waves, probably the ones out of sight.
 ---Returns the camp size from `Enum.ECampType` for a neutral camp.
 ---@param self LaneGroup Receiver supplied automatically by the colon call syntax.
 ---@return number

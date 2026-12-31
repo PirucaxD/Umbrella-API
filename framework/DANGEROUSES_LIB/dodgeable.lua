@@ -129,6 +129,7 @@ DANGEROUSES_LIB.dodgeable.ancient_apparition_ice_blast = {}
 ---Checks the Ice Blast impact area, accounting for radius growth and its cap.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.ancient_apparition_ice_blast.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -138,6 +139,7 @@ function DANGEROUSES_LIB.dodgeable.ancient_apparition_ice_blast.custom_is_danger
 ---Estimates remaining Ice Blast travel time from the effect start and cp_5.x.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.ancient_apparition_ice_blast.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.ancient_apparition_ice_blast.die_time(dangerous) end
@@ -171,6 +173,7 @@ DANGEROUSES_LIB.dodgeable.batrider_flamebreak = {}
 ---Checks the explosion radius around cp_5 and estimates the time until Flamebreak hits.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.batrider_flamebreak.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -180,6 +183,7 @@ function DANGEROUSES_LIB.dodgeable.batrider_flamebreak.custom_is_danger(npc, dan
 ---Estimates time until Flamebreak explodes from distance to cp_5 and speed in end_position.x.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.batrider_flamebreak.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.batrider_flamebreak.die_time(dangerous) end
@@ -252,6 +256,7 @@ DANGEROUSES_LIB.dodgeable.dark_willow_terrorize = {}
 ---Tests the target against the Terrorize destination radius plus the unit's hull radius.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.dark_willow_terrorize.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -261,12 +266,14 @@ function DANGEROUSES_LIB.dodgeable.dark_willow_terrorize.custom_is_danger(npc, d
 ---Tracks the flying Terrorize effect and estimates its descent rate and time to ground.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.dark_willow_terrorize.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.dark_willow_terrorize.custom_processing(dangerous) end
 
 ---Returns the previously estimated time until Terrorize triggers.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.dark_willow_terrorize.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.dark_willow_terrorize.die_time(dangerous) end
@@ -298,6 +305,7 @@ DANGEROUSES_LIB.dodgeable.death_prophet_carrion_swarm = {}
 ---Converts the Carrion Swarm particle into a linear projectile with direction, speed, range, and position.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.death_prophet_carrion_swarm.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.death_prophet_carrion_swarm.custom_processing(dangerous) end
 
@@ -308,6 +316,7 @@ DANGEROUSES_LIB.dodgeable.death_prophet_silence = {}
 ---Tests the Silence area at cp_5, accounting for the unit's hull radius.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.death_prophet_silence.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -317,6 +326,7 @@ function DANGEROUSES_LIB.dodgeable.death_prophet_silence.custom_is_danger(npc, d
 ---Estimates time until Silence lands from distance to cp_5 and projectile_speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.death_prophet_silence.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.death_prophet_silence.die_time(dangerous) end
@@ -340,6 +350,7 @@ DANGEROUSES_LIB.dodgeable.earth_spirit_boulder_smash = {}
 ---Projects a position onto the Boulder Smash path and estimates time to contact within the impact strip.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_boulder_smash.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -349,6 +360,7 @@ function DANGEROUSES_LIB.dodgeable.earth_spirit_boulder_smash.custom_is_danger(n
 ---Estimates remaining Boulder Smash travel time from the displaced object's type and path.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_boulder_smash.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.earth_spirit_boulder_smash.die_time(dangerous) end
@@ -360,6 +372,7 @@ DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip = {}
 ---Returns time for an active modifier or checks the path of a unit being pulled.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -369,6 +382,7 @@ function DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.custom_is_dange
 ---Distinguishes dispelling an active Geomagnetic Grip effect from avoiding a moving object.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.custom_properties(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return table
 function DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.custom_properties(dangerous) end
@@ -376,6 +390,7 @@ function DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.custom_properti
 ---Estimates remaining Geomagnetic Grip travel time from the start and end positions.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.earth_spirit_geomagnetic_grip.die_time(dangerous) end
@@ -387,6 +402,7 @@ DANGEROUSES_LIB.dodgeable.earth_spirit_rolling_boulder = {}
 ---Checks the Rolling Boulder path and estimates contact time including the initial delay.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_rolling_boulder.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -396,6 +412,7 @@ function DANGEROUSES_LIB.dodgeable.earth_spirit_rolling_boulder.custom_is_danger
 ---Returns the remaining roll time from start delay, distance, and speed, plus a 0.2-second margin.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.earth_spirit_rolling_boulder.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.earth_spirit_rolling_boulder.die_time(dangerous) end
@@ -468,12 +485,14 @@ DANGEROUSES_LIB.dodgeable.grimstroke_ink_creature = {}
 ---Finds Grimstroke's phantom near the target and records its movement and latch parameters.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.grimstroke_ink_creature.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.grimstroke_ink_creature.custom_processing(dangerous) end
 
 ---Estimates time to latch from distance and speed. Returns math.huge if the data is incomplete.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.grimstroke_ink_creature.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.grimstroke_ink_creature.die_time(dangerous) end
@@ -506,6 +525,7 @@ DANGEROUSES_LIB.dodgeable.gyrocopter_homing_missile = {}
 ---Associates the effect with the Homing Missile and target and stores initial speed and acceleration.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.gyrocopter_homing_missile.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.gyrocopter_homing_missile.custom_processing(dangerous) end
 
@@ -513,6 +533,7 @@ function DANGEROUSES_LIB.dodgeable.gyrocopter_homing_missile.custom_processing(d
 ---incomplete.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.gyrocopter_homing_missile.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.gyrocopter_homing_missile.die_time(dangerous) end
@@ -544,6 +565,7 @@ function DANGEROUSES_LIB.dodgeable.hoodwink_bushwhack.custom_is_danger(npc, dang
 ---Estimates time until Bushwhack lands from distance and projectile_speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.hoodwink_bushwhack.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.hoodwink_bushwhack.die_time(dangerous) end
@@ -594,6 +616,7 @@ DANGEROUSES_LIB.dodgeable.item_blink = {}
 ---Looks up Blink tracking permission by enemy unit name.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.item_blink.custom_check(nil, dangerous, arg3)`.
+---Removed from the game on 29 December 2026.
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param arg3 any Positional argument. The original name is unavailable or repeated.
@@ -608,6 +631,7 @@ DANGEROUSES_LIB.dodgeable.item_blood_grenade = {}
 ---Checks the affected unit for an active modifier or the impact area at cp_5 for a flying grenade.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.item_blood_grenade.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -617,6 +641,7 @@ function DANGEROUSES_LIB.dodgeable.item_blood_grenade.custom_is_danger(npc, dang
 ---Allows a basic dispel after impact and movement, invulnerability, or Blink during flight.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.item_blood_grenade.custom_properties(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return table
 function DANGEROUSES_LIB.dodgeable.item_blood_grenade.custom_properties(dangerous) end
@@ -624,6 +649,7 @@ function DANGEROUSES_LIB.dodgeable.item_blood_grenade.custom_properties(dangerou
 ---Estimates time to impact from the distance to cp_5 and flight speed, defaulting to 1100.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.item_blood_grenade.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.item_blood_grenade.die_time(dangerous) end
@@ -640,6 +666,7 @@ DANGEROUSES_LIB.dodgeable.keeper_of_the_light_illuminate = {}
 ---Reconstructs the Illuminate wave from the particle, range, speed, and width.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.keeper_of_the_light_illuminate.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.keeper_of_the_light_illuminate.custom_processing(dangerous) end
 
@@ -671,6 +698,7 @@ DANGEROUSES_LIB.dodgeable.kunkka_x_marks_the_spot = {}
 ---Allows invulnerability or reflection during the mark animation and only invulnerability thereafter.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.kunkka_x_marks_the_spot.custom_properties(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return table
 function DANGEROUSES_LIB.dodgeable.kunkka_x_marks_the_spot.custom_properties(dangerous) end
@@ -743,7 +771,7 @@ DANGEROUSES_LIB.dodgeable.lina_laguna_blade = {}
 ---Example `DANGEROUSES_LIB.dodgeable.lina_laguna_blade.custom_time(dodge, dangerous)`.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param dangerous ThreatData Threat record for this event.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.lina_laguna_blade.custom_time(dodge, dangerous) end
 
 ---Timing, area or damage checks for lion_finger_of_death.
@@ -756,7 +784,7 @@ DANGEROUSES_LIB.dodgeable.lion_finger_of_death = {}
 ---Example `DANGEROUSES_LIB.dodgeable.lion_finger_of_death.custom_time(dodge, dangerous)`.
 ---@param dodge DodgeData Candidate defensive action.
 ---@param dangerous ThreatData Threat record for this event.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.lion_finger_of_death.custom_time(dodge, dangerous) end
 
 ---Timing, area or damage checks for magnataur_skewer.
@@ -766,6 +794,7 @@ DANGEROUSES_LIB.dodgeable.magnataur_skewer = {}
 ---Tests the remaining Skewer path and estimates time to contact with Magnus.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.magnataur_skewer.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -775,6 +804,7 @@ function DANGEROUSES_LIB.dodgeable.magnataur_skewer.custom_is_danger(npc, danger
 ---Refines Skewer direction from rotation and animation, then computes travel distance and time.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.magnataur_skewer.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return boolean
 function DANGEROUSES_LIB.dodgeable.magnataur_skewer.custom_processing(dangerous) end
@@ -782,6 +812,7 @@ function DANGEROUSES_LIB.dodgeable.magnataur_skewer.custom_processing(dangerous)
 ---Computes remaining Skewer time from the end timestamp or path and speed, plus 0.2 seconds.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.magnataur_skewer.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.magnataur_skewer.die_time(dangerous) end
@@ -832,6 +863,7 @@ DANGEROUSES_LIB.dodgeable.meepo_earthbind = {}
 ---Checks the Earthbind landing circle against the target's position.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.meepo_earthbind.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -848,6 +880,7 @@ function DANGEROUSES_LIB.dodgeable.meepo_earthbind.custom_window(dangerous) end
 ---Estimates time until Earthbind lands from flight distance and speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.meepo_earthbind.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.meepo_earthbind.die_time(dangerous) end
@@ -879,7 +912,7 @@ function DANGEROUSES_LIB.dodgeable.mirana_starfall.custom_target(dangerous) end
 ---Example `DANGEROUSES_LIB.dodgeable.mirana_starfall.die_time(dangerous)`.
 ---Verified in game.
 ---@param dangerous ThreatData Threat record for this event.
----@return any
+---@return number|nil
 function DANGEROUSES_LIB.dodgeable.mirana_starfall.die_time(dangerous) end
 
 ---Timing, area or damage checks for monkey_king_boundless_strike.
@@ -906,6 +939,7 @@ DANGEROUSES_LIB.dodgeable.muerta_dead_shot = {}
 ---Distinguishes the targeted Dead Shot from later stages where movement and avoiding a disable matter.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.muerta_dead_shot.custom_properties(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return table
 function DANGEROUSES_LIB.dodgeable.muerta_dead_shot.custom_properties(dangerous) end
@@ -1000,7 +1034,7 @@ function DANGEROUSES_LIB.dodgeable.nyx_assassin_vendetta.custom_time() end
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.nyx_assassin_vendetta.custom_window()`.
 ---Verified in game.
----@return any
+---@return number|nil
 function DANGEROUSES_LIB.dodgeable.nyx_assassin_vendetta.custom_window() end
 
 ---Returns the time left in the half-second interval after the Vendetta particle appeared.
@@ -1008,7 +1042,7 @@ function DANGEROUSES_LIB.dodgeable.nyx_assassin_vendetta.custom_window() end
 ---Example `DANGEROUSES_LIB.dodgeable.nyx_assassin_vendetta.die_time(dangerous)`.
 ---Verified in game.
 ---@param dangerous ThreatData Threat record for this event.
----@return any
+---@return number|nil
 function DANGEROUSES_LIB.dodgeable.nyx_assassin_vendetta.die_time(dangerous) end
 
 ---Timing, area or damage checks for ogre_magi_unrefined_fireblast.
@@ -1046,6 +1080,7 @@ DANGEROUSES_LIB.dodgeable.phoenix_fire_spirits = {}
 ---Tests the impact radius of a Fire Spirit at cp_2.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.phoenix_fire_spirits.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -1055,6 +1090,7 @@ function DANGEROUSES_LIB.dodgeable.phoenix_fire_spirits.custom_is_danger(npc, da
 ---Estimates Fire Spirit arrival from distance to cp_2 and spirit_speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.phoenix_fire_spirits.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.phoenix_fire_spirits.die_time(dangerous) end
@@ -1081,6 +1117,7 @@ function DANGEROUSES_LIB.dodgeable.primal_beast_rock_throw.custom_is_danger(npc,
 ---Estimates remaining rock or fragment flight time from distance and travel-time limits.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.primal_beast_rock_throw.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.primal_beast_rock_throw.die_time(dangerous) end
@@ -1109,6 +1146,7 @@ DANGEROUSES_LIB.dodgeable.pudge_meat_hook = {}
 ---Converts the Meat Hook particle to a linear path and updates hook position from elapsed time.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.pudge_meat_hook.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.pudge_meat_hook.custom_processing(dangerous) end
 
@@ -1129,7 +1167,7 @@ DANGEROUSES_LIB.dodgeable.queenofpain_shadow_strike = {}
 ---Example `DANGEROUSES_LIB.dodgeable.queenofpain_shadow_strike.custom_behavior(ability)`.
 ---Verified in game.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.queenofpain_shadow_strike.custom_behavior(ability) end
 
 ---Allows invulnerability, basic dispel, and magic absorption against the Scepter version of Shadow Strike.
@@ -1146,6 +1184,7 @@ DANGEROUSES_LIB.dodgeable.rattletrap_hookshot = {}
 ---Reconstructs Hookshot direction, latch width, speed, and range.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.rattletrap_hookshot.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.rattletrap_hookshot.custom_processing(dangerous) end
 
@@ -1156,6 +1195,7 @@ DANGEROUSES_LIB.dodgeable.rattletrap_rocket_flare = {}
 ---Tests the Rocket Flare explosion area around the destination.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.rattletrap_rocket_flare.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -1165,6 +1205,7 @@ function DANGEROUSES_LIB.dodgeable.rattletrap_rocket_flare.custom_is_danger(npc,
 ---Estimates remaining Rocket Flare time from the flight distance and speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.rattletrap_rocket_flare.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.rattletrap_rocket_flare.die_time(dangerous) end
@@ -1201,6 +1242,7 @@ DANGEROUSES_LIB.dodgeable.shadow_demon_demonic_purge = {}
 ---Allows invulnerability at every stage and Blink or reflection during the cast animation.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.shadow_demon_demonic_purge.custom_properties(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return table
 function DANGEROUSES_LIB.dodgeable.shadow_demon_demonic_purge.custom_properties(dangerous) end
@@ -1242,6 +1284,7 @@ DANGEROUSES_LIB.dodgeable.slark_pounce = {}
 ---Checks distance to Slark's jump path and estimates when the target will be reached.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.slark_pounce.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -1251,12 +1294,14 @@ function DANGEROUSES_LIB.dodgeable.slark_pounce.custom_is_danger(npc, dangerous,
 ---Records the Pounce origin, direction, radius, and range, including the Scepter adjustment.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.slark_pounce.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.slark_pounce.custom_processing(dangerous) end
 
 ---Computes remaining Pounce duration from distance and speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.slark_pounce.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.slark_pounce.die_time(dangerous) end
@@ -1284,6 +1329,7 @@ DANGEROUSES_LIB.dodgeable.sniper_concussive_grenade = {}
 ---Checks the Concussive Grenade explosion radius at cp_5.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.sniper_concussive_grenade.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -1293,6 +1339,7 @@ function DANGEROUSES_LIB.dodgeable.sniper_concussive_grenade.custom_is_danger(np
 ---Estimates remaining grenade travel time from distance to cp_5 and cached speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.sniper_concussive_grenade.die_time(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 ---@return number
 function DANGEROUSES_LIB.dodgeable.sniper_concussive_grenade.die_time(dangerous) end
@@ -1313,6 +1360,7 @@ function DANGEROUSES_LIB.dodgeable.spirit_breaker_charge_of_darkness.custom_chec
 ---Matches the Charge modifier to its moving source and tracks the hero's position and speed.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.spirit_breaker_charge_of_darkness.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.spirit_breaker_charge_of_darkness.custom_processing(dangerous) end
 
@@ -1325,7 +1373,7 @@ DANGEROUSES_LIB.dodgeable.storm_spirit_electric_vortex = {}
 ---Example `DANGEROUSES_LIB.dodgeable.storm_spirit_electric_vortex.custom_behavior(ability)`.
 ---Verified in game.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.storm_spirit_electric_vortex.custom_behavior(ability) end
 
 ---Allows invulnerability, strong dispel, or a response before the Scepter Vortex disable.
@@ -1358,6 +1406,7 @@ DANGEROUSES_LIB.dodgeable.techies_suicide = {}
 ---Tests whether the unit lies inside the Blast Off landing zone.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.techies_suicide.custom_is_danger(npc, dangerous, position)`.
+---Removed from the game on 29 December 2026.
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
@@ -1367,6 +1416,7 @@ function DANGEROUSES_LIB.dodgeable.techies_suicide.custom_is_danger(npc, dangero
 ---Finds the matching techies_blast_off_trail projectile to refine the jump data.
 ---
 ---Example `DANGEROUSES_LIB.dodgeable.techies_suicide.custom_processing(dangerous)`.
+---Removed from the game on 29 December 2026.
 ---@param dangerous ThreatData Threat record for this event.
 function DANGEROUSES_LIB.dodgeable.techies_suicide.custom_processing(dangerous) end
 
@@ -1381,7 +1431,7 @@ DANGEROUSES_LIB.dodgeable.tidehunter_ravage = {}
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.tidehunter_ravage.custom_is_danger(npc, dangerous, position) end
 
 ---Computes Ravage arrival time at a unit from wave speed, distance, and cast stage.
@@ -1431,7 +1481,7 @@ DANGEROUSES_LIB.dodgeable.tiny_toss = {}
 ---@param npc userdata Unit handle.
 ---@param dangerous ThreatData Threat record for this event.
 ---@param position Vector Position in the coordinate space used by this method.
----@return any
+---@return number|nil
 function DANGEROUSES_LIB.dodgeable.tiny_toss.custom_is_danger(npc, dangerous, position) end
 
 ---Estimates landing time from the tossed unit's position, duration, and trajectory.
@@ -1788,7 +1838,7 @@ DANGEROUSES_LIB.dodgeable.leshrac_split_earth.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.leshrac_split_earth.damage.calc(_, arg2, ability) end
 
 ---The damage rules for lich_frost_nova.
@@ -1928,7 +1978,7 @@ DANGEROUSES_LIB.dodgeable.necrolyte_death_pulse.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.necrolyte_death_pulse.damage.calc(_, arg2, ability) end
 
 ---The damage rules for necrolyte_reapers_scythe.
@@ -2106,7 +2156,7 @@ DANGEROUSES_LIB.dodgeable.shadow_shaman_shackles.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return table
 function DANGEROUSES_LIB.dodgeable.shadow_shaman_shackles.damage.multi(_, arg2, ability) end
 
 ---The damage rules for snapfire_scatterblast.
@@ -2149,7 +2199,7 @@ DANGEROUSES_LIB.dodgeable.tidehunter_ravage.damage = {}
 ---@param _ any Unused argument retained for positional compatibility.
 ---@param arg2 any Positional argument. The original name is unavailable or repeated.
 ---@param ability userdata Ability handle.
----@return any
+---@return number
 function DANGEROUSES_LIB.dodgeable.tidehunter_ravage.damage.calc(_, arg2, ability) end
 
 ---The damage rules for undying_soul_rip.

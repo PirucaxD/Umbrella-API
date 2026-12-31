@@ -12,6 +12,15 @@ XHelpers.XMiniMap = {}
 ---@return integer
 function XHelpers.XMiniMap.GetExtraLargeMinimapValue(self) end
 
+---Observed in the game, not documented yet.
+---
+---Example `XHelpers.XMiniMap:GetMinimapPositionOption(...)`.
+---Only the name was recovered.
+---@param self XHelpers.XMiniMap Receiver supplied automatically by the colon call syntax.
+---@param ... any
+---@return any
+function XHelpers.XMiniMap.GetMinimapPositionOption(self, ...) end
+
 ---Maps the minimap size setting to the standard height of 244, 280 or 420.
 ---
 ---Example `XHelpers.XMiniMap:GetVanillaMinimapHeight(extra_large_minimap)`.

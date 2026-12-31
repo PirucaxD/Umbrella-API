@@ -18,5 +18,5 @@ Overwolf.ContextMenu = {}
 ---@param outline any
 ---@param buttonBg any
 ---@param buttonOutline any
----@return any
+---@return table
 function Overwolf.ContextMenu.Create(self, lines, pos, minW, marginW, marginH, noTriangle, bg, outline, buttonBg, buttonOutline) end

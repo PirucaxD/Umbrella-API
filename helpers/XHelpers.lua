@@ -74,6 +74,7 @@ function XHelpers.EmitCallback(callback_name, ...) end
 ---Returns the build identifier in name and the display label in pretty_name.
 ---
 ---Example `XHelpers.GetBuildInfo()`.
+---`pretty_name` was Beta on versions 45 and 50 of UCZone, and Public before and after.
 ---@return table
 function XHelpers.GetBuildInfo() end
 

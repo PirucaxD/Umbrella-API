@@ -125,7 +125,7 @@ function table.filter(t, func) end
 ---Example `table.Find(t, value)`.
 ---@param t table
 ---@param value any
----@return any
+---@return string
 function table.Find(t, value) end
 
 ---Returns the first matching value or nil, using a value or predicate as the test.
@@ -281,7 +281,7 @@ function table.remove_element(t, element) end
 ---Verified in game.
 ---@param t table
 ---@param value any
----@return any
+---@return boolean
 function table.RemoveElement(t, value) end
 
 ---Reverses the order of the elements.
